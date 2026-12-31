@@ -114,7 +114,7 @@ test('writing is measured without judging it',()=>{
 });
 
 test('target words are spotted with regular endings',()=>{
-  const has=[['I followed up on it.','follow up on'],['We are rolling out now','roll out'],['I’ll bring her up to speed.','bring someone up to speed'],['Let me get back to you.','get back to someone'],['She clarified it','clarify'],['That’s a fair point.',"that's a fair point"]];
+  const has=[['I followed up on it.','follow up on'],['We are rolling out now','roll out'],['I’ll bring her up to speed.','bring someone up to speed'],['Let me get back to you.','get back to someone'],['She clarified it','clarify'],['That’s a fair point.',"that's a fair point"],['Just a heads-up.','heads-up'],['I know, right?','I know, right?'],['I am responsible for it','be responsible for'],['She pulls their weight','pull your weight']];
   for(const[t,w]of has)assert.ok(F.uses(t,w),w);
   for(const[t,w]of[['I will follow. Up on the roof','follow up on'],['the address','dress'],['They went','go']])assert.ok(!F.uses(t,w),w);
   for(const c of all)assert.doesNotThrow(()=>F.uses('some text',c.w),c.id);

@@ -224,9 +224,11 @@ uses(text,phrase){
     if(/[aeiou][bdgmnprt]$/.test(w))out.push(w+w.slice(-1)+'ed',w+w.slice(-1)+'ing');
     return`(?:${out.map(esc).join('|')})`;
   };
-  const clean=s=>String(s).toLowerCase().replace(/’/g,"'");
-  const parts=clean(phrase).split(/\s+/).map(w=>w==='someone'||w==='something'?"[\\p{L}\\p{N}']+(?: [\\p{L}\\p{N}']+){0,3}":forms(w));
-  const words=(clean(text).match(/[\p{L}\p{N}']+|[.!?]/gu)||[]).join(' ');
+  // Hyphens and commas split words, in the phrase as in the text
+  const split=(s,re)=>String(s).toLowerCase().replace(/’/g,"'").match(re)||[];
+  const WORD="[\\p{L}\\p{N}']+",BE="(?:be|am|is|are|was|were|been|being|\\p{L}+'(?:m|s|re))",OWN="(?:my|your|his|her|its|our|their|\\p{L}+'s)";
+  const parts=split(phrase,/[\p{L}\p{N}']+/gu).map(w=>w==='someone'||w==='something'?`${WORD}(?: ${WORD}){0,3}`:w==='be'?BE:w==='your'||w==="someone's"?OWN:forms(w));
+  const words=split(text,/[\p{L}\p{N}']+|[.!?]/gu).join(' ');
   return new RegExp(`(?<![^ ])${parts.join(' ')}(?![^ ])`,'u').test(words);
 },
 
