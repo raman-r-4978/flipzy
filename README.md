@@ -1,156 +1,54 @@
-# 📚 Flipzy
+# Flipzy
 
-A powerful spaced repetition system built with Python, Poetry, and Streamlit to help you learn English vocabulary and phrases efficiently.
+Flashcards for English vocabulary and speaking. Flip a card, say how well you knew it, and it comes back just before you'd forget it.
 
-## 🎯 Features
+It's a static web page: no server, no build step and no account.
 
-- **Spaced Repetition Algorithm**: Uses the SM-2 algorithm to optimize your learning schedule
-- **Vocabulary & Phrases**: Add words, phrases, idioms, phrasal verbs, and more
-- **Smart Scheduling**: Cards are automatically scheduled based on how well you remember them
-- **Progress Tracking**: Monitor your learning statistics and progress
-- **Easy Management**: Search, edit, and delete cards as needed
-- **Beautiful UI**: Clean and intuitive interface built with Streamlit
+## What it does
 
-## 🚀 Getting Started
+- **160 built-in cards** in four decks: workplace, everyday, advanced words and pronunciation
+- **Your own cards**, which you can add, edit and delete
+- **Spaced repetition**: each card sits in a box from 1 to 7 and returns after 1, 3, 7, 16, 35, 75 or 150 days
+- **Reading aloud**, using your browser's voice
+- **One-minute talks** on everyday topics
+- **Streaks, a daily goal, and a list of words that keep slipping**
 
-### Prerequisites
+## Run it on your computer
 
-- Python 3.10 or higher
-- Poetry (for dependency management)
+Open `site/index.html` in a browser. To serve it the way GitHub Pages does:
 
-### Installation
-
-1. **Install Poetry** (if not already installed):
-   ```bash
-   > curl -sSL https://install.python-poetry.org | python3 -
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   > poetry install
-   ```
-
-3. **Run the app**:
-   ```bash
-   > poetry run streamlit run app.py
-   ```
-   Or
-   ```bash
-   > conda activate env
-   > streamlit run app.py
-   ```
-
-The app will open in your browser at `http://localhost:8501`
-
-## 📖 How to Use
-
-### 1. Add Vocabulary
-- Go to the "Add Vocabulary" page
-- Enter a word or phrase (e.g., "Break the ice")
-- Add the definition/translation
-- Optionally add an example sentence
-- Choose a category (vocabulary, phrase, idiom, etc.)
-- Click "Add Card"
-
-### 2. Review Cards
-- Go to the "Review" page
-- Cards due for review will be shown
-- Try to recall the definition
-- Click "Show Answer" when ready
-- Rate how well you remembered (0-5):
-  - **0**: Complete blackout
-  - **1**: Incorrect, but remembered with difficulty
-  - **2**: Incorrect, but correct after hesitation
-  - **3**: Correct, but with difficulty
-  - **4**: Correct after some hesitation
-  - **5**: Perfect immediate recall
-
-### 3. Track Progress
-- View statistics on the "Statistics" page
-- See how many cards you've mastered
-- Monitor your learning activity
-
-### 4. Manage Cards
-- Search for specific cards
-- Delete cards you no longer need
-- View all your cards organized by category
-
-## 🧠 How Spaced Repetition Works
-
-The app uses the **SM-2 algorithm** (SuperMemo 2), which:
-
-1. **Adjusts intervals** based on your performance
-   - Cards you remember easily appear less frequently
-   - Cards you struggle with appear more often
-
-2. **Calculates ease factors** for each card
-   - Higher ease factor = easier card for you
-   - Lower ease factor = more difficult card
-
-3. **Optimizes review schedule**
-   - New cards appear frequently
-   - Well-mastered cards appear after longer intervals
-   - Ensures efficient learning without forgetting
-
-## 💡 Tips for Best Results
-
-1. **Review daily**: Consistency is key to language learning
-2. **Be honest**: Rate your recall accurately for optimal scheduling
-3. **Add context**: Include example sentences to better understand usage
-4. **Categorize**: Use categories to organize different types of vocabulary
-5. **Review regularly**: Don't skip reviews - the algorithm works best with consistent use
-
-## 📁 Project Structure
-
-```
-flipzy/
-├── app.py                       # Main Streamlit application
-├── data                         # Data storage (created automatically)
-│   ├── backups
-│   └── vocabulary_cards.json
-├── format.py
-├── LICENSE
-├── poetry.lock
-├── pyproject.toml               # Poetry configuration
-├── README.md                    # This file
-├── run.sh                       # Script to start the application
-└── src
-    ├── config.py
-    ├── __init__.py
-    ├── pages
-    │   ├── add_vocabulary.py
-    │   ├── home.py
-    │   ├── __init__.py
-    │   ├── manage_cards.py
-    │   ├── review.py
-    │   └── statistics.py
-    ├── sidebar.py
-    ├── spaced_repetition.py     # SM-2 algorithm implementation
-    └── storage.py               # Data persistence layer
+```bash
+python3 -m http.server 8000 --directory site
 ```
 
-## 🔧 Technical Details
+Then go to `http://localhost:8000`.
 
-- **Framework**: Streamlit
-- **Algorithm**: SM-2 (SuperMemo 2)
-- **Storage**: JSON file (vocabulary_cards.json)
-- **Python Version**: 3.10+
+## Put it online
 
-## 📝 License
+`.github/workflows/pages.yml` runs the tests and publishes the `site` folder on every push to `main`.
 
-This project is open source and available for personal use.
+To turn it on, once: go to **Settings > Pages** in this repo and set **Source** to **GitHub Actions**.
 
-## 🎓 Your 3-Month Journey
+## Your progress
 
-To become fluent in 3 months:
+Progress is saved in your browser, on that device only. Nothing is sent anywhere. Clearing your browser data deletes it, so export a copy now and then from **Progress > Settings**.
 
-1. **Week 1-2**: Add 20-30 new words/phrases daily
-2. **Week 3-8**: Maintain daily reviews, add 10-15 new items daily
-3. **Week 9-12**: Focus on reviewing mastered cards, add challenging phrases
+- **Export my progress** downloads one JSON file with everything in it.
+- **Import a backup** adds that file to what you have, or replaces it.
 
-**Goal**: Aim for 500-1000 vocabulary items mastered by the end of 3 months!
+## Files
 
----
+```
+site/                the web page, exactly as published
+  index.html
+  css/style.css
+  js/decks.js        the built-in cards, one per line
+  js/logic.js        scheduling and backup rules, with no page or storage
+  js/app.js          the page itself
+  fonts/             Gabarito, under the SIL Open Font License
+tests/               run with: node --test
+```
 
-Happy learning! 🚀
+## License
 
+[Apache 2.0](LICENSE)
