@@ -4,7 +4,7 @@
 --ground:light-dark(#ff6b4e,#3d0f1a);--sheet:light-dark(#fff1ec,#21070e);--paper:light-dark(#fff,#57212d);
 --ink:light-dark(#2a0a12,#ffece6);--soft:light-dark(#6d4048,#e3b5ad);--line:light-dark(#2a0a1230,#ffece633);--tint:light-dark(#2a0a1212,#ffece61f);
 --btn:light-dark(#2a0a12,#ff8268);--btnink:light-dark(#fff,#2a0a12);--hot:light-dark(#d42a12,#ffece6);--hotink:light-dark(#fff,#2a0a12);
---work:light-dark(#8ccbff,#7bb9ee);--chat:light-dark(#ffd84d,#eec53f);--rich:light-dark(#ffb3d1,#f09fc0);--say:light-dark(#cdbcff,#b9a6f5);--mine:light-dark(#a9e5c3,#8fd0ab);
+--work:light-dark(#8ccbff,#7bb9ee);--chat:light-dark(#ffd84d,#eec53f);--native:light-dark(#d2e86f,#bcd35a);--rich:light-dark(#ffb3d1,#f09fc0);--say:light-dark(#cdbcff,#b9a6f5);--mine:light-dark(#a9e5c3,#8fd0ab);
 --on:#2a0a12;--gut:clamp(16px,4vw,40px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -108,9 +108,11 @@ mark{background:#fffd;color:var(--on);border-radius:6px;padding:1px 5px;font-wei
 .chip{width:14px;height:20px;border-radius:4px;background:var(--d)}
 
 /* Cards */
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
-@media(max-width:1080px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tile{grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}}
-@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile:nth-child(n){grid-column:auto;padding:10px}.tile:last-child{grid-column:1/-1}}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:1080px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#levels{margin:20px 0 0}
+.item b small{font-weight:600}
+@media(max-width:620px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:10px}}
 .tile{background:var(--d);color:var(--on);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .tile button{justify-content:flex-start;text-align:left;font-size:18px;line-height:1.15;font-weight:800;padding:8px 12px}
 .tile button[aria-pressed=true]{background:var(--on);color:#fff}
@@ -121,8 +123,8 @@ mark{background:#fffd;color:var(--on);border-radius:6px;padding:1px 5px;font-wei
 input[type=checkbox]{appearance:none;flex:none;width:44px;height:26px;border-radius:20px;background:#2a0a1240;position:relative;margin:0;cursor:pointer;transition:background .15s}
 input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
 input[type=checkbox]:checked{background:#2a0a12}input[type=checkbox]:checked::after{transform:translateX(18px)}
-.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;margin-bottom:18px}
-@media(max-width:760px){.find{grid-template-columns:repeat(2,minmax(0,1fr))}.find input{grid-column:1/-1}.find .main{grid-column:1/-1}}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:10px;margin-bottom:18px}
+@media(max-width:760px){.find{grid-template-columns:repeat(2,minmax(0,1fr))}.find input,.find button{grid-column:1/-1}}
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:8px}
 .item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--paper);font-weight:400;padding:11px 14px}
 .item b{display:block;font-size:18px;line-height:1.25;font-weight:700}

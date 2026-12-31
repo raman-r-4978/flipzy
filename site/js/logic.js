@@ -1,11 +1,34 @@
 // The rules of Flipzy, with no page and no storage, so they can be tested alone.
 // A card sits in a box from 1 to 7. The box decides how many days until it comes back.
 const F={
+DECKS:['mine','work','chat','native','rich','say'],
+LEVELS:['B1','B2','C1'],
 GAP:[0,1,3,7,16,35,75,150],
-blank:()=>({v:1,cards:{},days:{},set:{goal:20,first:'auto',rate:1,voice:'',off:[]}}),
+blank:()=>({v:1,cards:{},days:{},set:{goal:20,first:'auto',rate:1,voice:'',off:[],skip:[]}}),
 day:(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
 add(day,n){const[y,m,d]=day.split('-').map(Number);return F.day(new Date(y,m-1,d+n,12))},
 level:p=>!p||!p.b?'new':p.b>=4?'known':'learning',
+
+// The built-in cards, from the text in decks.js. A line like "# B2" sets the level of the cards below it.
+cards(raw){
+  const out=[];
+  for(const[k,t]of Object.entries(raw)){
+    let lv='';
+    for(const l of t.trim().split('\n')){
+      if(l.startsWith('# ')){lv=l.slice(2);continue}
+      const[w,pos,say,m,x,tip,p]=l.split('|');
+      out.push({id:k+'-'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),k,lv,w,pos,say,m,x,t:tip,p});
+    }
+  }
+  return out;
+},
+
+// Takes one from each list in turn until all are used
+deal(lists){
+  const out=[];
+  for(let i=0;lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length)out.push(l[i]);
+  return out;
+},
 
 // The next box. g: 0 forgot, 1 almost, 2 got it
 next(p,g){
@@ -33,7 +56,8 @@ readBackup(o){
   if(set.goal>0)S.set.goal=Math.max(1,int(set.goal,200));
   if(['auto','word','meaning'].includes(set.first))S.set.first=set.first;
   if(set.rate>0)S.set.rate=num(set.rate,.5,2);
-  if(Array.isArray(set.off))S.set.off=['work','chat','rich','say','mine'].filter(k=>set.off.includes(k));
+  if(Array.isArray(set.off))S.set.off=F.DECKS.filter(k=>set.off.includes(k));
+  if(Array.isArray(set.skip))S.set.skip=F.LEVELS.filter(v=>set.skip.includes(v));
   const cards=each(o.lists?.cards,ID,c=>{const r={w:str(c.w,90),pos:str(c.pos,30),say:str(c.say,90),m:str(c.m,300),x:str(c.x,300),t:str(c.t,300),p:str(c.p,300)};return r.w&&r.m?r:null});
   const talks=each(o.lists?.talks,ID,t=>{
     const r={kind:t.kind==='talk'?'talk':'card',title:str(t.title,300),said:str(t.said,4000),at:num(t.at,0,8e15)};
@@ -76,21 +100,17 @@ apply(S,o){
   return{};
 },
 
-// Due cards first, oldest first, then new cards dealt evenly from each deck
+// Due cards first, oldest first, then new cards dealt evenly from each deck, and from each level inside it
 plan(cards,S,today,want){
   const due=[],fresh={};
   for(const c of cards){
-    if(S.set.off.includes(c.k))continue;
+    if(S.set.off.includes(c.k)||S.set.skip.includes(c.lv))continue;
     const p=S.cards[c.id];
-    if(!p||!p.b)(fresh[c.k]??=[]).push(c.id);
+    if(!p||!p.b)((fresh[c.k]??={})[c.lv||'']??=[]).push(c.id);
     else if(p.d<=today)due.push(c.id);
   }
   due.sort((a,b)=>S.cards[a].d.localeCompare(S.cards[b].d)||S.cards[a].b-S.cards[b].b);
-  const mix=[];
-  for(let i=0,more=true;more;i++){
-    more=false;
-    for(const k of['mine','work','chat','rich','say'])if(fresh[k]?.[i]){mix.push(fresh[k][i]);more=true}
-  }
+  const mix=F.deal(F.DECKS.map(k=>F.deal(Object.values(fresh[k]||{}))));
   return due.concat(mix).slice(0,Math.max(0,want));
 },
 
