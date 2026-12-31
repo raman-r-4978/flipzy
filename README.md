@@ -36,8 +36,6 @@ Progress is saved in your browser, on that device only. Nothing is sent anywhere
 - **Export my progress** downloads one JSON file with everything in it.
 - **Import a backup** adds that file to what you have, or replaces it.
 
-The cards from the older Streamlit version of Flipzy are in `import/streamlit-cards.json`. Import that file once to bring them in.
-
 ## Files
 
 ```
@@ -49,7 +47,6 @@ site/                the web page, exactly as published
   js/app.js          the page itself
   fonts/             Gabarito, under the SIL Open Font License
 tests/               run with: node --test
-import/              cards from the older version
 ```
 
 ## License

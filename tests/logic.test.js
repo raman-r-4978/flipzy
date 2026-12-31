@@ -77,11 +77,3 @@ test('joining keeps the most recent answer for each card',()=>{
   assert.deepEqual(c.lists.cards,{'my-a':{w:'mine'},'my-b':{w:'b'}});
   assert.deepEqual(F.combine(c,c),c);
 });
-
-test('the cards from the old app can be imported whole',()=>{
-  const o=JSON.parse(read('import/streamlit-cards.json')),d=F.readBackup(o);
-  assert.deepEqual(d.lists,o.lists);
-  assert.deepEqual(d.S.cards,o.S.cards);
-  assert.equal(Object.keys(d.lists.cards).length,17);
-  assert.equal(Object.keys(d.S.cards).length,9);
-});
