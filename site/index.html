@@ -32,9 +32,9 @@
 </div></section>
 
 <section id="v-cards" hidden>
-<div class="ground"><div class="wrap"><h1>Your cards</h1><div id="tiles" class="tiles"></div></div></div>
+<div class="ground"><div class="wrap"><h1>Your cards</h1><div id="tiles" class="tiles"></div><fieldset id="levels"></fieldset></div></div>
 <div class="band"><div class="wrap">
-<div class="find"><input id="find" type="search" placeholder="Search words and meanings" aria-label="Search words and meanings"><select id="stat" aria-label="Show"><option value="">All cards</option><option value="new">New</option><option value="learning">Learning</option><option value="known">Known</option></select><button data-do="add">Add a card</button><button id="more" class="main" data-do="more" hidden>Get more from Claude</button></div>
+<div class="find"><input id="find" type="search" placeholder="Search words and meanings" aria-label="Search words and meanings"><select id="level" aria-label="Level"><option value="">All levels</option><option value="B1">B1 Intermediate</option><option value="B2">B2 Upper intermediate</option><option value="C1">C1 Advanced</option></select><select id="stat" aria-label="Show"><option value="">All cards</option><option value="new">New</option><option value="learning">Learning</option><option value="known">Known</option></select><button data-do="add">Add a card</button><button id="more" class="main" data-do="more" hidden>Get more from Claude</button></div>
 <div id="list"></div>
 </div></div>
 </section>

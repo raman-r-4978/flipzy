@@ -12,13 +12,41 @@ const{F,RAW}=vm.runInThisContext(`(()=>{${read('site/js/decks.js')}\n${read('sit
 const set=(cards={},days={},my={},talks={})=>({S:{...F.blank(),cards,days},lists:{cards:my,talks}});
 const backup=d=>({app:'flipzy',version:1,...d});
 
-test('every built-in card has all its parts and its own id',()=>{
-  const ids=new Set();
-  for(const[k,t]of Object.entries(RAW))for(const l of t.trim().split('\n')){
-    assert.equal(l.split('|').length,k==='say'?6:7,l); // pronunciation cards have no speaking task
-    ids.add(k+'-'+l.split('|')[0].toLowerCase());
+const all=F.cards(RAW);
+const count=f=>all.reduce((n,c)=>({...n,[f(c)]:(n[f(c)]||0)+1}),{});
+
+test('there are 500 built-in cards, each with a deck and a level',()=>{
+  assert.equal(all.length,500);
+  assert.deepEqual(count(c=>c.k),{work:100,chat:130,native:100,rich:100,say:70});
+  for(const c of all)assert.ok(F.DECKS.includes(c.k)&&F.LEVELS.includes(c.lv),c.id);
+});
+
+test('every built-in card is complete and well formed',()=>{
+  for(const[k,t]of Object.entries(RAW))for(const l of t.trim().split('\n'))
+    if(!l.startsWith('# '))assert.equal(l.split('|').length,k==='say'?6:7,l); // pronunciation cards have no speaking task
+  for(const c of all){
+    for(const f of['w','pos','say','m','x','t',...(c.k==='say'?[]:['p'])])assert.ok(c[f]&&c[f]===c[f].trim(),`${c.id} ${f}`);
+    assert.match(c.x,/\*[^*]+\*/,c.id+' has no highlight');
+    assert.equal(c.x.split('*').length%2,1,c.id+' has an unpaired star');
+    assert.match(c.say,/[A-Z]{2}/,c.id+' has no stressed part');
+    for(const f of['m','x','t','p'])assert.equal(String(c[f]||'').split('"').length%2,1,`${c.id} ${f} has an unpaired quote`);
+    if(c.k!=='say')assert.doesNotMatch(c.m,/\.$/,c.id+' meaning ends with a full stop');
   }
-  assert.equal(ids.size,160);
+});
+
+test('no word appears twice, in any deck',()=>{
+  const w=count(c=>c.w.toLowerCase());
+  assert.deepEqual(Object.keys(w).filter(k=>w[k]>1),[]);
+  assert.equal(new Set(all.map(c=>c.id)).size,500);
+});
+
+test('new cards come from every deck and level, and skipped ones stay out',()=>{
+  const S=F.blank(),pick=()=>F.plan(all,S,'2026-12-31',30).map(id=>all.find(c=>c.id===id));
+  assert.equal(new Set(pick().map(c=>c.k)).size,5);
+  assert.equal(new Set(pick().map(c=>c.lv)).size,3);
+  S.set.skip=['B1','C1'];S.set.off=['say'];
+  assert.ok(pick().length===30&&pick().every(c=>c.lv==='B2'&&c.k!=='say'));
+  assert.equal(F.plan(all,F.blank(),'2026-12-31',999).length,500);
 });
 
 test('boxes move up when you know a card and back when you forget it',()=>{
@@ -58,11 +86,11 @@ test('a damaged or hostile backup is cleaned',()=>{
   const d=F.readBackup(JSON.parse(`{"app":"flipzy","S":{
     "cards":{"ok":{"b":99,"d":"2026-01-01","l":7,"n":"<b>","x":-2},"<img>":{"b":1,"d":"2026-01-01"},"bad-day":{"b":1,"d":"<img>"},"gone":null},
     "days":{"2026-01-01":{"n":"<img>","s":2},"nope":{"n":1}},
-    "set":{"goal":"<img>","rate":"x","first":"<img>","off":["work","<img>"]}},
+    "set":{"goal":"<img>","rate":"x","first":"<img>","off":["work","<img>"],"skip":["B2","<img>"]}},
     "lists":{"cards":{"my-x":{"w":5,"m":"no word"}},"talks":{"t":{"kind":"talk","fixes":"x","at":"<img>"}}}}`));
   assert.deepEqual(d.S.cards,{ok:{b:7,d:'2026-01-01',l:'',n:0,x:0}});
   assert.deepEqual(d.S.days,{'2026-01-01':{s:2}});
-  assert.deepEqual(d.S.set,{goal:20,first:'auto',rate:1,voice:'',off:['work']});
+  assert.deepEqual(d.S.set,{goal:20,first:'auto',rate:1,voice:'',off:['work'],skip:['B2']});
   assert.deepEqual(d.lists.cards,{});
   assert.ok(!JSON.stringify(d).includes('<img>'));
 });

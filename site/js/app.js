@@ -8,22 +8,22 @@ const plain=s=>String(s??'').replace(/\*/g,'');
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const clone=o=>JSON.parse(JSON.stringify(o));
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const utc=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8));
 const dueIn=d=>{const n=Math.round((utc(d)-utc(F.day()))/864e5);return n<=0?'today':n===1?'tomorrow':n===7?'in a week':n<14?`in ${n} days`:n<90?`in ${Math.round(n/7)} weeks`:`in ${Math.round(n/30)} months`};
-const KIND={work:'Workplace',chat:'Everyday',rich:'Advanced words',say:'Pronunciation',mine:'My cards'};
+const KIND={work:'Workplace',chat:'Everyday',native:'Native phrases',rich:'Richer words',say:'Pronunciation',mine:'My cards'};
+const GRADE={B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced'};
 const LEVEL={new:'New card',learning:'Learning',known:'Known'};
 const SCORE={3:'That sounds natural',2:'Nearly there',1:"Let's fix this one"};
 const VIEWS=['practice','cards','speaking','progress'];
-const BUILT=Object.entries(RAW).flatMap(([k,t])=>t.trim().split('\n').map(l=>{const[w,pos,say,m,x,tip,p]=l.split('|');return{id:k+'-'+slug(w),k,w,pos,say,m,x,t:tip,p}}));
+const BUILT=F.cards(RAW);
 const INDEX=new Map(BUILT.map(c=>[c.id,c]));
 
 let S=F.blank(),mine=new Map(),talks=[],queue=[],extra=0,today=F.day(),last=null,shown='';
 // `ask` (Claude) and `mic.d` (the microphone) are not connected yet. Everything that needs them stays hidden until they are.
 let ask,ctl=null,clock=null,more=null;
-const ui={flip:false,fb:null,rep:null,q:'',find:'',kind:'',stat:'',only:'',topic:Math.floor(utc(F.day())/864e5)%TOPICS.length,left:60,secs:0,tfb:null,dlg:null};
+const ui={flip:false,fb:null,rep:null,q:'',find:'',kind:'',stat:'',lv:'',only:'',topic:Math.floor(utc(F.day())/864e5)%TOPICS.length,left:60,secs:0,tfb:null,dlg:null};
 const drafts={card:'',rep:'',talk:''};
 const dlgEl=$('#dlg'),tellEl=$('#tell');
 const all=()=>[...mine.values(),...BUILT];
@@ -163,13 +163,13 @@ function stack(isNew){
   const mean=side(c)==='meaning',tag=q.again?'Second look':q.free?'Extra practice':LEVEL[F.level(S.cards[c.id])];
   const word=HEAR[c.id]||c.w.replace(/ \/ /g,', ');
   el.innerHTML=queue.slice(1,3).map(x=>`<i style="--d:var(--${byId(x.id)?.k||'chat'})"></i>`).join('')+`<article class="card ${ui.flip?'on':''} ${isNew?'new':''}" style="--d:var(--${c.k})" data-do="flip"><div>
-<div class="face front" ${ui.flip?'inert':''}><p class="strip"><span>${KIND[c.k]}</span><span>${tag}</span></p><div class="in">${mean?`<h2 class="def">${nice(cap(c.m))}</h2><p class="pos">${nice(c.pos)}</p><p class="cue">Which word or phrase is it?</p>`:`<h2>${nice(c.w)}</h2><p class="pos">${nice(c.pos)}${c.k!=='say'&&c.say?`, ${esc(c.say)}`:''}</p><p class="cue">${c.k==='say'?'How do you say it? Try first, then listen.':'What does it mean?'}</p><div class="row">${hearBtn(word)}${hearBtn(word,'Slower',1)}</div>`}</div></div>
+<div class="face front" ${ui.flip?'inert':''}><p class="strip"><span>${KIND[c.k]}${c.lv?', '+c.lv:''}</span><span>${tag}</span></p><div class="in">${mean?`<h2 class="def">${nice(cap(c.m))}</h2><p class="pos">${nice(c.pos)}</p><p class="cue">Which word or phrase is it?</p>`:`<h2>${nice(c.w)}</h2><p class="pos">${nice(c.pos)}${c.k!=='say'&&c.say?`, ${esc(c.say)}`:''}</p><p class="cue">${c.k==='say'?'How do you say it? Try first, then listen.':'What does it mean?'}</p><div class="row">${hearBtn(word)}${hearBtn(word,'Slower',1)}</div>`}</div></div>
 <div class="face back" ${ui.flip?'':'inert'}>${backIn(c)}</div></div></article>`;
 }
 function finish(){
-  const n=done(),day=F.day(),off=Object.keys(RAW).every(k=>S.set.off.includes(k)),ready=F.plan(all(),S,day,1).length;
+  const n=done(),day=F.day(),off=Object.keys(RAW).every(k=>S.set.off.includes(k))||F.LEVELS.every(v=>S.set.skip.includes(v)),ready=F.plan(all(),S,day,1).length;
   const back=Object.values(S.cards).filter(p=>p?.b&&p.d>day&&p.d<=F.add(day,1)).length;
-  return`<div class="face front"><p class="strip" style="--d:var(--chat)"><span>${n?'Finished':'No cards'}</span><span>${many(F.streak(S.days,day),'day')} in a row</span></p><div class="in"><h2>${n?'Done for today':'Nothing is due'}</h2><p class="pos">${!n&&off?'Every deck is switched off. Turn one on in Cards.':back?`${many(back,'card')} will come back tomorrow.`:'Come back tomorrow, or add some new cards.'}</p><div class="row cue">${ready?'<button class="main" data-do="ten">Do 10 more</button>':ask?'<button class="main" data-do="more">Get more cards</button>':''}${n?'<button data-do="go" data-to="speaking">Give a one-minute talk</button>':'<button data-do="go" data-to="cards">Open my cards</button>'}</div></div></div>`;
+  return`<div class="face front"><p class="strip" style="--d:var(--chat)"><span>${n?'Finished':'No cards'}</span><span>${many(F.streak(S.days,day),'day')} in a row</span></p><div class="in"><h2>${n?'Done for today':'Nothing is due'}</h2><p class="pos">${!n&&off?'Every deck or every level is switched off. Turn one on in Cards.':back?`${many(back,'card')} will come back tomorrow.`:'Come back tomorrow, or add some new cards.'}</p><div class="row cue">${ready?'<button class="main" data-do="ten">Do 10 more</button>':ask?'<button class="main" data-do="more">Get more cards</button>':''}${n?'<button data-do="go" data-to="speaking">Give a one-minute talk</button>':'<button data-do="go" data-to="cards">Open my cards</button>'}</div></div></div>`;
 }
 function acts(){
   const el=$('#acts'),q=queue[0],p=q&&S.cards[q.id];
@@ -335,7 +335,8 @@ function remember(t){
 function lead(){
   $('#topic').textContent=TOPICS[ui.topic].replace(/(\w)'/g,'$1’');
   const seen=Object.entries(S.cards).filter(([id,p])=>p?.b&&byId(id)&&byId(id).k!=='say').sort((a,b)=>b[1].l<a[1].l?-1:1).map(([id])=>byId(id));
-  const pool=seen.length>1?seen.slice(0,12):BUILT.filter(c=>c.k!=='say').filter((c,i)=>i%40<6);
+  const pool=seen.length>1?seen.slice(0,12):['work','chat','native','rich'].flatMap(k=>BUILT.filter(c=>c.k===k&&!S.set.skip.includes(c.lv)).slice(0,6));
+  if(pool.length<2)pool.push(...BUILT.slice(0,2));
   const a=pool[ui.topic*2%pool.length],b=pool[(ui.topic*2+1)%pool.length];
   ui.use=[a.w,b.w];
   $('#use').innerHTML=`Try to use <b>${nice(a.w)}</b> and <b>${nice(b.w)}</b>.`;
@@ -403,11 +404,14 @@ function tiles(){
     return`<div class="tile" style="--d:var(--${k})"><button data-do="kind" data-k="${k}" aria-pressed="${ui.kind===k}">${KIND[k]}</button><p>${l.length?`${many(l.length,'card')}, ${n.known} known, ${n.learning} learning`:'Words you add yourself'}</p><div class="bar"><i style="width:${w(n.known)}%"></i><i style="width:${w(n.learning)}%"></i></div><label><input type="checkbox" id="on-${k}" data-k="${k}" ${S.set.off.includes(k)?'':'checked'}>In practice</label></div>`;
   }).join('');
 }
+function levels(){
+  $('#levels').innerHTML=`<legend>Levels in practice</legend><div class="seg">${F.LEVELS.map(v=>`<label><input type="checkbox" id="lv-${v}" data-lv="${v}" ${S.set.skip.includes(v)?'':'checked'}><span>${v} ${GRADE[v]}, ${many(BUILT.filter(c=>c.lv===v).length,'card')}</span></label>`).join('')}</div>`;
+}
 const status=p=>{const v=F.level(p);return v==='new'?'New':`${LEVEL[v]}, ${p.d<=F.day()?'due today':'back '+dueIn(p.d)}`};
 function list(){
   const t=ui.find.trim().toLowerCase();
-  const l=all().filter(c=>(!ui.kind||c.k===ui.kind)&&(!ui.stat||F.level(S.cards[c.id])===ui.stat)&&(!t||(c.w+' '+c.m).toLowerCase().includes(t)));
-  $('#list').innerHTML=l.length?`<div class="rows">${l.map(c=>`<button class="item" data-do="open" data-id="${esc(c.id)}"><i class="chip" style="--d:var(--${c.k})"></i><span><b>${nice(c.w)}</b><span class="m">${nice(c.m)}</span></span><em>${status(S.cards[c.id]).replace(', ',',<br>')}</em></button>`).join('')}</div>`:`<p class="empty">${ui.kind==='mine'&&!mine.size?'No cards of your own yet. Add a word you met today.':'No cards match. Try another word or another filter.'}</p>`;
+  const l=all().filter(c=>(!ui.kind||c.k===ui.kind)&&(!ui.stat||F.level(S.cards[c.id])===ui.stat)&&(!ui.lv||c.lv===ui.lv)&&(!t||(c.w+' '+c.m).toLowerCase().includes(t)));
+  $('#list').innerHTML=l.length?`<div class="rows">${l.map(c=>`<button class="item" data-do="open" data-id="${esc(c.id)}"><i class="chip" style="--d:var(--${c.k})"></i><span><b>${nice(c.w)}${c.lv?` <small>${c.lv}</small>`:''}</b><span class="m">${nice(c.m)}</span></span><em>${status(S.cards[c.id]).replace(', ',',<br>')}</em></button>`).join('')}</div>`:`<p class="empty">${ui.kind==='mine'&&!mine.size?'No cards of your own yet. Add a word you met today.':'No cards match. Try another word or another filter.'}</p>`;
 }
 function dlg(what,html){
   ui.dlg=what;dlgEl.innerHTML=html;
@@ -418,7 +422,7 @@ function dlg(what,html){
 function openCard(id){
   const c=byId(id),p=S.cards[id];
   if(!c)return;
-  dlg({what:'card',id},`<div class="stackd" style="--d:var(--${c.k})"><div class="face back">${backIn(c)}</div><p class="small">${KIND[c.k]}. ${status(p)}.</p><div class="row"><button class="main" data-do="now" data-id="${esc(id)}">Practise now</button>${F.level(p)!=='known'?`<button data-do="known" data-id="${esc(id)}">I know this already</button>`:''}${c.k==='mine'?`<button data-do="edit" data-id="${esc(id)}">Edit</button><button data-do="del" data-id="${esc(id)}">Delete</button>`:''}<button data-do="close">Close</button></div></div>`);
+  dlg({what:'card',id},`<div class="stackd" style="--d:var(--${c.k})"><div class="face back">${backIn(c)}</div><p class="small">${KIND[c.k]}${c.lv?`, ${c.lv} ${GRADE[c.lv]}`:''}. ${status(p)}.</p><div class="row"><button class="main" data-do="now" data-id="${esc(id)}">Practise now</button>${F.level(p)!=='known'?`<button data-do="known" data-id="${esc(id)}">I know this already</button>`:''}${c.k==='mine'?`<button data-do="edit" data-id="${esc(id)}">Edit</button><button data-do="del" data-id="${esc(id)}">Delete</button>`:''}<button data-do="close">Close</button></div></div>`);
 }
 function addCard(c={}){
   const f=(n,l,v,area,hint='')=>`<label class="f">${l}${area?`<textarea id="f-${n}" name="${n}" rows="2" maxlength="300" placeholder="${hint}">${esc(v)}</textarea>`:`<input id="f-${n}" name="${n}" maxlength="90" autocomplete="off" placeholder="${hint}" value="${esc(v)}">`}</label>`;
@@ -512,7 +516,7 @@ function tell(t,undoIt){
 function refresh(){
   const v=view(),typing=/^(say|talk)$/.test(document.activeElement?.id);
   if(v==='practice'){if(!typing)practice()}
-  else if(v==='cards'){tiles();list();$('#more').hidden=!ask}
+  else if(v==='cards'){tiles();levels();list();$('#more').hidden=!ask}
   else if(v==='speaking'){lead();if(!typing)talkbox();log()}
   else{stats();trouble();settings()}
 }
@@ -571,7 +575,9 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='file'){if(t.files[0])readFile(t.files[0]);t.value=''}
   else if(t.id==='stat'){ui.stat=t.value;list()}
+  else if(t.id==='level'){ui.lv=t.value;list()}
   else if(t.id==='only'){ui.only=t.value;log()}
+  else if(t.dataset.lv){act({t:'set',k:'skip',v:t.checked?S.set.skip.filter(v=>v!==t.dataset.lv):[...S.set.skip,t.dataset.lv]});deal()}
   else if(t.dataset.k){act({t:'set',k:'off',v:t.checked?S.set.off.filter(k=>k!==t.dataset.k):[...S.set.off,t.dataset.k]});deal()}
   else if(t.dataset.i)more.cards[t.dataset.i].skip=!t.checked;
   else if(t.closest('#settings')){act({t:'set',k:t.name,v:/goal|rate/.test(t.name)?+t.value:t.value});deal();stats()}

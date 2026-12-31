@@ -6,7 +6,8 @@ It's a static web page: no server, no build step and no account.
 
 ## What it does
 
-- **160 built-in cards** in four decks: workplace, everyday, advanced words and pronunciation
+- **500 built-in cards** in five decks: workplace, everyday, native phrases, richer words and pronunciation
+- **Three levels**: B1 intermediate, B2 upper intermediate and C1 advanced. Switch off any you don't need. The levels are a rough guide, not an official list.
 - **Your own cards**, which you can add, edit and delete
 - **Spaced repetition**: each card sits in a box from 1 to 7 and returns after 1, 3, 7, 16, 35, 75 or 150 days
 - **Reading aloud**, using your browser's voice
@@ -42,7 +43,7 @@ Progress is saved in your browser, on that device only. Nothing is sent anywhere
 site/                the web page, exactly as published
   index.html
   css/style.css
-  js/decks.js        the built-in cards, one per line
+  js/decks.js        the built-in cards, one per line, grouped by level
   js/logic.js        scheduling and backup rules, with no page or storage
   js/app.js          the page itself
   fonts/             Gabarito, under the SIL Open Font License
