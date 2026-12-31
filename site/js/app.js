@@ -13,11 +13,6 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const utc=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8));
 const dueIn=d=>{const n=Math.round((utc(d)-utc(F.day()))/864e5);return n<=0?'today':n===1?'tomorrow':n===7?'in a week':n<14?`in ${n} days`:n<90?`in ${Math.round(n/7)} weeks`:`in ${Math.round(n/30)} months`};
-// The same data always gives the same text, whatever order its keys are in
-const sig=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
-// This browser's own storage. No value reads, null removes.
-const box=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch{}return null};
-
 const KIND={work:'Workplace',chat:'Everyday',rich:'Advanced words',say:'Pronunciation',mine:'My cards'};
 const LEVEL={new:'New card',learning:'Learning',known:'Known'};
 const SCORE={3:'That sounds natural',2:'Nearly there',1:"Let's fix this one"};
@@ -26,6 +21,7 @@ const BUILT=Object.entries(RAW).flatMap(([k,t])=>t.trim().split('\n').map(l=>{co
 const INDEX=new Map(BUILT.map(c=>[c.id,c]));
 
 let S=F.blank(),mine=new Map(),talks=[],queue=[],extra=0,today=F.day(),last=null,shown='';
+// `ask` (Claude) and `mic.d` (the microphone) are not connected yet. Everything that needs them stays hidden until they are.
 let ask,ctl=null,clock=null,more=null;
 const ui={flip:false,fb:null,rep:null,q:'',find:'',kind:'',stat:'',only:'',topic:Math.floor(utc(F.day())/864e5)%TOPICS.length,left:60,secs:0,tfb:null,dlg:null};
 const drafts={card:'',rep:'',talk:''};
@@ -35,103 +31,61 @@ const byId=id=>mine.get(id)||INDEX.get(id);
 const done=()=>S.days[F.day()]?.n||0;
 const view=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'practice';
 
-/* Saving. Signed in: a private place on this page, per person. Otherwise: this browser. */
-const store={mode:'wait',seen:false,ready:false,slow:false,exists:false,wrote:false,unsent:false,busy:false,dirty:null,flight:null,early:[],tries:0,lists:null};
-const waiting=()=>!store.seen&&!store.slow;
+/* Saving. Everything stays in this browser and is written after every change. */
+const KEY='flipzy';
+let lists={cards:{},talks:{}};
 function banner(t){$('#alert').hidden=!t;$('#alert .wrap').textContent=t||''}
-function act(o){
-  const patch=F.apply(S,o);
-  if(!store.ready)store.early.push(o);
-  store.dirty=F.merge(store.dirty||{},patch);
-  save();
+function load(){
+  let old=null;
+  try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+  S=F.merge(F.blank(),old?.S||{});
+  lists=F.merge({cards:{},talks:{}},old?.lists||{});
+  spread();
 }
-async function save(){
-  if(store.mode==='local'){store.dirty=null;box('flipzy',{S,lists:store.lists});return}
-  if(store.mode==='stopped'){box('flipzy.unsent',store.dirty);return}
-  if(!store.ready||store.busy||!store.dirty)return;
-  clearTimeout(store.again);
-  store.busy=true;
-  const p=store.flight=store.dirty;store.dirty=null;
-  try{
-    if(store.exists)await store.doc.update(p).catch(e=>{if(e?.code!=='invalid_argument')throw e;return store.doc.set(clone(S))});
-    else await store.doc.set(clone(S));
-    store.exists=store.wrote=true;store.tries=0;
-    if(store.unsent){store.unsent=false;box('flipzy.unsent',null);banner('')}
-  }catch(e){
-    store.dirty=F.merge(p,store.dirty||{});store.busy=false;store.flight=null;
-    if(e?.code==='invalid_argument'&&!store.wrote)return goLocal('You can use this copy but not save to it, so your progress stays in this browser.');
-    store.unsent=true;box('flipzy.unsent',store.dirty);
-    if(/revoked|granted|capability|quota/.test(e?.code))return stopped();
-    banner('Not saved yet. Flipzy will keep trying.');
-    store.again=setTimeout(save,[4e3,15e3,6e4][Math.min(store.tries++,2)]);
-    return;
-  }
-  store.busy=false;store.flight=null;
-  if(store.dirty)save();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({S,lists}));banner('')}
+  catch{banner('This browser isn’t letting Flipzy save, so new answers will be lost when you close the page. Export your progress from the Progress tab to keep it.')}
 }
-function stopped(){store.mode='stopped';banner('Flipzy lost its connection to your saved progress. Reload the page to reconnect. New answers are kept in this browser until then.')}
-function lost(){if(store.mode==='local')return;if(store.seen)stopped();else goLocal("Your saved progress can't be reached, so today's practice stays in this browser.")}
-// Progress arriving from the saved copy, on load and when another device changes it
-function take(snap){
-  if(store.mode!=='cloud')return;
-  const sure=!snap.metadata.fromCache;
-  if(!snap.exists&&!sure)return;
-  const was=sig(S),base=F.merge(F.blank(),snap.exists?clone(snap.data()):{});
-  if(snap.exists)store.exists=true;
-  if(store.ready)S=F.merge(base,F.merge(store.flight||{},store.dirty||{}));
-  else{
-    S=base;store.dirty=null;
-    const old=sure&&box('flipzy.unsent');
-    if(old){S=F.merge(S,old);store.dirty=old;store.unsent=true}
-    for(const o of store.early)store.dirty=F.merge(store.dirty||{},F.apply(S,o));
-    if(sure){store.early=[];store.ready=true;clearTimeout(store.timer);banner('')}
-  }
-  const first=!store.seen;store.seen=true;
-  if(first||was!==sig(S)){deal();refresh()}
-  save();
+// The page works from sorted copies of the two lists
+function spread(){
+  mine=new Map(Object.entries(lists.cards).map(([id,c])=>[id,{...c,id,k:'mine'}]));
+  talks=Object.entries(lists.talks).map(([id,t])=>({...t,id})).sort((a,b)=>b.at-a.at);
 }
-function goLocal(msg){
-  clearTimeout(store.timer);
-  if(store.seen)store.lists={cards:Object.fromEntries([...mine].map(([id,{k,...c}])=>[id,c])),talks:Object.fromEntries(talks.map(t=>[t.id,t]))};
-  else{
-    const old=box('flipzy');
-    S=F.merge(F.blank(),old?.S||{});store.lists=F.merge({cards:{},talks:{}},old?.lists||{});
-    for(const o of store.early)F.apply(S,o);
-  }
-  const some=store.early.length;
-  store.early=[];store.mode='local';store.ready=store.seen=true;store.dirty=null;
-  if(some||msg)save();
-  banner(msg);
-  for(const n of['cards','talks'])rows(n,Object.entries(store.lists[n]).map(([id,v])=>({...v,id})));
-}
-function rows(name,list){
-  if(name==='cards'){mine=new Map(list.map(c=>[c.id,{...c,k:'mine'}]));if(!waiting())deal()}
-  else talks=list.sort((a,b)=>b.at-a.at);
-  refresh();
-}
+function act(o){F.apply(S,o);save()}
 // Adds, replaces or (with null) deletes one of my cards or one saved sentence
 async function put(name,id,v){
-  if(store.mode==='cloud'){const d=store.list(name).doc(id);return v?d.set(v):d.delete()}
-  if(store.mode!=='local')throw{code:'unavailable'};
-  if(v)store.lists[name][id]=v;else delete store.lists[name][id];
-  save();
-  rows(name,Object.entries(store.lists[name]).map(([id,v])=>({...v,id})));
+  if(v)lists[name][id]=v;else delete lists[name][id];
+  save();spread();
+  if(name==='cards')deal();
+  refresh();
 }
-async function connect(){
-  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
-  use('tts').then(t=>{ear.t=t;refresh()});
-  use('dictation').then(d=>{mic.d=d;if(d)wire(d);refresh()});
-  use('sample').then(s=>{ask=s;refresh()});
-  store.timer=setTimeout(()=>{store.slow=true;banner("Your saved progress hasn't loaded yet. You can start, and Flipzy will add today's answers when it does.");deal();refresh()},1e4);
-  const[db,user]=await Promise.all([use('db'),use('user')]);
-  const id=db&&user?await user.id().catch(()=>null):null;
-  if(!id)return goLocal('');
-  const home='data/users/'+id;
-  store.doc=db.doc(home+'/progress');
-  store.list=n=>db.collection(home+'/lists/'+n);
-  store.mode='cloud';
-  store.doc.onSnapshot(take,lost);
-  for(const n of['cards','talks'])store.list(n).onSnapshot(s=>rows(n,s.docs.map(d=>({...d.data(),id:d.id}))),lost);
+
+/* Backups */
+function useData(d){
+  S=d.S;lists=d.lists;
+  save();spread();
+  queue=[];extra=0;last=null;ui.flip=false;
+  deal();refresh();
+}
+function exportData(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'flipzy',version:1,exported:new Date().toISOString(),S,lists},null,1)],{type:'application/json'}));
+  a.download=`flipzy-${F.day()}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}
+let incoming=null;
+async function readFile(file){
+  try{incoming=F.readBackup(JSON.parse(await file.text()))}catch{incoming=null}
+  if(!incoming)return tell('That isn’t a Flipzy backup, so nothing was changed.');
+  const n=Object.keys(incoming.S.cards).length,m=Object.keys(incoming.lists.cards).length,t=Object.keys(incoming.lists.talks).length;
+  dlg({what:'import'},`<div class="stackd"><h2>Import this backup?</h2><p>It has progress on ${many(n,'card')}, ${many(m,'card')} of your own and ${many(t,'saved sentence')}.</p><p class="small">Adding keeps what’s already here. If both have the same card, the most recent answer wins. Replacing removes what’s here first.</p><div class="row"><button class="main" data-do="importadd">Add to what’s here</button><button data-do="importall">Replace everything</button><button data-do="close">Cancel</button></div></div>`);
+}
+function takeIn(d){
+  const old=clone({S,lists});
+  useData(d);
+  dlgEl.close();
+  tell('Backup imported.',()=>useData(old));
 }
 
 /* Today's cards */
@@ -147,7 +101,7 @@ function deal(){
   queue=[...stay,...kept.filter(q=>q.free).filter(rest),...ids.map(id=>({id})).filter(rest),...kept.filter(q=>q.again).filter(rest)];
 }
 function flip(){
-  if(!queue[0]||waiting())return;
+  if(!queue[0])return;
   ui.flip=!ui.flip;ui.rep=null;drafts.rep='';hush();
   if(mic.to)micOff();
   const c=$('.card');
@@ -193,11 +147,11 @@ const side=c=>c.k==='say'?'word':S.set.first!=='auto'?S.set.first:(S.cards[c.id]
 function practice(isNew){
   while(queue[0]&&!byId(queue[0].id))queue.shift();
   const q=queue[0],n=done(),left=queue.filter(x=>!x.again).length,total=n+left,day=F.day();
-  $('#count').textContent=waiting()?'Getting your cards':!q?(n?`${many(n,'card')} done today`:'Nothing to practise'):n?`${n} of ${total} cards done`:`${many(total,'card')} for today`;
+  $('#count').textContent=!q?(n?`${many(n,'card')} done today`:'Nothing to practise'):n?`${n} of ${total} cards done`:`${many(total,'card')} for today`;
   $('#undo').disabled=!last;
   const ks=Object.entries(S.cards).filter(([id,p])=>p?.l===day&&byId(id)).map(([id])=>byId(id).k);
   $('#pips').style.gap=total>45?'1px':'';
-  $('#pips').innerHTML=waiting()?'':Array.from({length:total},(_,i)=>i<n?`<i class="done" ${ks[i]?`style="--d:var(--${ks[i]})"`:''}></i>`:i===n&&q&&!q.again?'<i class="now"></i>':'<i></i>').join('');
+  $('#pips').innerHTML=Array.from({length:total},(_,i)=>i<n?`<i class="done" ${ks[i]?`style="--d:var(--${ks[i]})"`:''}></i>`:i===n&&q&&!q.again?'<i class="now"></i>':'<i></i>').join('');
   stack(isNew);acts();panel();
 }
 const backIn=c=>`<div class="in"><div class="row"><h2>${nice(c.w)}</h2>${hearBtn(HEAR[c.id]||c.w.replace(/ \/ /g,', '))}</div>
@@ -205,7 +159,6 @@ ${c.k==='say'?`<p class="big">${esc(c.say)}</p>`:c.say?`<p>${esc(c.say)}</p>`:''
 <p class="mean">${nice(cap(c.m))}</p>${c.x?`<p class="ex">${mark(c.x)}</p><div class="row">${hearBtn(plain(c.x),'Hear the sentence')}</div>`:''}${c.t?`<p class="tip">${nice(c.t)}</p>`:''}</div>`;
 function stack(isNew){
   const el=$('#stack'),q=queue[0],c=q&&byId(q.id);
-  if(waiting())return;
   if(!c){el.innerHTML=`<article class="card" style="cursor:default"><div>${finish()}</div></article>`;return}
   const mean=side(c)==='meaning',tag=q.again?'Second look':q.free?'Extra practice':LEVEL[F.level(S.cards[c.id])];
   const word=HEAR[c.id]||c.w.replace(/ \/ /g,', ');
@@ -221,7 +174,7 @@ function finish(){
 function acts(){
   const el=$('#acts'),q=queue[0],p=q&&S.cards[q.id];
   el.className=q&&ui.flip?'three':'';
-  if(waiting()||!q){el.innerHTML='';return}
+  if(!q){el.innerHTML='';return}
   if(!ui.flip){el.innerHTML='<button class="main" data-do="flip">Flip the card</button><p class="keys">Space flips, L listens, then 1, 2 or 3 to answer</p>';return}
   const when=g=>!g?'again soon':q.again?'tomorrow':q.free&&p?.b?'no change':dueIn(F.add(F.day(),F.GAP[F.next(p,g)]));
   el.innerHTML=['Forgot','Almost','Got it'].map((t,g)=>`<button class="${g===2?'main':''}" data-do="grade" data-g="${g}">${t}<span>${when(g)}</span></button>`).join('');
@@ -230,7 +183,7 @@ function acts(){
 /* The speaking panel beside the card */
 function panel(){
   const el=$('#panel'),q=queue[0],c=q&&byId(q.id);
-  el.hidden=waiting()||!c&&!done();
+  el.hidden=!c&&!done();
   if(el.hidden)return;
   if(!c){
     const day=F.day(),l=Object.entries(S.cards).filter(([id,p])=>p?.l===day&&byId(id)).sort((a,b)=>a[1].d<b[1].d?-1:1);
@@ -447,14 +400,14 @@ function tiles(){
     const l=k==='mine'?[...mine.values()]:BUILT.filter(c=>c.k===k),n={new:0,learning:0,known:0};
     for(const c of l)n[F.level(S.cards[c.id])]++;
     const w=x=>l.length?x/l.length*100:0;
-    return`<div class="tile" style="--d:var(--${k})"><button data-do="kind" data-k="${k}" aria-pressed="${ui.kind===k}">${KIND[k]}</button><p>${l.length?`${many(l.length,'card')}, ${n.known} known, ${n.learning} learning`:'Words you add yourself, or get from Claude'}</p><div class="bar"><i style="width:${w(n.known)}%"></i><i style="width:${w(n.learning)}%"></i></div><label><input type="checkbox" id="on-${k}" data-k="${k}" ${S.set.off.includes(k)?'':'checked'}>In practice</label></div>`;
+    return`<div class="tile" style="--d:var(--${k})"><button data-do="kind" data-k="${k}" aria-pressed="${ui.kind===k}">${KIND[k]}</button><p>${l.length?`${many(l.length,'card')}, ${n.known} known, ${n.learning} learning`:'Words you add yourself'}</p><div class="bar"><i style="width:${w(n.known)}%"></i><i style="width:${w(n.learning)}%"></i></div><label><input type="checkbox" id="on-${k}" data-k="${k}" ${S.set.off.includes(k)?'':'checked'}>In practice</label></div>`;
   }).join('');
 }
 const status=p=>{const v=F.level(p);return v==='new'?'New':`${LEVEL[v]}, ${p.d<=F.day()?'due today':'back '+dueIn(p.d)}`};
 function list(){
   const t=ui.find.trim().toLowerCase();
   const l=all().filter(c=>(!ui.kind||c.k===ui.kind)&&(!ui.stat||F.level(S.cards[c.id])===ui.stat)&&(!t||(c.w+' '+c.m).toLowerCase().includes(t)));
-  $('#list').innerHTML=l.length?`<div class="rows">${l.map(c=>`<button class="item" data-do="open" data-id="${esc(c.id)}"><i class="chip" style="--d:var(--${c.k})"></i><span><b>${nice(c.w)}</b><span class="m">${nice(c.m)}</span></span><em>${status(S.cards[c.id]).replace(', ',',<br>')}</em></button>`).join('')}</div>`:`<p class="empty">${ui.kind==='mine'&&!mine.size?'No cards of your own yet. Add a word you met today, or ask Claude for a set on any topic.':'No cards match. Try another word or another filter.'}</p>`;
+  $('#list').innerHTML=l.length?`<div class="rows">${l.map(c=>`<button class="item" data-do="open" data-id="${esc(c.id)}"><i class="chip" style="--d:var(--${c.k})"></i><span><b>${nice(c.w)}</b><span class="m">${nice(c.m)}</span></span><em>${status(S.cards[c.id]).replace(', ',',<br>')}</em></button>`).join('')}</div>`:`<p class="empty">${ui.kind==='mine'&&!mine.size?'No cards of your own yet. Add a word you met today.':'No cards match. Try another word or another filter.'}</p>`;
 }
 function dlg(what,html){
   ui.dlg=what;dlgEl.innerHTML=html;
@@ -542,7 +495,7 @@ function settings(){
   const el=$('#settings');
   if(el.contains(document.activeElement))return;
   const seg=(k,title,opts)=>`<fieldset><legend>${title}</legend><div class="seg">${opts.map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}" ${String(S.set[k])===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-  el.innerHTML=`<h2 style="margin-bottom:16px">Settings</h2>${seg('goal','Cards a day',[[10,'10, about 5 min'],[20,'20, about 10 min'],[40,'40, about 20 min']])}${seg('first','Show first',[['auto','Mix'],['word','The word'],['meaning','The meaning']])}<p class="small" style="margin:-10px 0 20px">Mix shows the word while it’s new, then the meaning once you know it better.</p>${canHear()?seg('rate','Reading speed',[[.8,'Slower'],[1,'Normal'],[1.15,'Faster']]):''}${ear.t&&!ear.off?seg('voice','Voice',[['','My default'],['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']]):''}<p class="small">${store.mode==='cloud'?'Your progress is saved with this page. Only you can see it.':store.mode==='local'?'Your progress is saved in this browser only.':''}</p>`;
+  el.innerHTML=`<h2 style="margin-bottom:16px">Settings</h2>${seg('goal','Cards a day',[[10,'10, about 5 min'],[20,'20, about 10 min'],[40,'40, about 20 min']])}${seg('first','Show first',[['auto','Mix'],['word','The word'],['meaning','The meaning']])}<p class="small" style="margin:-10px 0 20px">Mix shows the word while it’s new, then the meaning once you know it better.</p>${canHear()?seg('rate','Reading speed',[[.8,'Slower'],[1,'Normal'],[1.15,'Faster']]):''}${ear.t&&!ear.off?seg('voice','Voice',[['','My default'],['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']]):''}<p class="small">Your progress is saved in this browser only. Export a copy now and then, so you can bring it back or move it to another device.</p><div class="row" style="margin-top:12px"><button data-do="export">Export my progress</button><button data-do="import">Import a backup</button></div>`;
 }
 
 /* Page */
@@ -590,6 +543,8 @@ const DO={
     act({t:'known',id,day:F.day()});queue=queue.filter(q=>q.id!==id);deal();dlgEl.close();refresh();
     tell(`“${byId(id).w}” will come back in 11 weeks.`,()=>{act({t:'put',id,prev});deal();refresh()});
   },
+  export:exportData,import(){$('#file').click()},
+  importadd(){takeIn(F.combine({S,lists},incoming))},importall(){takeIn(incoming)},
   add:()=>addCard(),edit:b=>addCard(byId(b.dataset.id)),fill,save:()=>saveCard($('#form')),make:()=>make(),
   async del(b){
     const id=b.dataset.id,prev=S.cards[id]||null,{k,id:_,...c}=mine.get(id);
@@ -614,7 +569,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='stat'){ui.stat=t.value;list()}
+  if(t.id==='file'){if(t.files[0])readFile(t.files[0]);t.value=''}
+  else if(t.id==='stat'){ui.stat=t.value;list()}
   else if(t.id==='only'){ui.only=t.value;log()}
   else if(t.dataset.k){act({t:'set',k:'off',v:t.checked?S.set.off.filter(k=>k!==t.dataset.k):[...S.set.off,t.dataset.k]});deal()}
   else if(t.dataset.i)more.cards[t.dataset.i].skip=!t.checked;
@@ -633,22 +589,14 @@ document.addEventListener('keydown',e=>{
 });
 dlgEl.addEventListener('click',e=>{if(e.target!==dlgEl)return;const r=dlgEl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlgEl.close()});
 dlgEl.addEventListener('close',()=>{if(dlgEl.open)return;if(ui.dlg?.what!=='card')stopAsk();ui.dlg=null;hush();document.body.append(tellEl)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(F.day()!==today){deal();refresh()}if(store.unsent)save()});
-addEventListener('online',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(F.day()!==today){deal();refresh()}});
+// Another tab saved something: pick it up, so the two don't overwrite each other
+addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;load();last=null;deal();refresh()});
 addEventListener('hashchange',show);
 
-// A new version of the page reloads it. This carries over what you were in the middle of.
-window.claude?.hot?.snapshot(()=>({ui:{...ui,rep:null},drafts,queue,extra,today,more,form:ui.dlg?.what==='add'&&$('#form')?Object.fromEntries(new FormData($('#form'))):null}));
-function start(d){
-  if(d?.ui&&d.today===today){
-    Object.assign(ui,d.ui);Object.assign(drafts,d.drafts);queue=d.queue||[];extra=d.extra||0;more=d.more||null;
-    if(ui.fb?.wait)ui.fb=null;if(ui.tfb?.wait)ui.tfb=null;if(more)more.wait=false;
-    $('#find').value=ui.find;$('#stat').value=ui.stat;$('#only').value=ui.only;
-  }
-  const re=ui.dlg;ui.dlg=null;
-  show();
-  if(re?.what==='add')addCard(d.form||{});else if(re?.what==='more')moreCards();
-  connect();
-}
-if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+load();
+deal();
+show();
+// Ask the browser not to clear saved progress when it runs low on space
+navigator.storage?.persist?.().catch(()=>{});
 }

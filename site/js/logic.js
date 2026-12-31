@@ -20,7 +20,44 @@ merge(a,b){
   return o;
 },
 
-// Applies one action to S and returns only what changed, ready to be saved.
+// Checks a backup file and keeps only what Flipzy understands. Null if it isn't one.
+readBackup(o){
+  if(o?.app!=='flipzy'||!o.S||typeof o.S!=='object')return null;
+  const ID=/^[a-z0-9][a-z0-9-]{0,119}$/i,DAY=/^\d{4}-\d\d-\d\d$/;
+  const num=(v,lo,hi)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):lo,int=(v,hi)=>Math.round(num(v,0,hi));
+  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  const each=(src,key,f)=>{const out={};for(const[k,v]of Object.entries(src||{}))if(key.test(k)&&v&&typeof v==='object'){const r=f(v);if(r)out[k]=r}return out};
+  const S=F.blank(),set=o.S.set||{};
+  S.cards=each(o.S.cards,ID,p=>DAY.test(p.d)?{b:int(p.b,7),d:p.d,l:DAY.test(p.l)?p.l:'',n:int(p.n,1e6),x:int(p.x,1e6)}:null);
+  S.days=each(o.S.days,DAY,d=>({...(d.n>0?{n:int(d.n,1e5)}:{}),...(d.s>0?{s:int(d.s,1e5)}:{})}));
+  if(set.goal>0)S.set.goal=Math.max(1,int(set.goal,200));
+  if(['auto','word','meaning'].includes(set.first))S.set.first=set.first;
+  if(set.rate>0)S.set.rate=num(set.rate,.5,2);
+  if(Array.isArray(set.off))S.set.off=['work','chat','rich','say','mine'].filter(k=>set.off.includes(k));
+  const cards=each(o.lists?.cards,ID,c=>{const r={w:str(c.w,90),pos:str(c.pos,30),say:str(c.say,90),m:str(c.m,300),x:str(c.x,300),t:str(c.t,300),p:str(c.p,300)};return r.w&&r.m?r:null});
+  const talks=each(o.lists?.talks,ID,t=>{
+    const r={kind:t.kind==='talk'?'talk':'card',title:str(t.title,300),said:str(t.said,4000),at:num(t.at,0,8e15)};
+    if(r.kind==='talk')return{...r,good:str(t.good,400),fixes:(Array.isArray(t.fixes)?t.fixes:[]).slice(0,3).map(x=>({said:str(x?.said,400),say:str(x?.say,400),why:str(x?.why,400)}))};
+    return{...r,card:str(t.card,120),better:str(t.better,1600),why:str(t.why,400),score:Math.max(1,int(t.score,3))};
+  });
+  return{S,lists:{cards,talks}};
+},
+
+// Joins two sets of progress. For each card the most recent answer wins. Settings, and my cards that are in both, come from `a`.
+combine(a,b){
+  const cards={...b.S.cards},days={...b.S.days};
+  for(const[id,p]of Object.entries(a.S.cards)){
+    const q=cards[id];
+    if(!q||p&&(p.l>q.l||p.l===q.l&&p.n>=q.n))cards[id]=p;
+  }
+  for(const[d,v]of Object.entries(a.S.days)){
+    const w=days[d]||{},n=Math.max(v.n||0,w.n||0),s=Math.max(v.s||0,w.s||0);
+    days[d]={...(n?{n}:{}),...(s?{s}:{})};
+  }
+  return{S:{...a.S,cards,days},lists:{cards:{...b.lists.cards,...a.lists.cards},talks:{...b.lists.talks,...a.lists.talks}}};
+},
+
+// Applies one action to S and returns only what changed.
 // A card record: b box, d due day, l last seen, n times seen, x times forgotten
 apply(S,o){
   const p=S.cards[o.id];

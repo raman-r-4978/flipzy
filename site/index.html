@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flipzy</title>
-<meta name="claude:search" content="Flashcard app for English vocabulary and speaking, in the style of Anki or Quizlet. You flip cards for workplace phrases, everyday idioms, advanced words and pronunciation, hear them read aloud, say your own sentences and get feedback, and each card returns on a spaced repetition schedule. Large white cards with coloured backs on a coral page, with tabs for practice, cards, speaking and progress.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<meta name="description" content="Flashcards for English vocabulary and speaking, with spaced repetition.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-view="practice">
@@ -20,7 +19,6 @@
 <header><div class="wrap">
 <a class="brand" href="#practice"><svg viewBox="0 0 38 34" aria-hidden="true"><rect x="4" y="6" width="19" height="24" rx="5" transform="rotate(-13 13 18)" fill="#ffd84d"/><rect x="14" y="4" width="19" height="24" rx="5" transform="rotate(10 24 16)" fill="#fff"/><path d="m19.5 18.5 8.6-3.3" stroke="#2a0a12" stroke-width="3" stroke-linecap="round"/></svg>Flipzy</a>
 <nav aria-label="Main"><a href="#practice">Practice</a><a href="#cards">Cards</a><a href="#speaking">Speaking</a><a href="#progress">Progress</a></nav>
-<span class="tools"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>
 </div></header>
 <div id="alert" role="status" hidden><div class="wrap"></div></div>
 
@@ -57,6 +55,7 @@
 
 <dialog id="dlg"></dialog>
 <div id="tell" role="status" hidden></div>
+<input type="file" id="file" accept=".json,application/json" aria-label="Flipzy backup file" hidden>
 <script src="js/decks.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/app.js"></script>

@@ -1,0 +1,235 @@
+{
+ "app": "flipzy",
+ "version": 1,
+ "exported": "2026-12-31T00:00:00.000Z",
+ "S": {
+  "cards": {
+   "chat-break-the-ice": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 0
+   },
+   "my-serendipity": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 1
+   },
+   "chat-look-forward-to": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 1
+   },
+   "my-once-in-a-blue-moon": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 1
+   },
+   "my-elaborate": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 0
+   },
+   "chat-get-along-with": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 1
+   },
+   "chat-under-the-weather": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 1
+   },
+   "my-persuasive": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 0
+   },
+   "my-make-up-for": {
+    "b": 1,
+    "d": "2025-11-06",
+    "l": "2025-11-05",
+    "n": 1,
+    "x": 0
+   }
+  },
+  "days": {
+   "2025-11-05": {
+    "n": 9
+   }
+  }
+ },
+ "lists": {
+  "cards": {
+   "my-serendipity": {
+    "w": "serendipity",
+    "pos": "noun",
+    "say": "",
+    "m": "the occurrence of pleasant or beneficial things by chance in a happy or beneficial way",
+    "x": "Finding that rare book in the small bookstore was pure *serendipity*.",
+    "t": "",
+    "p": ""
+   },
+   "my-once-in-a-blue-moon": {
+    "w": "once in a blue moon",
+    "pos": "idiom",
+    "say": "",
+    "m": "very rarely; almost never",
+    "x": "I only see my old friends *once in a blue moon* now that we live in different cities.",
+    "t": "",
+    "p": ""
+   },
+   "my-elaborate": {
+    "w": "elaborate",
+    "pos": "adjective",
+    "say": "",
+    "m": "involving many carefully arranged parts or details; complicated and detailed",
+    "x": "The company has an *elaborate* plan for expansion into new markets.",
+    "t": "",
+    "p": ""
+   },
+   "my-persuasive": {
+    "w": "persuasive",
+    "pos": "adjective",
+    "say": "",
+    "m": "good at convincing someone to do or believe something",
+    "x": "Her *persuasive* arguments convinced the committee to approve the project.",
+    "t": "",
+    "p": ""
+   },
+   "my-make-up-for": {
+    "w": "make up for",
+    "pos": "phrasal verb",
+    "say": "",
+    "m": "to compensate for something; to make amends",
+    "x": "I'll work extra hours to *make up for* the time I missed.",
+    "t": "",
+    "p": ""
+   },
+   "my-piece-of-cake": {
+    "w": "piece of cake",
+    "pos": "idiom",
+    "say": "",
+    "m": "something very easy to do",
+    "x": "The exam was a *piece of cake* compared to what I expected.",
+    "t": "",
+    "p": ""
+   },
+   "my-take-after": {
+    "w": "take after",
+    "pos": "phrasal verb",
+    "say": "",
+    "m": "to resemble or inherit characteristics from a parent or relative",
+    "x": "He *takes after* his father in both looks and personality.",
+    "t": "",
+    "p": ""
+   },
+   "my-hit-the-nail-on-the-head": {
+    "w": "hit the nail on the head",
+    "pos": "idiom",
+    "say": "",
+    "m": "to be exactly right about something",
+    "x": "You *hit the nail on the head* with that suggestion - it's exactly what we need.",
+    "t": "",
+    "p": ""
+   },
+   "my-come-across": {
+    "w": "come across",
+    "pos": "phrasal verb",
+    "say": "",
+    "m": "to meet or find by chance; to give an impression",
+    "x": "I *came across* an old photo while cleaning the attic.",
+    "t": "",
+    "p": ""
+   },
+   "my-the-ball-is-in-your-court": {
+    "w": "the ball is in your court",
+    "pos": "idiom",
+    "say": "",
+    "m": "it's your decision or responsibility to take action",
+    "x": "I've made my offer - now *the ball is in your court*.",
+    "t": "",
+    "p": ""
+   },
+   "my-inquisitive": {
+    "w": "inquisitive",
+    "pos": "adjective",
+    "say": "",
+    "m": "curious or inquiring; eager to learn",
+    "x": "Children are naturally *inquisitive* and ask many questions.",
+    "t": "",
+    "p": ""
+   },
+   "my-magnificent": {
+    "w": "magnificent",
+    "pos": "adjective",
+    "say": "",
+    "m": "extremely beautiful, impressive, or excellent",
+    "x": "The view from the mountain top was absolutely *magnificent*.",
+    "t": "",
+    "p": ""
+   },
+   "my-make-ends-meet": {
+    "w": "make ends meet",
+    "pos": "phrase",
+    "say": "",
+    "m": "to have just enough money to pay for the things you need",
+    "x": "It's hard to *make ends meet* with such a low salary.",
+    "t": "",
+    "p": ""
+   },
+   "my-i-couldn-t-agree-more": {
+    "w": "I couldn't agree more",
+    "pos": "phrase",
+    "say": "",
+    "m": "I completely agree with what you said",
+    "x": "You're absolutely right about that - *I couldn't agree more*.",
+    "t": "",
+    "p": ""
+   },
+   "my-that-s-a-good-point": {
+    "w": "that's a good point",
+    "pos": "phrase",
+    "say": "",
+    "m": "used to acknowledge that someone has made a valid or important observation",
+    "x": "*That's a good point* - we should consider the long-term effects.",
+    "t": "",
+    "p": ""
+   },
+   "my-let-me-think-about-it": {
+    "w": "let me think about it",
+    "pos": "phrase",
+    "say": "",
+    "m": "used to say you need time to consider something before making a decision",
+    "x": "Can you give me a few days? *Let me think about it* first.",
+    "t": "",
+    "p": ""
+   },
+   "my-i-see-what-you-mean": {
+    "w": "I see what you mean",
+    "pos": "phrase",
+    "say": "",
+    "m": "used to say you understand what someone is saying or explaining",
+    "x": "*I see what you mean* - it would be better to wait until next week.",
+    "t": "",
+    "p": ""
+   }
+  },
+  "talks": {}
+ }
+}
