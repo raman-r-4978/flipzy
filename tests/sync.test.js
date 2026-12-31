@@ -8,7 +8,7 @@ const vm=require('node:vm');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const{F,G}=vm.runInThisContext(`(()=>{${read('site/js/logic.js')}\n${read('site/js/github.js')}\nreturn{F,G}})()`);
 const p=(l,n,b=1)=>({b,d:'2027-01-01',l,n,x:0});
-const set=(cards={},days={},my={},conf={})=>({S:{...F.blank(),cards,days,set:{...F.blank().set,...conf}},lists:{cards:my,talks:{}}});
+const set=(cards={},days={},my={},conf={})=>({S:{...F.blank(),cards,days,set:{...F.blank().set,...conf}},lists:{cards:my,talks:{},writing:{}}});
 const D='2026-12-31';
 
 test('answers from both devices are kept, and the newest wins on a shared card',()=>{
@@ -90,4 +90,25 @@ test('reading copes with no file, a big file and a damaged file',async()=>{
   const big=await using(u=>reply(200,u.includes('/blobs/')?{encoding:'base64',content:G.pack('{"a":1}')}:{encoding:'none',content:'',sha:'s1'}),()=>G.read(link));
   assert.deepEqual(big,{sha:'s1',data:{a:1}});
   await using(()=>reply(200,{encoding:'base64',content:G.pack('{oops'),sha:'s'}),()=>assert.rejects(G.read(link),code('broken')));
+});
+
+const piece=(text,extra)=>({title:'t',text,at:5,secs:90,use:['a','b'],...extra});
+
+test('writing from both devices is kept, with its mistake count and the day it was done',()=>{
+  const withW=(writing,days={})=>({S:{...F.blank(),days},lists:{cards:{},talks:{},writing}});
+  const base=withW({a:piece('one')},{[D]:{w:1}});
+  const here=withW({a:piece('one',{mist:2}),b:piece('two')},{[D]:{w:2}});
+  const there=withW({a:piece('one'),c:piece('three')},{[D]:{w:2}});
+  const r=F.sync(base,here,there);
+  assert.deepEqual(r.lists.writing,{a:piece('one',{mist:2}),b:piece('two'),c:piece('three')});
+  assert.deepEqual(r.S.days[D],{w:3});
+  assert.equal(F.streak(r.S.days,D),1);
+  assert.deepEqual(F.readBackup(JSON.parse(JSON.stringify({app:'flipzy',version:F.VERSION,...r}))),r);
+  assert.deepEqual(F.combine(r,r),r);
+});
+
+test('progress saved before writing was added still syncs',()=>{
+  const old={S:F.blank(),lists:{cards:{},talks:{}}};
+  const here={S:F.blank(),lists:{cards:{},talks:{},writing:{a:piece('one')}}};
+  assert.deepEqual(F.sync(old,here,F.readBackup({app:'flipzy',version:1,...old})).lists.writing,{a:piece('one')});
 });

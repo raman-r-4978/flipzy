@@ -1,6 +1,6 @@
 # Flipzy
 
-Flashcards for English vocabulary and speaking. Flip a card, say how well you knew it, and it comes back just before you'd forget it.
+Flashcards for English vocabulary and speaking, with writing practice. Flip a card, say how well you knew it, and it comes back just before you'd forget it.
 
 It's a static web page: no server and no build step. You only need an account, on GitHub, if you want sync.
 
@@ -12,7 +12,16 @@ It's a static web page: no server and no build step. You only need an account, o
 - **Spaced repetition**: each card sits in a box from 1 to 7 and returns after 1, 3, 7, 16, 35, 75 or 150 days
 - **Reading aloud**, using your browser's voice
 - **One-minute talks** on everyday topics
+- **Ten-minute writing** on everyday tasks, with word count, speed, sentence length and the words you repeat
 - **Streaks, a daily goal, and a list of words that keep slipping**
+
+## Measuring your level
+
+Flipzy's numbers show how much and how fast you write, not whether it is correct. To measure that:
+
+1. Get a starting level with the free [EF SET](https://efset.org/4-skill) test or [Cambridge Write & Improve](https://writeandimprove.com/).
+2. For each saved piece, use **Copy for feedback**, paste it into Claude, and type in the number of mistakes. Flipzy shows mistakes for every 100 words.
+3. Take the same test again every three months.
 
 ## Run it on your computer
 

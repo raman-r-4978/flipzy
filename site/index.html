@@ -19,7 +19,7 @@
 
 <header><div class="wrap">
 <a class="brand" href="#practice"><svg viewBox="0 0 38 34" aria-hidden="true"><rect x="4" y="6" width="19" height="24" rx="5" transform="rotate(-13 13 18)" fill="#ffd84d"/><rect x="14" y="4" width="19" height="24" rx="5" transform="rotate(10 24 16)" fill="#fff"/><path d="m19.5 18.5 8.6-3.3" stroke="#2a0a12" stroke-width="3" stroke-linecap="round"/></svg>Flipzy</a>
-<nav aria-label="Main"><a href="#practice">Practice</a><a href="#cards">Cards</a><a href="#speaking">Speaking</a><a href="#progress">Progress</a></nav>
+<nav aria-label="Main"><a href="#practice">Practice</a><a href="#cards">Cards</a><a href="#speaking">Speaking</a><a href="#writing">Writing</a><a href="#progress">Progress</a></nav>
 </div></header>
 <div id="alert" role="status" hidden><div class="wrap"></div></div>
 
@@ -46,6 +46,19 @@
 <div id="talkbox" class="panel"></div>
 </div></div>
 <div class="band"><div class="wrap"><div class="head"><h2>What you've said</h2><select id="only" aria-label="Show"><option value="">Everything</option><option value="fix">Needs work</option></select></div><div id="log"></div></div></div>
+</section>
+
+<section id="v-writing" hidden>
+<div class="ground"><div class="wrap two">
+<div class="lead"><h1>Ten-minute writing</h1><p id="task" class="topic"></p><p id="wuse" style="margin-bottom:20px"></p><button data-do="task">Another task</button></div>
+<div class="panel"><p id="wcount" class="small"></p><textarea id="write" aria-label="Your writing" maxlength="6000" spellcheck="false" data-gramm="false" placeholder="Start typing and the clock starts"></textarea><div class="row"><button class="main" data-do="savewrite">I’m done</button><button data-do="clearwrite">Clear</button></div><p class="small">To measure yourself fairly, write without a dictionary, translator or grammar checker.</p></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="head"><h2>What you’ve written</h2></div><p id="trend"></p><div id="written"></div>
+<div class="measure"><h2>Measure your level</h2><ol>
+<li><b>Get a starting level.</b> Take the free <a href="https://efset.org/4-skill" target="_blank" rel="noopener">EF SET four-skill test</a> (about 90 minutes), or paste one piece of writing into <a href="https://writeandimprove.com/" target="_blank" rel="noopener">Cambridge Write &amp; Improve</a>. Both use the B1, B2, C1 scale that your cards use.</li>
+<li><b>Track mistakes.</b> Save a piece here, press “Copy for feedback”, paste it into Claude, then type in the number of mistakes. Fewer for every 100 words means you’re improving.</li>
+<li><b>Check again every three months,</b> with the same test.</li>
+</ol></div></div></div>
 </section>
 
 <section id="v-progress" hidden>

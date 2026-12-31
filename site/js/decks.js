@@ -980,3 +980,26 @@ const TOPICS=[
 'Talk about feedback that helped you improve.',
 'What would you do with one extra free day each week?',
 "Explain how to do something you're good at, step by step."];
+
+// Writing tasks
+const TASKS=[
+'Write an email to your manager asking for two days off. Say why, and who will cover your work.',
+'A project will be a week late. Write a message to the client explaining why and what happens next.',
+'Describe what you did last week and what you plan to do next week.',
+'Should people work from home, in the office, or both? Give your view and two reasons.',
+'Write to a new colleague about how your team works.',
+'Tell the story of a time something went wrong and how you fixed it.',
+'You bought something that doesn’t work. Write to the shop and say what you want them to do.',
+'Recommend a place in your city to a visitor. Explain why they shouldn’t miss it.',
+'Explain a tool you use every day to someone who has never seen it.',
+'Write a message thanking a teammate for their help. Say what difference it made.',
+'Is it better to be a specialist or a generalist? Argue for one side.',
+'Describe a skill you want to learn and how you’ll go about it.',
+'Politely turn down a meeting and suggest another way to deal with the topic.',
+'What did you disagree about recently? Explain both sides fairly.',
+'Write a short review of a book, film or series you finished.',
+'Suggest one change that would make your workplace better. Say what it would cost.',
+'Invite your team to an event. Include what, when, where and why they should come.',
+'Describe your morning to someone who lives in another country.',
+'Explain a decision you made and whether you’d make it again.',
+'Sum up a meeting for someone who missed it: what was decided, and who does what.'];

@@ -9,7 +9,7 @@ const root=path.join(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 // The page loads these as plain scripts, so the tests do too
 const{F,RAW}=vm.runInThisContext(`(()=>{${read('site/js/decks.js')}\n${read('site/js/logic.js')}\nreturn{F,RAW}})()`);
-const set=(cards={},days={},my={},talks={})=>({S:{...F.blank(),cards,days},lists:{cards:my,talks}});
+const set=(cards={},days={},my={},talks={})=>({S:{...F.blank(),cards,days},lists:{cards:my,talks,writing:{}}});
 const backup=d=>({app:'flipzy',version:1,...d});
 
 const all=F.cards(RAW);
@@ -104,4 +104,18 @@ test('joining keeps the most recent answer for each card',()=>{
   assert.deepEqual(c.S.days,{'2026-12-30':{n:5,s:1},'2026-12-29':{n:1}});
   assert.deepEqual(c.lists.cards,{'my-a':{w:'mine'},'my-b':{w:'b'}});
   assert.deepEqual(F.combine(c,c),c);
+});
+
+test('writing is measured without judging it',()=>{
+  const r=F.write('I will follow up. The report, the report and the report!\n\nDone',120);
+  assert.deepEqual(r,{words:12,pace:6,per:4,again:[['report',3]]});
+  assert.deepEqual(F.write('',0),{words:0,pace:0,per:0,again:[]});
+  assert.equal(F.rate(3,120),2.5);
+});
+
+test('target words are spotted with regular endings',()=>{
+  const has=[['I followed up on it.','follow up on'],['We are rolling out now','roll out'],['I’ll bring her up to speed.','bring someone up to speed'],['Let me get back to you.','get back to someone'],['She clarified it','clarify'],['That’s a fair point.',"that's a fair point"],['Just a heads-up.','heads-up'],['I know, right?','I know, right?'],['I am responsible for it','be responsible for'],['She pulls their weight','pull your weight']];
+  for(const[t,w]of has)assert.ok(F.uses(t,w),w);
+  for(const[t,w]of[['I will follow. Up on the roof','follow up on'],['the address','dress'],['They went','go']])assert.ok(!F.uses(t,w),w);
+  for(const c of all)assert.doesNotThrow(()=>F.uses('some text',c.w),c.id);
 });

@@ -16,11 +16,11 @@ const KIND={work:'Workplace',chat:'Everyday',native:'Native phrases',rich:'Riche
 const GRADE={B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced'};
 const LEVEL={new:'New card',learning:'Learning',known:'Known'};
 const SCORE={3:'That sounds natural',2:'Nearly there',1:"Let's fix this one"};
-const VIEWS=['practice','cards','speaking','progress'];
+const VIEWS=['practice','cards','speaking','writing','progress'];
 const BUILT=F.cards(RAW);
 const INDEX=new Map(BUILT.map(c=>[c.id,c]));
 
-let S=F.blank(),mine=new Map(),talks=[],queue=[],extra=0,today=F.day(),last=null,shown='';
+let S=F.blank(),mine=new Map(),talks=[],written=[],queue=[],extra=0,today=F.day(),last=null,shown='';
 // `ask` (Claude) and `mic.d` (the microphone) are not connected yet. Everything that needs them stays hidden until they are.
 let ask,ctl=null,clock=null,more=null;
 const ui={flip:false,fb:null,rep:null,q:'',find:'',kind:'',stat:'',lv:'',only:'',topic:Math.floor(utc(F.day())/864e5)%TOPICS.length,left:60,secs:0,tfb:null,dlg:null};
@@ -33,7 +33,7 @@ const view=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'pr
 
 /* Saving. Everything is written to this browser after every change. Sync, further down, is optional. */
 const KEY='flipzy';
-let lists={cards:{},talks:{}};
+let lists={cards:{},talks:{},writing:{}};
 const notes={save:'',sync:''};
 function banner(k,t){notes[k]=t;const m=notes.save||notes.sync;$('#alert').hidden=!m;$('#alert .wrap').textContent=m}
 function load(){
@@ -42,20 +42,21 @@ function load(){
   // Without the progress itself, the note of what was last synced would look like you had deleted everything
   if(!old&&link?.base)keepLink({...link,base:null,pending:null});
   S=F.merge(F.blank(),old?.S||{});
-  lists=F.merge({cards:{},talks:{}},old?.lists||{});
+  lists=F.merge({cards:{},talks:{},writing:{}},old?.lists||{});
   spread();
 }
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify({S,lists}));banner('save','')}
   catch{banner('save','This browser isn’t letting Flipzy save, so new answers will be lost when you close the page. Export your progress from the Progress tab to keep it.')}
 }
-// The page works from sorted copies of the two lists
+// The page works from sorted copies of the three lists
 function spread(){
   mine=new Map(Object.entries(lists.cards).map(([id,c])=>[id,{...c,id,k:'mine'}]));
   talks=Object.entries(lists.talks).map(([id,t])=>({...t,id})).sort((a,b)=>b.at-a.at);
+  written=Object.entries(lists.writing).map(([id,t])=>({...t,id})).sort((a,b)=>b.at-a.at);
 }
 function act(o){F.apply(S,o);save();later()}
-// Adds, replaces or (with null) deletes one of my cards or one saved sentence
+// Adds, replaces or (with null) deletes one of my cards, a saved sentence or a piece of writing
 async function put(name,id,v){
   if(v)lists[name][id]=v;else delete lists[name][id];
   save();later();spread();
@@ -72,7 +73,7 @@ function useData(d){
 }
 function exportData(){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'flipzy',version:1,exported:new Date().toISOString(),S,lists},null,1)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'flipzy',version:F.VERSION,exported:new Date().toISOString(),S,lists},null,1)],{type:'application/json'}));
   a.download=`flipzy-${F.day()}.json`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
@@ -81,8 +82,8 @@ let incoming=null;
 async function readFile(file){
   try{incoming=F.readBackup(JSON.parse(await file.text()))}catch{incoming=null}
   if(!incoming)return tell('That isn’t a Flipzy backup, so nothing was changed.');
-  const n=Object.keys(incoming.S.cards).length,m=Object.keys(incoming.lists.cards).length,t=Object.keys(incoming.lists.talks).length;
-  dlg({what:'import'},`<div class="stackd"><h2>Import this backup?</h2><p>It has progress on ${many(n,'card')}, ${many(m,'card')} of your own and ${many(t,'saved sentence')}.</p><p class="small">Adding keeps what’s already here. If both have the same card, the most recent answer wins. Replacing removes what’s here first${link?', on your other devices too':''}.</p><div class="row"><button class="main" data-do="importadd">Add to what’s here</button><button data-do="importall">Replace everything</button><button data-do="close">Cancel</button></div></div>`);
+  const n=Object.keys(incoming.S.cards).length,m=Object.keys(incoming.lists.cards).length,t=Object.keys(incoming.lists.talks).length,p=Object.keys(incoming.lists.writing).length;
+  dlg({what:'import'},`<div class="stackd"><h2>Import this backup?</h2><p>It has progress on ${many(n,'card')}, ${many(m,'card')} of your own, ${many(t,'saved sentence')} and ${many(p,'piece')} of writing.</p><p class="small">Adding keeps what’s already here. If both have the same card, the most recent answer wins. Replacing removes what’s here first${link?', on your other devices too':''}.</p><div class="row"><button class="main" data-do="importadd">Add to what’s here</button><button data-do="importall">Replace everything</button><button data-do="close">Cancel</button></div></div>`);
 }
 function takeIn(d){
   const old=clone({S,lists});
@@ -112,7 +113,7 @@ function keepLink(l){
   link=l;
   try{if(l)localStorage.setItem(LINK,JSON.stringify(l));else localStorage.removeItem(LINK)}catch{}
 }
-const pack=()=>({app:'flipzy',version:1,S,lists});
+const pack=()=>({app:'flipzy',version:F.VERSION,S,lists});
 function later(ms=queue.length?3e4:3e3){if(!link)return;clearTimeout(soon);soon=setTimeout(sync,ms)}
 async function sync(){
   if(!link||notes.save)return;
@@ -133,7 +134,7 @@ async function exchange(){
   for(let i=0;;i++){
     if(!readLink())return;
     const got=await G.read(link);
-    if(got?.data?.version>1)throw G.fail('newer');
+    if(got?.data?.version>F.VERSION)throw G.fail('newer');
     const there=got&&F.readBackup(got.data);
     if(got&&!there)throw G.fail('broken');
     // From here to the next await nothing else can run, so the progress and `base` stay in step
@@ -147,7 +148,7 @@ async function exchange(){
     keepLink({...link,base:there,pending:send?next:null,...(send?{}:{at:Date.now()})});
     if(news){spread();deal();refresh()}
     if(!send)return;
-    try{await G.write(link,{app:'flipzy',version:1,...next},got?.sha)}
+    try{await G.write(link,{app:'flipzy',version:F.VERSION,...next},got?.sha)}
     catch(e){if(e.code!=='conflict'||i>2)throw e;await new Promise(ok=>setTimeout(ok,400*(i+1)));continue}
     if(readLink())keepLink({...link,base:next,pending:null,at:Date.now()});
     return;
@@ -433,14 +434,18 @@ function remember(t){
 }
 
 /* One-minute talk */
-function lead(){
-  $('#topic').textContent=TOPICS[ui.topic].replace(/(\w)'/g,'$1’');
+// Two words to try: ones you've practised lately, or else some from the built-in decks
+function targets(i){
   const seen=Object.entries(S.cards).filter(([id,p])=>p?.b&&byId(id)&&byId(id).k!=='say').sort((a,b)=>b[1].l<a[1].l?-1:1).map(([id])=>byId(id));
   const pool=seen.length>1?seen.slice(0,12):['work','chat','native','rich'].flatMap(k=>BUILT.filter(c=>c.k===k&&!S.set.skip.includes(c.lv)).slice(0,6));
   if(pool.length<2)pool.push(...BUILT.slice(0,2));
-  const a=pool[ui.topic*2%pool.length],b=pool[(ui.topic*2+1)%pool.length];
-  ui.use=[a.w,b.w];
-  $('#use').innerHTML=`Try to use <b>${nice(a.w)}</b> and <b>${nice(b.w)}</b>.`;
+  return[pool[i*2%pool.length].w,pool[(i*2+1)%pool.length].w];
+}
+const tryThese=l=>`Try to use <b>${nice(l[0])}</b> and <b>${nice(l[1])}</b>.`;
+function lead(){
+  $('#topic').textContent=TOPICS[ui.topic].replace(/(\w)'/g,'$1’');
+  ui.use=targets(ui.topic);
+  $('#use').innerHTML=tryThese(ui.use);
 }
 function talkbox(){
   const on=!!clock||mic.to==='talk',f=ui.tfb,r=F.talk(drafts.talk,ui.secs);
@@ -494,6 +499,80 @@ next: one thing to try in their next talk, in one sentence that starts with a ve
 function log(){
   const l=talks.filter(t=>ui.only!=='fix'||(t.kind==='talk'?t.fixes?.length:t.score<3));
   $('#log').innerHTML=l.length?`<div class="logs">${l.map(t=>`<article class="log"><h3>${nice(t.title)}</h3><small>${t.kind==='talk'?'One-minute talk':'Card'}, ${new Date(t.at).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</small>${t.kind==='talk'?`<p>${nice(t.good)}</p>${fixes(t.fixes)}`:`<p>${nice(t.said)}</p>${t.better===t.said?'':`<p class="better">${changed(t.better,t.said)}</p>`}<small>${nice(t.why)}</small>`}<div class="row">${t.better?hearBtn(t.better,'Hear it'):''}${t.kind==='card'&&byId(t.card)?`<button data-do="now" data-id="${esc(t.card)}">Practise again</button>`:''}<button data-do="unlog" data-id="${esc(t.id)}">Delete</button></div></article>`).join('')}</div>`:`<p class="empty">${talks.length?'Nothing here needs work. Well done.':'Sentences you get feedback on are kept here, so you can say them again later.'}</p>`;
+}
+
+/* Writing. The draft is kept in this browser as you type, and only finished pieces are synced */
+const DRAFT='flipzy.draft';
+let draft=null,typed=0;
+const blankDraft=task=>({task,text:'',secs:0,use:null});
+function readDraft(){
+  try{draft=JSON.parse(localStorage.getItem(DRAFT))}catch{}
+  if(typeof draft?.text!=='string'||!TASKS[draft.task])draft=blankDraft(Math.floor(utc(F.day())/864e5)%TASKS.length);
+  $('#write').value=draft.text;
+}
+function keepDraft(){try{localStorage.setItem(DRAFT,JSON.stringify(draft))}catch{}}
+function setDraft(d){draft=d;typed=0;$('#write').value=d.text;keepDraft();if(view()==='writing')desk()}
+function wcount(){
+  const n=F.write(draft.text,0).words,s=draft.secs;
+  $('#wcount').textContent=`${many(n,'word')}, ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} of 10:00${s>=600?'. Time’s up: finish your sentence.':''}`;
+}
+function desk(){
+  $('#task').textContent=TASKS[draft.task];
+  $('#wuse').innerHTML=tryThese(draft.use||targets(draft.task));
+  wcount();
+}
+function typing(text){
+  // The words to try stay the same once you've started
+  draft.use??=targets(draft.task);
+  draft.text=text;typed=Date.now();
+  keepDraft();wcount();
+}
+// Counts time while you're writing, and stops after two minutes without a key press
+setInterval(()=>{if(typed&&Date.now()-typed<12e4&&view()==='writing'&&!document.hidden){draft.secs++;wcount()}},1000);
+async function saveWriting(){
+  const text=draft.text.trim();
+  if(F.write(text,0).words<10){tell('Write at least ten words first.');$('#write').focus();return}
+  const old=written.length>=100&&written[written.length-1];
+  await put('writing',newId('w'),{title:TASKS[draft.task],text,secs:draft.secs,use:draft.use||targets(draft.task),at:Date.now()});
+  if(old)await put('writing',old.id,null);
+  act({t:'wrote',day:F.day()});
+  setDraft(blankDraft((draft.task+1)%TASKS.length));
+  tell('Saved. See your numbers below.');
+}
+const PROMPT=t=>`I'm learning English. Please check this piece of writing.
+
+Task: ${t.title}
+
+My writing:
+"""
+${t.text}
+"""
+
+Reply in simple English with:
+1. The number of mistakes. Count every grammar, word choice, spelling and punctuation mistake once.
+2. Your estimate of its CEFR level (A2 to C2), and why.
+3. The three most useful corrections.
+4. One thing I did well.`;
+async function copyWriting(t){
+  try{await navigator.clipboard.writeText(PROMPT(t));tell('Copied. Paste it into Claude.')}
+  catch{dlg({what:'copy'},`<div class="stackd"><h2>Copy this into Claude</h2><label class="f">Your writing and the question<textarea rows="12" readonly>${esc(PROMPT(t))}</textarea></label><div class="row"><button data-do="close">Close</button></div></div>`);$('textarea',dlgEl).select()}
+}
+function history(){
+  const rated=written.filter(t=>t.mist!==undefined),rate=t=>F.rate(t.mist,F.write(t.text,0).words);
+  $('#trend').textContent=rated.length>1?`Mistakes for every 100 words: ${rate(rated[rated.length-1])} in your first checked piece, ${rate(rated[0])} in your latest.`:'';
+  $('#written').innerHTML=written.length?`<div class="logs">${written.map(t=>{
+    const r=F.write(t.text,t.secs),used=t.use.filter(w=>F.uses(t.text,w));
+    return`<article class="log"><h3>${nice(t.title)}</h3><small>${new Date(t.at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</small>
+<p><b>${r.words}</b> words${t.secs>=60?` in ${Math.round(t.secs/60)} min, <b>${r.pace}</b> a minute`:''}. <b>${r.per}</b> words a sentence.</p>
+${used.length?`<p>You used ${used.map(w=>`<b>${nice(w)}</b>`).join(' and ')}.</p>`:''}${r.again.length?`<small>Repeated: ${r.again.map(([w,n])=>`${nice(w)} (${n})`).join(', ')}</small>`:''}
+<details><summary>Read it</summary><p class="text">${esc(t.text)}</p></details>
+<label class="mist">Mistakes found<input type="number" min="0" max="999" inputmode="numeric" id="mist-${esc(t.id)}" data-mist="${esc(t.id)}" value="${t.mist??''}">${t.mist===undefined?'':`<span>${rate(t)} for every 100 words</span>`}</label>
+<div class="row"><button data-do="copywrite" data-id="${esc(t.id)}">Copy for feedback</button><button data-do="unwrite" data-id="${esc(t.id)}">Delete</button></div></article>`}).join('')}</div>`:'<p class="empty">Finished pieces are kept here with their numbers, so you can compare them over time.</p>';
+}
+function mistakes(el){
+  const{id,...t}=written.find(t=>t.id===el.dataset.mist),n=Math.round(+el.value);
+  if(el.value===''||!(n>=0))delete t.mist;else t.mist=Math.min(n,999);
+  put('writing',id,t);
 }
 
 /* Cards */
@@ -588,8 +667,8 @@ async function addMade(b){
 function stats(){
   const day=F.day(),n=F.streak(S.days,day),v={new:0,learning:0,known:0},goal=S.set.goal;
   for(const c of all())v[F.level(S.cards[c.id])]++;
-  const said=Object.values(S.days).reduce((a,d)=>a+(d?.s||0),0),ds=Array.from({length:14},(_,i)=>F.add(day,i-13)),max=Math.max(goal,...ds.map(d=>S.days[d]?.n||0));
-  $('#stats').innerHTML=`<h1>${n?`${many(n,'day')} in a row`:'Start a streak today'}</h1><div class="figs"><p><b>${v.known}</b>words you know</p><p><b>${v.learning}</b>words you’re learning</p><p><b>${said}</b>times you spoke</p><p><b>${F.best(S.days)}</b>best streak in days</p></div>
+  const said=Object.values(S.days).reduce((a,d)=>a+(d?.s||0),0),wrote=Object.values(S.days).reduce((a,d)=>a+(d?.w||0),0),ds=Array.from({length:14},(_,i)=>F.add(day,i-13)),max=Math.max(goal,...ds.map(d=>S.days[d]?.n||0));
+  $('#stats').innerHTML=`<h1>${n?`${many(n,'day')} in a row`:'Start a streak today'}</h1><div class="figs"><p><b>${v.known}</b>words you know</p><p><b>${v.learning}</b>words you’re learning</p><p><b>${said}</b>times you spoke</p><p><b>${wrote}</b>${wrote===1?'piece':'pieces'} you wrote</p><p><b>${F.best(S.days)}</b>best streak in days</p></div>
 <div class="chart" role="img" aria-label="Cards done on each of the last 14 days">${ds.map(d=>{const x=S.days[d]?.n||0;return`<div>${x||''}<i style="height:calc((100% - 22px)*${x/max})"></i></div>`}).join('')}<hr style="bottom:calc((100% - 22px)*${goal/max})"></div><div class="days" aria-hidden="true">${ds.map(d=>`<span>${new Date(utc(d)+432e5).toLocaleDateString('en-GB',{weekday:'narrow',timeZone:'UTC'})}<br>${+d.slice(8)}</span>`).join('')}</div><p style="margin-top:12px">Cards done each day. The dashed line is your goal of ${goal}.</p>`;
 }
 function trouble(){
@@ -615,10 +694,12 @@ function tell(t,undoIt){
   el.hidden=false;clearTimeout(hide);hide=setTimeout(()=>{el.hidden=true},undoIt?9e3:5e3);
 }
 function refresh(){
-  const v=view(),typing=/^(say|talk)$/.test(document.activeElement?.id);
-  if(v==='practice'){if(!typing)practice()}
+  const v=view(),busy=/^(say|talk)$/.test(document.activeElement?.id);
+  if(v==='practice'){if(!busy)practice()}
   else if(v==='cards'){tiles();levels();list();$('#more').hidden=!ask}
-  else if(v==='speaking'){lead();if(!typing)talkbox();log()}
+  else if(v==='speaking'){lead();if(!busy)talkbox();log()}
+  // Leave the list alone while a number is being typed into it
+  else if(v==='writing'){desk();if(!document.activeElement?.dataset.mist)history()}
   else{stats();trouble();syncbox();settings()}
 }
 function show(){
@@ -662,6 +743,11 @@ const DO={
   more:()=>moreCards(),tip(b){more.topic=b.textContent;$('#f-topic').value=more.topic;make()},addmade:addMade,
   topic(){if(clock||mic.to)return tell('Stop your talk first.');ui.topic=(ui.topic+1)%TOPICS.length;ui.tfb=null;ui.left=60;ui.secs=0;drafts.talk='';stopAsk();lead();talkbox()},
   talk,talkfb:talkFeedback,
+  task(){if(draft.text.trim())return tell('Finish or clear your writing first.');setDraft(blankDraft((draft.task+1)%TASKS.length))},
+  savewrite:saveWriting,
+  clearwrite(){const old=draft;if(!old.text)return;setDraft(blankDraft(old.task));tell('Cleared.',()=>setDraft(old))},
+  copywrite:b=>copyWriting(written.find(t=>t.id===b.dataset.id)),
+  unwrite(b){const{id,...t}=written.find(t=>t.id===b.dataset.id);put('writing',id,null).then(()=>tell('Deleted.',()=>put('writing',id,t)))},
   unlog(b){const{id,...t}=talks.find(t=>t.id===b.dataset.id);put('talks',id,null).then(()=>tell('Deleted.',()=>put('talks',id,t).catch(()=>{})),()=>tell('That didn’t delete. Try again.'))},
   hard(){front(Object.entries(S.cards).filter(([id,p])=>p?.x&&byId(id)&&p.b<4).sort((a,b)=>b[1].x-a[1].x).slice(0,8).map(([id])=>id))}
 };
@@ -670,6 +756,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='say')drafts.card=t.value;
   else if(t.id==='talk')drafts.talk=t.value;
+  else if(t.id==='write')typing(t.value);
   else if(t.id==='find'){ui.find=t.value;list()}
   else if(t.id==='f-topic')more.topic=t.value;
 });
@@ -679,6 +766,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='stat'){ui.stat=t.value;list()}
   else if(t.id==='level'){ui.lv=t.value;list()}
   else if(t.id==='only'){ui.only=t.value;log()}
+  else if(t.dataset.mist)mistakes(t);
   else if(t.dataset.lv){act({t:'set',k:'skip',v:t.checked?S.set.skip.filter(v=>v!==t.dataset.lv):[...S.set.skip,t.dataset.lv]});deal()}
   else if(t.dataset.k){act({t:'set',k:'off',v:t.checked?S.set.off.filter(k=>k!==t.dataset.k):[...S.set.off,t.dataset.k]});deal()}
   else if(t.dataset.i)more.cards[t.dataset.i].skip=!t.checked;
@@ -715,6 +803,7 @@ addEventListener('hashchange',show);
 
 readLink();
 load();
+readDraft();
 deal();
 show();
 sync();
