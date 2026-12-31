@@ -6,7 +6,7 @@ It's a static web page: no server and no build step. You only need an account, o
 
 ## What it does
 
-- **500 built-in cards** in five decks: workplace, everyday, native phrases, richer words and pronunciation
+- **930 built-in cards** in five decks: workplace, everyday, native phrases, richer words and pronunciation
 - **Three levels**: B1 intermediate, B2 upper intermediate and C1 advanced. Switch off any you don't need. The levels are a rough guide, not an official list.
 - **Your own cards**, which you can add, edit and delete
 - **Spaced repetition**: each card sits in a box from 1 to 7 and returns after 1, 3, 7, 16, 35, 75 or 150 days
