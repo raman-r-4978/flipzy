@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flipzy</title>
+<meta name="claude:search" content="Flashcard app for English vocabulary and speaking, in the style of Anki or Quizlet. You flip cards for workplace phrases, everyday idioms, advanced words and pronunciation, hear them read aloud, say your own sentences and get feedback, and each card returns on a spaced repetition schedule. Large white cards with coloured backs on a coral page, with tabs for practice, cards, speaking and progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="practice">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M3.5 9v6H8l5.5 4.5v-15L8 9z"/><path d="M16.6 8.4a5 5 0 0 1 0 7.2M19 5.6a9 9 0 0 1 0 12.8" fill="none" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5 5 0 0 1 0 10H9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header><div class="wrap">
+<a class="brand" href="#practice"><svg viewBox="0 0 38 34" aria-hidden="true"><rect x="4" y="6" width="19" height="24" rx="5" transform="rotate(-13 13 18)" fill="#ffd84d"/><rect x="14" y="4" width="19" height="24" rx="5" transform="rotate(10 24 16)" fill="#fff"/><path d="m19.5 18.5 8.6-3.3" stroke="#2a0a12" stroke-width="3" stroke-linecap="round"/></svg>Flipzy</a>
+<nav aria-label="Main"><a href="#practice">Practice</a><a href="#cards">Cards</a><a href="#speaking">Speaking</a><a href="#progress">Progress</a></nav>
+<span class="tools"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></span>
+</div></header>
+<div id="alert" role="status" hidden><div class="wrap"></div></div>
+
+<main>
+<section id="v-practice" class="ground"><div class="wrap">
+<div id="today"><h1 id="count">Getting your cards</h1><button id="undo" data-do="undo" aria-label="Undo the last answer" disabled><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg><span>Undo</span></button><div id="pips" aria-hidden="true"></div></div>
+<div class="play">
+<div id="deal"><div id="stack"><article class="card"><div><div class="face front"><p class="strip" style="--d:var(--chat)">Flipzy</p></div></div></article></div><div id="acts" tabindex="-1"></div></div>
+<aside id="panel" class="panel" aria-label="Say it" hidden></aside>
+</div>
+</div></section>
+
+<section id="v-cards" hidden>
+<div class="ground"><div class="wrap"><h1>Your cards</h1><div id="tiles" class="tiles"></div></div></div>
+<div class="band"><div class="wrap">
+<div class="find"><input id="find" type="search" placeholder="Search words and meanings" aria-label="Search words and meanings"><select id="stat" aria-label="Show"><option value="">All cards</option><option value="new">New</option><option value="learning">Learning</option><option value="known">Known</option></select><button data-do="add">Add a card</button><button id="more" class="main" data-do="more" hidden>Get more from Claude</button></div>
+<div id="list"></div>
+</div></div>
+</section>
+
+<section id="v-speaking" hidden>
+<div class="ground"><div class="wrap two">
+<div class="lead"><h1>One-minute talk</h1><p id="topic" class="topic"></p><p id="use" style="margin-bottom:20px"></p><button data-do="topic">Another topic</button></div>
+<div id="talkbox" class="panel"></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="head"><h2>What you've said</h2><select id="only" aria-label="Show"><option value="">Everything</option><option value="fix">Needs work</option></select></div><div id="log"></div></div></div>
+</section>
+
+<section id="v-progress" hidden>
+<div class="ground"><div class="wrap" id="stats"></div></div>
+<div class="band"><div class="wrap two"><div id="trouble"></div><div id="settings"></div></div></div>
+</section>
+</main>
+
+<dialog id="dlg"></dialog>
+<div id="tell" role="status" hidden></div>
+<script src="js/decks.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
