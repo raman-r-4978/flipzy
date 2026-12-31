@@ -22,15 +22,15 @@ test('there are 500 built-in cards, each with a deck and a level',()=>{
 });
 
 test('every built-in card is complete and well formed',()=>{
-  for(const[k,t]of Object.entries(RAW))for(const l of t.trim().split('\n'))
-    if(!l.startsWith('# '))assert.equal(l.split('|').length,k==='say'?6:7,l); // pronunciation cards have no speaking task
+  for(const t of Object.values(RAW))for(const l of t.trim().split('\n'))
+    if(!l.startsWith('# '))assert.equal(l.split('|').length,7,l);
   for(const c of all){
-    for(const f of['w','pos','say','m','x','t',...(c.k==='say'?[]:['p'])])assert.ok(c[f]&&c[f]===c[f].trim(),`${c.id} ${f}`);
+    for(const f of['w','pos','say','m','x','t',c.k==='say'?'how':'p'])assert.ok(c[f]&&c[f]===c[f].trim(),`${c.id} ${f}`);
     assert.match(c.x,/\*[^*]+\*/,c.id+' has no highlight');
     assert.equal(c.x.split('*').length%2,1,c.id+' has an unpaired star');
     assert.match(c.say,/[A-Z]{2}/,c.id+' has no stressed part');
-    for(const f of['m','x','t','p'])assert.equal(String(c[f]||'').split('"').length%2,1,`${c.id} ${f} has an unpaired quote`);
-    if(c.k!=='say')assert.doesNotMatch(c.m,/\.$/,c.id+' meaning ends with a full stop');
+    for(const f of['m','x','t','p','how'])assert.equal(String(c[f]||'').split('"').length%2,1,`${c.id} ${f} has an unpaired quote`);
+    assert.doesNotMatch(c.m,/\.$/,c.id+' meaning ends with a full stop');
   }
 });
 

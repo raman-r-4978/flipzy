@@ -17,7 +17,7 @@ cards(raw){
     for(const l of t.trim().split('\n')){
       if(l.startsWith('# ')){lv=l.slice(2);continue}
       const[w,pos,say,m,x,tip,p]=l.split('|');
-      out.push({id:k+'-'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),k,lv,w,pos,say,m,x,t:tip,p});
+      out.push({id:k+'-'+w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),k,lv,w,pos,say,m,x,t:tip,...(k==='say'?{how:p}:{p})});
     }
   }
   return out;
