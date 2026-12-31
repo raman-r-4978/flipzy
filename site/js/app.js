@@ -256,7 +256,7 @@ function practice(isNew){
   stack(isNew);acts();panel();
 }
 const backIn=c=>`<div class="in"><div class="row"><h2>${nice(c.w)}</h2>${hearBtn(HEAR[c.id]||c.w.replace(/ \/ /g,', '))}</div>
-${c.k==='say'?`<p class="big">${esc(c.say)}</p>`:c.say?`<p>${esc(c.say)}</p>`:''}
+${c.k==='say'?`<p class="big">${esc(c.say)}</p><p>${nice(c.how)}</p>`:c.say?`<p>${esc(c.say)}</p>`:''}
 <p class="mean">${nice(cap(c.m))}</p>${c.x?`<p class="ex">${mark(c.x)}</p><div class="row">${hearBtn(plain(c.x),'Hear the sentence')}</div>`:''}${c.t?`<p class="tip">${nice(c.t)}</p>`:''}</div>`;
 function stack(isNew){
   const el=$('#stack'),q=queue[0],c=q&&byId(q.id);

@@ -451,81 +451,81 @@ tentative|adjective|TEN-tuh-tiv|not certain or final yet|We've set a *tentative*
 ubiquitous|adjective|yoo-BIK-wih-tus|seeming to be everywhere|Coffee shops are *ubiquitous* in this city.|It starts with a "yoo" sound, so say "a ubiquitous brand".|Name something you see everywhere you go.
 viable|adjective|VY-uh-bul|able to work or succeed|Is the plan financially *viable*?|Often with: option, alternative, business.|Suggest another way to travel to work that could really succeed.
 `,
-// Pronunciation cards: the meaning column says how to say the word, and there is no speaking task
+// Pronunciation cards: the last column says how to say the word, in place of a speaking task
 say:`
 # B1
-comfortable|adjective|KUMF-ter-bul|Three beats, not four. The "or" in the middle disappears.|This chair is really *comfortable*.|Not "com-for-TAY-bul".
-develop|verb|dih-VEL-up|Stress the second part.|We *develop* software for small shops.|Not "DEV-uh-lop". "Developer" and "development" follow the same rule.
-think|the "th" sound|THINK|Put the tip of your tongue between your teeth and blow air out.|I *think* the third one is best.|Not "tink" or "sink". Practise with: thin, thank, three.
-schedule|noun|SKEJ-ool|Americans say "SKEJ-ool". In Britain you'll also hear "SHED-yool".|What's your *schedule* like on Monday?|Both are correct. Pick one and stay with it.
-very well|"v" and "w"|VAIR-ee WEL|For v, touch your lower lip with your top teeth. For w, round your lips and touch nothing.|She did *very well* in the interview.|Practise with: vest and west, vine and wine.
-asked|"-ed" endings|ASKT|One beat. The "-ed" is just a t sound.|I *asked* him twice.|Same ending: worked, helped, finished.
-wanted|"-ed" endings|WAWN-tid|Two beats. After t or d, "-ed" sounds like "id".|I *wanted* to call you earlier.|Same ending: needed, started, decided.
-hotel|noun|hoh-TEL|Stress the end, not the start.|Which *hotel* are you staying at?|Not "HOH-tul".
-photographer|noun|fuh-TOG-ruh-fer|The stress moves to the second part.|My cousin is a wedding *photographer*.|Compare: PHO-to-graph, pho-TOG-ra-pher, pho-to-GRAPH-ic.
-leave / live|long and short "i"|LEEV / LIV|"Leave" is long, with a wide smile. "Live" is short and relaxed.|I *live* near here, but I *leave* early.|Same pair: sheep and ship, seat and sit.
-image|noun|IM-ij|The end sounds like "ij", not "age".|The *image* takes too long to load.|Same ending: message, package, manage.
-won't|verb|WOHNT|A long "oh" sound, so it rhymes with "don't".|I *won't* be late, I promise.|"Want" is different: WAHNT. People often mix them up.
-vegetable|noun|VEJ-tuh-bul|Three beats. The second e disappears.|Which *vegetable* do you like most?|Not "ve-ge-TAY-bul".
-Wednesday|noun|WENZ-day|Two beats. The first d is silent.|The meeting is on *Wednesday*.|Not "WED-nes-day".
-clothes|noun|KLOHZ|One beat. It can sound just like "close" in "close the door".|I need to wash my *clothes*.|Not "KLOH-thes".
-interesting|adjective|IN-truh-sting|Usually three beats, with the stress on the first.|That's a really *interesting* question.|Not "in-ter-REST-ing".
-months|noun|MUNTHS|One beat. Say "th" with your tongue between your teeth, then add s.|I've been learning for six *months*.|In fast speech many people say "munts", and that's fine.
-temperature|noun|TEM-pruh-cher|Often three beats. The second e disappears.|What's the *temperature* today?|Some people say four beats: TEM-per-uh-cher.
-recipe|noun|RESS-uh-pee|Three beats. You do say the last e.|Can you send me the *recipe*?|Not "reh-SYPE".
-island|noun|EYE-lund|The s is silent.|We spent a week on a small *island*.|Same silent s: aisle, which sounds like "I'll".
-women|noun|WIM-in|The o sounds like the i in "swim".|Three *women* started the company.|One woman is "WUUM-un". The first part changes, not just the end.
-listen|verb|LISS-un|The t is silent.|*Listen* to this song.|Same silent t: castle, whistle, fasten.
-thought|the "th" sound|THAWT|One beat. Start with your tongue between your teeth. The "gh" is silent.|I *thought* you were at home.|Not "taught" or "sought". Same ending: bought, brought.
-busy|adjective|BIZ-ee|The u sounds like the i in "big".|Are you *busy* tonight?|Not "BUZ-ee". "Business" starts the same way: BIZ-niss.
-ship / sheep|short and long "i"|SHIP / SHEEP|"Ship" is short and relaxed. "Sheep" is long, with a wide smile.|There's a *sheep* on the *ship*.|Same pair: fill and feel, chip and cheap.
-thirteen / thirty|numbers|thur-TEEN / THUR-tee|For "-teen" numbers, stress the end. For "-ty" numbers, stress the start.|She's *thirteen*, not *thirty*.|Same pattern: fourteen and forty, fifteen and fifty.
+comfortable|adjective|KUMF-ter-bul|making you feel relaxed, with no pain or stress|This chair is really *comfortable*.|Not "com-for-TAY-bul".|Three beats, not four. The "or" in the middle disappears.
+develop|verb|dih-VEL-up|to grow or change over time, or to make something new|We *develop* software for small shops.|Not "DEV-uh-lop". "Developer" and "development" follow the same rule.|Stress the second part.
+think|the "th" sound|THINK|to use your mind, or to have an opinion|I *think* the third one is best.|Not "tink" or "sink". Practise with: thin, thank, three.|Put the tip of your tongue between your teeth and blow air out.
+schedule|noun|SKEJ-ool|a plan that shows when things will happen|What's your *schedule* like on Monday?|Both are correct. Pick one and stay with it.|Americans say "SKEJ-ool". In Britain you'll also hear "SHED-yool".
+very well|"v" and "w"|VAIR-ee WEL|in a very good way|She did *very well* in the interview.|Practise with: vest and west, vine and wine.|For v, touch your lower lip with your top teeth. For w, round your lips and touch nothing.
+asked|"-ed" endings|ASKT|the past form of "ask": to say something as a question|I *asked* him twice.|Same ending: worked, helped, finished.|One beat. The "-ed" is just a t sound.
+wanted|"-ed" endings|WAWN-tid|the past form of "want": to wish for something|I *wanted* to call you earlier.|Same ending: needed, started, decided.|Two beats. After t or d, "-ed" sounds like "id".
+hotel|noun|hoh-TEL|a building where you pay to stay, usually when you travel|Which *hotel* are you staying at?|Not "HOH-tul".|Stress the end, not the start.
+photographer|noun|fuh-TOG-ruh-fer|a person who takes photos, often as a job|My cousin is a wedding *photographer*.|Compare: PHO-to-graph, pho-TOG-ra-pher, pho-to-GRAPH-ic.|The stress moves to the second part.
+leave / live|long and short "i"|LEEV / LIV|"leave" is to go away from a place, and "live" is to have your home somewhere|I *live* near here, but I *leave* early.|Same pair: sheep and ship, seat and sit.|"Leave" is long, with a wide smile. "Live" is short and relaxed.
+image|noun|IM-ij|a picture, or the idea people have of someone or something|The *image* takes too long to load.|Same ending: message, package, manage.|The end sounds like "ij", not "age".
+won't|verb|WOHNT|the short form of "will not"|I *won't* be late, I promise.|"Want" is different: WAHNT. People often mix them up.|A long "oh" sound, so it rhymes with "don't".
+vegetable|noun|VEJ-tuh-bul|a plant that you eat, such as a carrot or a potato|Which *vegetable* do you like most?|Not "ve-ge-TAY-bul".|Three beats. The second e disappears.
+Wednesday|noun|WENZ-day|the day between Tuesday and Thursday|The meeting is on *Wednesday*.|Not "WED-nes-day".|Two beats. The first d is silent.
+clothes|noun|KLOHZ|the things you wear, such as shirts and trousers|I need to wash my *clothes*.|Not "KLOH-thes".|One beat. It can sound just like "close" in "close the door".
+interesting|adjective|IN-truh-sting|making you want to know more|That's a really *interesting* question.|Not "in-ter-REST-ing".|Usually three beats, with the stress on the first.
+months|noun|MUNTHS|the twelve parts of a year, such as May and June|I've been learning for six *months*.|In fast speech many people say "munts", and that's fine.|One beat. Say "th" with your tongue between your teeth, then add s.
+temperature|noun|TEM-pruh-cher|how hot or cold something is|What's the *temperature* today?|Some people say four beats: TEM-per-uh-cher.|Often three beats. The second e disappears.
+recipe|noun|RESS-uh-pee|a set of instructions for cooking something|Can you send me the *recipe*?|Not "reh-SYPE".|Three beats. You do say the last e.
+island|noun|EYE-lund|a piece of land with water all around it|We spent a week on a small *island*.|Same silent s: aisle, which sounds like "I'll".|The s is silent.
+women|noun|WIM-in|more than one adult female person|Three *women* started the company.|One woman is "WUUM-un". The first part changes, not just the end.|The o sounds like the i in "swim".
+listen|verb|LISS-un|to pay attention to a sound or to what someone says|*Listen* to this song.|Same silent t: castle, whistle, fasten.|The t is silent.
+thought|the "th" sound|THAWT|the past form of "think", or an idea in your mind|I *thought* you were at home.|Not "taught" or "sought". Same ending: bought, brought.|One beat. Start with your tongue between your teeth. The "gh" is silent.
+busy|adjective|BIZ-ee|having a lot to do, or full of people|Are you *busy* tonight?|Not "BUZ-ee". "Business" starts the same way: BIZ-niss.|The u sounds like the i in "big".
+ship / sheep|short and long "i"|SHIP / SHEEP|a "ship" is a large boat, and a "sheep" is a farm animal with wool|There's a *sheep* on the *ship*.|Same pair: fill and feel, chip and cheap.|"Ship" is short and relaxed. "Sheep" is long, with a wide smile.
+thirteen / thirty|numbers|thur-TEEN / THUR-tee|the numbers 13 and 30|She's *thirteen*, not *thirty*.|Same pattern: fourteen and forty, fifteen and fifty.|For "-teen" numbers, stress the end. For "-ty" numbers, stress the start.
 # B2
-colleague|noun|KOL-eeg|Two beats, with the stress on the first.|I had lunch with a *colleague*.|The "ue" at the end is silent.
-pronunciation|noun|pruh-nun-see-AY-shun|Say "nun" in the middle, not "noun".|I'm working on my *pronunciation*.|The verb is "pronounce", but the noun has no "ou".
-receipt|noun|rih-SEET|The p is silent.|Could I have a *receipt*, please?|It rhymes with "seat".
-record|noun and verb|REK-erd / rih-KORD|The noun has stress at the start. The verb has stress at the end.|Please *record* the call so we have a *record*.|Same pattern: present, object, increase.
-determine|verb|dih-TUR-min|The end sounds like "min", not "mine".|We need to *determine* the cause.|Stress the middle part.
-queue|noun|KYOO|One beat, exactly like the letter Q.|There's a long *queue* at the bank.|Every letter after the q is silent.
-analysis|noun|uh-NAL-uh-sis|Stress the second part.|The *analysis* took two weeks.|The verb is different: AN-uh-lyze.
-architecture|noun|AR-kih-tek-cher|The first "ch" is a k sound.|I love the *architecture* in this city.|Same k sound: architect, chaos, character.
-purchase|verb|PUR-chus|The end sounds like "chus", not "chase".|You can *purchase* tickets online.|Stress the first part.
-debt|noun|DET|The b is silent.|She finally paid off her *debt*.|Same silent b: doubt, subtle.
-component|noun|kum-POH-nunt|Stress the middle part.|Each *component* is tested first.|Not "COM-po-nent".
-executive|noun|ig-ZEK-yuh-tiv|Stress "ZEK". The x sounds like "gz".|She spoke to a senior *executive*.|"Execute" is different: EK-suh-kyoot.
-percentage|noun|per-SEN-tij|Stress "SEN". The end sounds like "tij".|What *percentage* of users came back?|Not "PER-cen-tage".
-salmon|noun|SAM-un|The l is silent.|I'll have the grilled *salmon*.|Same silent l: calm, half, talk.
-suite|noun|SWEET|It sounds exactly like "sweet".|We use the whole *suite* of apps.|"Suit", which you wear, rhymes with "boot".
-says|verb|SEZ|One short beat that rhymes with "fez".|She *says* she'll be late.|Not "SAYZ". "Said" is short too: SED.
-iron|noun|EYE-ern|The r comes after the vowel, so it sounds like "eye-urn".|The gate is made of *iron*.|Not "EYE-ron".
-muscle|noun|MUSS-ul|The c is silent.|I pulled a *muscle* in my leg.|It sounds exactly like "mussel", the seafood.
-vehicle|noun|VEE-ih-kul|The h is silent for most speakers.|Please move your *vehicle*.|Stress the first part. Start with your top teeth on your lower lip.
-foreign|adjective|FOR-un|Two beats. The g is silent.|Do you speak any *foreign* languages?|Same silent g: sign, design, campaign.
-chocolate|noun|CHOK-lit|Two beats for most speakers. The middle o disappears.|I'd like some hot *chocolate*.|Not "cho-ko-LAYT".
-knowledge|noun|NOL-ij|The k is silent, and the start sounds like "nol", not "know".|His *knowledge* of history is amazing.|Same ending: college, message.
-height|noun|HYTE|It rhymes with "light".|What *height* is the door?|Not "HAYT". "Weight" looks similar but rhymes with "late".
-variety|noun|vuh-RY-uh-tee|Four beats, with the stress on the second.|They sell a wide *variety* of cheese.|"Various" is different: VAIR-ee-us.
-breath / breathe|noun and verb|BRETH / BREETH|The noun is short, with a soft "th". The verb is long, and the "th" buzzes.|Take a deep *breath* and *breathe* out slowly.|Same pattern: bath and bathe, cloth and clothe.
-advice / advise|noun and verb|ud-VICE / ud-VIZE|The noun ends with an s sound. The verb ends with a z sound.|I *advise* you to take her *advice*.|"Advice" has no plural: say "some advice".
-economy / economic|noun and adjective|ih-KON-uh-mee / ek-uh-NOM-ik|The stress moves. It's on "KON" in the noun and "NOM" in the adjective.|The *economy* needs *economic* reform.|Words that end in "-ic" usually have stress just before the end.
-particularly|adverb|per-TIK-yuh-ler-lee|Five beats. Stress "TIK", and keep the end light and quick.|I'm not *particularly* hungry.|Practise it slowly: per, TIK, yuh, ler, lee.
-aisle|noun|EYEL|It sounds exactly like "I'll". The s is silent.|I'd like an *aisle* seat, please.|"Isle", a small island, sounds the same.
+colleague|noun|KOL-eeg|someone you work with|I had lunch with a *colleague*.|The "ue" at the end is silent.|Two beats, with the stress on the first.
+pronunciation|noun|pruh-nun-see-AY-shun|the way a word is said|I'm working on my *pronunciation*.|The verb is "pronounce", but the noun has no "ou".|Say "nun" in the middle, not "noun".
+receipt|noun|rih-SEET|a piece of paper or an email that shows what you paid for|Could I have a *receipt*, please?|It rhymes with "seat".|The p is silent.
+record|noun and verb|REK-erd / rih-KORD|as a noun, information that's been kept, and as a verb, to save sound, video or facts|Please *record* the call so we have a *record*.|Same pattern: present, object, increase.|The noun has stress at the start. The verb has stress at the end.
+determine|verb|dih-TUR-min|to find out the facts about something, or to decide it|We need to *determine* the cause.|Stress the middle part.|The end sounds like "min", not "mine".
+queue|noun|KYOO|a line of people who are waiting|There's a long *queue* at the bank.|Every letter after the q is silent.|One beat, exactly like the letter Q.
+analysis|noun|uh-NAL-uh-sis|a careful study of something to understand it better|The *analysis* took two weeks.|The verb is different: AN-uh-lyze.|Stress the second part.
+architecture|noun|AR-kih-tek-cher|the design and style of buildings|I love the *architecture* in this city.|Same k sound: architect, chaos, character.|The first "ch" is a k sound.
+purchase|verb|PUR-chus|to buy something, in formal English|You can *purchase* tickets online.|Stress the first part.|The end sounds like "chus", not "chase".
+debt|noun|DET|money that you owe to someone|She finally paid off her *debt*.|Same silent b: doubt, subtle.|The b is silent.
+component|noun|kum-POH-nunt|one of the parts that make up a machine or a system|Each *component* is tested first.|Not "COM-po-nent".|Stress the middle part.
+executive|noun|ig-ZEK-yuh-tiv|a person with an important job who helps to run a company|She spoke to a senior *executive*.|"Execute" is different: EK-suh-kyoot.|Stress "ZEK". The x sounds like "gz".
+percentage|noun|per-SEN-tij|an amount out of every hundred|What *percentage* of users came back?|Not "PER-cen-tage".|Stress "SEN". The end sounds like "tij".
+salmon|noun|SAM-un|a large fish with pink flesh that people often eat|I'll have the grilled *salmon*.|Same silent l: calm, half, talk.|The l is silent.
+suite|noun|SWEET|a set of connected things, such as hotel rooms or computer programs|We use the whole *suite* of apps.|"Suit", which you wear, rhymes with "boot".|It sounds exactly like "sweet".
+says|verb|SEZ|the form of "say" that goes with he, she and it|She *says* she'll be late.|Not "SAYZ". "Said" is short too: SED.|One short beat that rhymes with "fez".
+iron|noun|EYE-ern|a strong, hard metal, or a tool for making clothes smooth|The gate is made of *iron*.|Not "EYE-ron".|The r comes after the vowel, so it sounds like "eye-urn".
+muscle|noun|MUSS-ul|a part of your body that you use to move|I pulled a *muscle* in my leg.|It sounds exactly like "mussel", the seafood.|The c is silent.
+vehicle|noun|VEE-ih-kul|a machine that carries people or things, such as a car or a bus|Please move your *vehicle*.|Stress the first part. Start with your top teeth on your lower lip.|The h is silent for most speakers.
+foreign|adjective|FOR-un|from a country that isn't your own|Do you speak any *foreign* languages?|Same silent g: sign, design, campaign.|Two beats. The g is silent.
+chocolate|noun|CHOK-lit|a sweet brown food made from cocoa beans|I'd like some hot *chocolate*.|Not "cho-ko-LAYT".|Two beats for most speakers. The middle o disappears.
+knowledge|noun|NOL-ij|the things you know and understand|His *knowledge* of history is amazing.|Same ending: college, message.|The k is silent, and the start sounds like "nol", not "know".
+height|noun|HYTE|how tall or high someone or something is|What *height* is the door?|Not "HAYT". "Weight" looks similar but rhymes with "late".|It rhymes with "light".
+variety|noun|vuh-RY-uh-tee|a number of different kinds of the same thing|They sell a wide *variety* of cheese.|"Various" is different: VAIR-ee-us.|Four beats, with the stress on the second.
+breath / breathe|noun and verb|BRETH / BREETH|a "breath" is the air you take in, and to "breathe" is to take air in and out|Take a deep *breath* and *breathe* out slowly.|Same pattern: bath and bathe, cloth and clothe.|The noun is short, with a soft "th". The verb is long, and the "th" buzzes.
+advice / advise|noun and verb|ud-VICE / ud-VIZE|"advice" is an opinion about what someone should do, and to "advise" is to give it|I *advise* you to take her *advice*.|"Advice" has no plural: say "some advice".|The noun ends with an s sound. The verb ends with a z sound.
+economy / economic|noun and adjective|ih-KON-uh-mee / ek-uh-NOM-ik|the "economy" is a country's system of money, jobs and trade, and "economic" means connected with it|The *economy* needs *economic* reform.|Words that end in "-ic" usually have stress just before the end.|The stress moves. It's on "KON" in the noun and "NOM" in the adjective.
+particularly|adverb|per-TIK-yuh-ler-lee|especially, or more than usual|I'm not *particularly* hungry.|Practise it slowly: per, TIK, yuh, ler, lee.|Five beats. Stress "TIK", and keep the end light and quick.
+aisle|noun|EYEL|the space you walk along between rows of seats or shelves|I'd like an *aisle* seat, please.|"Isle", a small island, sounds the same.|It sounds exactly like "I'll". The s is silent.
 # C1
-cache|noun|KASH|It sounds exactly like "cash".|Try clearing your *cache*.|Not "catch" or "ka-SHAY".
-algorithm|noun|AL-guh-rith-um|Four beats, with the stress on the first.|The *algorithm* picks what you see.|The "th" is soft, as in "this".
-entrepreneur|noun|on-truh-pruh-NUR|Stress the very end.|He became an *entrepreneur* at twenty.|It comes from French, so it starts like "on".
-hierarchy|noun|HY-er-ar-kee|It starts like "higher". The "ch" is a k sound.|The company has a very flat *hierarchy*.|Four beats when you say it slowly.
-niche|noun|NEESH|Say "neesh". In American English you'll also hear "nitch".|They found a *niche* in the market.|It means a small, special area.
-colonel|noun|KUR-nul|It sounds exactly like "kernel". There's an r sound, but no r in the spelling.|The *colonel* gave the order.|Not "KOL-oh-nel".
-choir|noun|KWY-er|It rhymes with "fire" and starts like "quick".|My aunt sings in a *choir*.|Not "CHOY-er".
-facade|noun|fuh-SAHD|The c sounds like s. Stress the end.|The building has a beautiful *facade*.|You'll also see it written "façade". Not "fuh-KAYD".
-mischievous|adjective|MISS-chuh-vus|Three beats, with the stress on the first.|The puppy had a *mischievous* look.|Many people say "miss-CHEE-vee-us", but there's no i after the v.
-rural|adjective|RUUR-ul|Two r sounds close together. Keep your tongue back and don't touch the top of your mouth.|They moved to a *rural* area.|Practise slowly: RUUR, then ul.
-epitome|noun|ih-PIT-uh-mee|Four beats. You do say the last e.|He's the *epitome* of calm.|Not "EP-ih-tohm". It means a perfect example.
-genre|noun|ZHON-ruh|It starts with the soft sound in the middle of "vision".|What *genre* of music do you like?|It comes from French. Not "JEN-er".
-sixth|number|SIKSTH|Say "six", then put your tongue between your teeth for "th".|Our office is on the *sixth* floor.|Practise in parts: siks, then th. Don't add a vowel.
-buffet|noun|buh-FAY|For food, the t is silent and the end sounds like "fay".|The hotel has a breakfast *buffet*.|British speakers often say "BUUF-ay".
-fatigue|noun|fuh-TEEG|Two beats, with the stress on the end.|*Fatigue* is a common sign of flu.|The "ue" is silent. Same ending: league, intrigue.
+cache|noun|KASH|a place where a computer keeps data so it can load faster next time|Try clearing your *cache*.|Not "catch" or "ka-SHAY".|It sounds exactly like "cash".
+algorithm|noun|AL-guh-rith-um|a set of steps that a computer follows to solve a problem|The *algorithm* picks what you see.|The "th" is soft, as in "this".|Four beats, with the stress on the first.
+entrepreneur|noun|on-truh-pruh-NUR|a person who starts their own business|He became an *entrepreneur* at twenty.|It comes from French, so it starts like "on".|Stress the very end.
+hierarchy|noun|HY-er-ar-kee|a system where people or things are ranked by importance|The company has a very flat *hierarchy*.|Four beats when you say it slowly.|It starts like "higher". The "ch" is a k sound.
+niche|noun|NEESH|a small, special part of a market, or a job that suits you very well|They found a *niche* in the market.|It means a small, special area.|Say "neesh". In American English you'll also hear "nitch".
+colonel|noun|KUR-nul|an officer with a high rank in the army|The *colonel* gave the order.|Not "KOL-oh-nel".|It sounds exactly like "kernel". There's an r sound, but no r in the spelling.
+choir|noun|KWY-er|a group of people who sing together|My aunt sings in a *choir*.|Not "CHOY-er".|It rhymes with "fire" and starts like "quick".
+facade|noun|fuh-SAHD|the front of a building, or a false appearance that hides the truth|The building has a beautiful *facade*.|You'll also see it written "façade". Not "fuh-KAYD".|The c sounds like s. Stress the end.
+mischievous|adjective|MISS-chuh-vus|liking to have fun by playing tricks or causing small trouble|The puppy had a *mischievous* look.|Many people say "miss-CHEE-vee-us", but there's no i after the v.|Three beats, with the stress on the first.
+rural|adjective|RUUR-ul|in or connected with the countryside, not the city|They moved to a *rural* area.|Practise slowly: RUUR, then ul.|Two r sounds close together. Keep your tongue back and don't touch the top of your mouth.
+epitome|noun|ih-PIT-uh-mee|a perfect example of something|He's the *epitome* of calm.|Not "EP-ih-tohm". It means a perfect example.|Four beats. You do say the last e.
+genre|noun|ZHON-ruh|a type of book, film, music or art|What *genre* of music do you like?|It comes from French. Not "JEN-er".|It starts with the soft sound in the middle of "vision".
+sixth|number|SIKSTH|number six in order, after the fifth|Our office is on the *sixth* floor.|Practise in parts: siks, then th. Don't add a vowel.|Say "six", then put your tongue between your teeth for "th".
+buffet|noun|buh-FAY|a meal where you serve yourself from a table of different dishes|The hotel has a breakfast *buffet*.|British speakers often say "BUUF-ay".|For food, the t is silent and the end sounds like "fay".
+fatigue|noun|fuh-TEEG|a feeling of being extremely tired|*Fatigue* is a common sign of flu.|The "ue" is silent. Same ending: league, intrigue.|Two beats, with the stress on the end.
 `};
 // Words a voice may read the wrong way on their own
 const HEAR={'say-record':'a record. to record.','say-leave-live':'to leave. to live.','rich-articulate':'to articulate','rich-advocate':'to advocate','work-address':'to address','chat-be-into':'to be into something'};
