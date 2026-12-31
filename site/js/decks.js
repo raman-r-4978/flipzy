@@ -12,6 +12,16 @@ that's a fair point|phrase|thats uh FAIR POYNT|I accept that what you said makes
 if I understand correctly|phrase|if I un-der-STAND kuh-REKT-lee|used to check that you've understood|*If I understand correctly*, you'd like the report every week.|Follow it with your own summary of what they said.|Repeat a request back to your manager to check it.
 clarify|verb|KLAIR-uh-fy|to make something easier to understand|Can I *clarify* one thing before we move on?|No "about": say "clarify the plan", not "clarify about the plan".|Ask a question to make sure you understood a task.
 wrap up|phrasal verb|RAP UP|to finish something, such as a meeting or task|We have five minutes left, so let's *wrap up*.|The w is silent.|End a meeting politely and say what happens next.
+deal with|phrasal verb|DEEL with|to take action on a problem or a task|I'll *deal with* the emails after lunch.|Past tense: dealt with, said "delt".|Name one task you have to do first tomorrow.
+set up|phrasal verb|SET UP|to arrange or prepare something so that it's ready|Can you *set up* a call for Thursday?|The noun is one word: a setup.|Offer to arrange a meeting.
+hand in|phrasal verb|HAND IN|to give finished work to the person who asked for it|I have to *hand in* the report by five.|"Turn in" means the same in American English.|Say what you have to finish and give to someone this week.
+fill out|phrasal verb|FIL OWT|to write information on a form|Please *fill out* this form before your visit.|"Fill in" means the same and is common in Britain.|Tell a visitor what to do at the front desk.
+in charge of|phrase|in CHARJ uv|having control of something and responsibility for it|Who's *in charge of* the budget?|Use a noun or an -ing verb after it.|Say what you're in charge of at work or at home.
+make sure|phrase|mayk SHOOR|to check that something is true or gets done|*Make sure* you save the file before you close it.|Pattern: make sure that, or make sure to.|Remind a colleague to do something important.
+as soon as possible|phrase|uz SOON uz POSS-uh-bul|at the earliest time you can|Please reply *as soon as possible*.|Written "ASAP" for short. It can sound pushy, so add "please".|Ask politely for something urgent.
+take notes|phrase|tayk NOHTS|to write down important points while you listen|Could someone *take notes* during the call?|To "make a note of" something is to write down just one thing.|Ask someone to write down the main points of a meeting.
+day off|noun|DAY OFF|a day when you don't have to work|I'm taking a *day off* on Friday.|Plural: days off.|Ask your manager for a free day next week.
+be responsible for|phrase|bee rih-SPON-suh-bul for|to have the duty of doing or looking after something|I'm *responsible for* training new staff.|Good in interviews. Use a noun or an -ing verb after it.|Describe two of your main duties.
 # B2
 trade-off|noun|TRAYD-off|a choice where you give up one good thing to get another|There's always a *trade-off* between speed and quality.|Pattern: a trade-off between A and B.|Explain a choice at work where you couldn't have everything.
 run something by someone|phrasal verb|RUN sum-thing BY|to tell someone your idea to get their opinion or approval|Can I *run an idea by you* before the meeting?|Put the idea in the middle: "run this by Anna".|Ask your manager for a quick opinion on an idea.
@@ -78,6 +88,61 @@ the bottom line|idiom|thuh BOT-um LYNE|the most important fact|*The bottom line*
 hit a snag|idiom|HIT uh SNAG|to have a small, unexpected problem|We *hit a snag* with the payment page.|Lighter than "have a serious problem".|Report a small problem to your manager.
 bear with me|phrase|BAIR with mee|please be patient and wait a moment|*Bear with me* while I share my screen.|It's "bear", not "bare".|Your computer is slow during a call. Ask people to wait.
 delegate|verb|DEL-ih-gayt|to give part of your work to someone else|Good managers know when to *delegate*.|Delegate a task to a person.|Name a task you'd like to give to someone else.
+keep up with|phrasal verb|KEEP UP with|to move or learn as fast as someone or something else|It's hard to *keep up with* all the changes.|The opposite is "fall behind".|Talk about something that changes too quickly for you.
+run over|phrasal verb|RUN OH-ver|to continue past the planned time|Sorry, my last meeting *ran over*.|It also means to hit someone with a car, so the context matters.|Apologise for being late because of a long meeting.
+draw up|phrasal verb|DRAW UP|to prepare a plan or a formal document|Our lawyer is *drawing up* a contract.|Often with: a contract, a plan, a list.|Say what document you'd prepare before starting a business.
+come up|phrasal verb|KUM UP|to happen when you didn't expect it|Something's *come up*, so I can't make the meeting.|A polite way to cancel without giving details.|Cancel a meeting without explaining everything.
+follow through|phrasal verb|FOL-oh THROO|to finish what you said you would do|He has great ideas, but he never *follows through*.|Pattern: follow through on a promise.|Talk about a promise you kept, even though it was hard.
+phase out|phrasal verb|FAYZ OWT|to stop using something slowly, step by step|They're *phasing out* the old system this year.|The opposite is "phase in".|Name something your company or country should slowly stop using.
+set aside|phrasal verb|SET uh-SYDE|to keep time or money for a special purpose|I *set aside* an hour a day for reading.|Often with: time, money, an hour.|Say what you'd like to keep more time for.
+speed up|phrasal verb|SPEED UP|to go faster, or make something go faster|How can we *speed up* the approval process?|The opposite is "slow down".|Suggest a way to make a slow task faster.
+cut back on|phrasal verb|KUT BAK on|to use, do or spend less of something|We need to *cut back on* travel this year.|Often about money. Use a noun or an -ing verb after it.|Name one cost your team could reduce.
+take into account|phrase|tayk IN-too uh-KOWNT|to think about something when you make a decision|Did you *take* the holidays *into account*?|Short objects go in the middle: "take that into account".|Say what people forget when they plan a project.
+get down to|phrasal verb|get DOWN too|to start doing something seriously|Right, let's *get down to* business.|Use a noun or an -ing verb: "get down to writing".|End the small talk and start a meeting.
+break down|phrasal verb|BRAYK DOWN|to divide something into smaller parts|Let's *break* the project *down* into steps.|Machines also "break down" when they stop working.|Explain a big task in three small steps.
+build on|phrasal verb|BILD on|to use something good as a base for more progress|I'd like to *build on* what Maria said.|A friendly way to add your idea to someone else's.|Agree with a colleague and add one more idea.
+boil down to|phrasal verb|BOYL DOWN too|to have one main cause or point|It all *boils down to* money.|Usually with "it all" or "the problem".|Give the main reason for a problem at work.
+live up to|phrasal verb|LIV UP too|to be as good as people expected|The product didn't *live up to* the hype.|Often with: expectations, a promise, a name.|Talk about something that disappointed you.
+meet a deadline|phrase|MEET uh DED-lyne|to finish work by the agreed time|We worked all weekend to *meet the deadline*.|The opposite is "miss a deadline".|Talk about a time you finished something just in time.
+burnout|noun|BURN-owt|extreme tiredness from working too much for too long|After two years without a break, she had *burnout*.|The verb is two words: burn out. A person is "burnt out".|Give advice to someone who works too much.
+workaround|noun|WURK-uh-rownd|a way to avoid a problem when you can't fix it|There's a *workaround* until the bug is fixed.|Very common in tech teams.|Describe a trick you use when something doesn't work.
+setback|noun|SET-bak|a problem that slows your progress|Losing the client was a big *setback*.|You "suffer" or "have" a setback.|Talk about a problem that slowed you down.
+drawback|noun|DRAW-bak|a disadvantage of something|The main *drawback* is the price.|Pattern: a drawback of or to something.|Name one bad side of working from home.
+feedback|noun|FEED-bak|comments about how well someone did something|Thanks for the *feedback*. It really helped.|No plural: say "some feedback", not "feedbacks".|Ask someone for comments on your work.
+brainstorm|verb|BRAYN-storm|to think of many ideas quickly, usually in a group|Let's *brainstorm* some names for the app.|The noun is "a brainstorming session".|Invite your team to think of ideas for an event.
+milestone|noun|MYLE-stohn|an important point in a project or a life|Reaching 1,000 users was a real *milestone*.|You "reach" or "hit" a milestone.|Describe an important moment in your career or life.
+top priority|noun|TOP pry-OR-ih-tee|the thing you must do before anything else|Fixing this bug is our *top priority*.|Pattern: make something a top priority.|Say what matters most to you this month.
+outsource|verb|OWT-sorss|to pay another company to do part of your work|We *outsource* our customer support.|Pattern: outsource something to a company.|Name a job at home you'd pay someone else to do.
+overlook|verb|oh-ver-LUUK|to not notice something, or to forget about it|I'm sorry, I *overlooked* your message.|It can also mean to have a view: "The room overlooks the sea".|Apologise for missing an email.
+compromise|verb|KOM-pruh-myze|to accept less than you want so that everyone can agree|We *compromised* and split the cost.|It's also a noun: "reach a compromise".|Talk about a time you and someone else met in the middle.
+negotiate|verb|nih-GOH-shee-ayt|to discuss something in order to reach an agreement|She *negotiated* a better salary.|Pattern: negotiate with a person, over or about a thing.|Try to get a lower price for something.
+collaborate|verb|kuh-LAB-uh-rayt|to work together with someone on something|We're *collaborating* with a team in Berlin.|Pattern: collaborate with someone on something.|Talk about a project you did with other people.
+coordinate|verb|koh-OR-dih-nayt|to organise people or parts so that they work well together|Who's *coordinating* the event?|Often with: a project, an effort, a team.|Describe how you'd organise a big family party.
+implement|verb|IM-pluh-ment|to start using a plan or a system|We'll *implement* the changes in March.|A formal word for "put into action".|Name one rule you'd start at your workplace.
+allocate|verb|AL-uh-kayt|to give a share of time, money or people to a task|We've *allocated* two days for testing.|Pattern: allocate something to a person or a task.|Say how you'd divide a small budget for a trip.
+estimate|verb|ESS-tuh-mayt|to make a careful guess about a number|I *estimate* it will take three weeks.|The noun ends in "-mit": a rough estimate.|Guess how long it takes to clean your home, and say why.
+postpone|verb|pohst-POHN|to move an event to a later time|The meeting has been *postponed* until Tuesday.|More formal than "put off". Pattern: postpone until or to.|Write a short message that moves a meeting to next week.
+overdue|adjective|oh-ver-DOO|late, because it should already have been done or paid|This invoice is two weeks *overdue*.|Often with: payment, bill, library book.|Politely remind someone about a late payment.
+backlog|noun|BAK-log|a large amount of work that's waiting to be done|We have a *backlog* of 200 orders.|Pattern: a backlog of something. You "clear" a backlog.|Describe the jobs that are waiting for you.
+time-consuming|adjective|TYME kun-SOO-ming|taking a lot of time to do|Checking every page is very *time-consuming*.|It isn't always negative, but it often sounds like it.|Name a task that takes far too long.
+straightforward|adjective|strayt-FOR-werd|easy to do or understand|The setup is quite *straightforward*.|For people, it means honest and direct.|Explain something simple that you can teach in a minute.
+user-friendly|adjective|YOO-zer FREND-lee|easy for people to use|The new site is much more *user-friendly*.|For tools, apps and instructions, not for people.|Describe an app that anyone could use.
+up to date|adjective|UP tuh DAYT|modern, or having the latest information|Is this list *up to date*?|Add hyphens before a noun: "an up-to-date list".|Ask if some information is still correct.
+in advance|phrase|in ud-VANSS|before something happens|Please book your seat *in advance*.|In emails: "Thanks in advance".|Say what you always prepare before a trip.
+on behalf of|phrase|on bih-HAF uv|as the representative of someone, or in their place|I'm writing *on behalf of* the whole team.|Useful in emails and speeches.|Thank someone for the whole group.
+in terms of|phrase|in TURMZ uv|when you think about one part of something|*In terms of* price, this one is the best.|Useful for comparing things one point at a time.|Compare two phones by price and by quality.
+with regard to|phrase|with rih-GARD too|about, in formal English|*With regard to* your question, the answer is yes.|No s: "with regard to". But "regards" at the end of an email has one.|Start a formal reply to a customer's question.
+as a result|phrase|az uh rih-ZULT|because of that|The server failed. *As a result*, we lost a day.|Good for joining a cause to what happened next.|Explain a problem, then say what happened because of it.
+on the other hand|phrase|on thee UTH-er HAND|used to give the opposite side of an argument|It's cheap. *On the other hand*, it's slow.|You don't need to say "on the one hand" first.|Give one good and one bad side of living in a city.
+to sum up|phrase|tuh sum UP|used before a short final summary|*To sum up*, we need more time and more people.|Good at the end of a talk.|Finish a short talk about your job.
+just to confirm|phrase|JUST tuh kun-FURM|used to check that you have the right information|*Just to confirm*, we're meeting at ten?|Great for emails after a call.|Check the time and place of a meeting.
+I was wondering if|phrase|eye wuz WUN-der-ing if|a very polite way to ask for something|*I was wondering if* you could help me with this.|The past tense makes it softer.|Ask your manager for a favour.
+would you mind|phrase|wuud yoo MYND|a polite way to ask someone to do something|*Would you mind* closing the door?|Use an -ing verb. "No, not at all" means yes, I'll do it.|Ask a stranger to move their bag.
+correct me if I'm wrong|phrase|kuh-REKT mee if ime RONG|used before you say something you aren't completely sure about|*Correct me if I'm wrong*, but wasn't that last year?|A polite way to say someone else has made a mistake.|Question a fact that a colleague has just said.
+let's move on|phrase|lets MOOV ON|used to change to the next subject|If there are no more questions, *let's move on*.|Pattern: move on to the next point.|End one topic in a meeting and start another.
+I'll get right on it|phrase|ile get RYTE on it|I'll start doing it immediately|"Can you send that today?" "Sure, *I'll get right on it*."|Friendly and positive. Mostly American.|Your manager asks for something urgent. Reply.
+sit in on|phrasal verb|SIT IN on|to go to a meeting or class just to watch and listen|Could I *sit in on* your next sales call?|You're there to learn, not to take part.|Ask to watch a meeting so that you can learn.
+at the end of the day|idiom|at thee END uv thuh DAY|when you think about what matters most|*At the end of the day*, it's your decision.|It isn't about the evening. Don't use it too often.|Say what matters most to you in a job.
 # C1
 streamline|verb|STREEM-lyne|to make a process simpler and faster|The new form helped us *streamline* hiring.|Often with: a process, a workflow, a system.|Name a process at work you'd make simpler, and say how.
 play devil's advocate|idiom|play DEV-ulz AD-vuh-kit|to argue the other side, just to test an idea|Let me *play devil's advocate*: what if nobody uses it?|It tells people you're testing the idea, not attacking it.|Test a popular idea by arguing against it.
@@ -106,6 +171,41 @@ ahead of the curve|idiom|uh-HED uv thuh KURV|more modern or advanced than others
 red tape|noun|RED TAYP|official rules that slow everything down|There's so much *red tape* involved in getting a permit.|No plural and no "a": say "a lot of red tape".|Complain about a slow official process.
 put out fires|idiom|puut OWT FY-erz|to spend your time on urgent problems|I spent all day *putting out fires*.|It means you had no time for planned work.|Describe a day when everything went wrong at work.
 sanity check|noun|SAN-ih-tee chek|a quick check that something makes sense|Can you do a quick *sanity check* on these figures?|Informal, and common in tech teams.|Ask a colleague to look quickly at your work.
+the ins and outs|idiom|thee INZ und OWTS|all the small details of something|It took me months to learn *the ins and outs* of tax law.|Pattern: the ins and outs of something.|Name a subject that you know in great detail.
+think on your feet|idiom|THINK on yor FEET|to react quickly and well without preparing|In sales, you have to *think on your feet*.|A useful strength to mention in interviews.|Talk about a time you had to find an answer fast.
+hands-on|adjective|HANDZ-ON|involving doing something yourself, not just reading about it|We want someone with *hands-on* experience.|Often with: experience, training, manager.|Say how you like to learn new skills.
+moving target|idiom|MOO-ving TAR-git|a goal that keeps changing, so it's hard to reach|The launch date has become a *moving target*.|It often describes plans, dates and rules.|Talk about a goal that kept changing.
+one-size-fits-all|adjective|WUN syze fits AWL|made to suit everyone, but often not ideal for anyone|There's no *one-size-fits-all* answer to this.|Usually in negative sentences.|Explain why one rule can't work for every student.
+silver bullet|idiom|SIL-ver BUUL-it|a simple, perfect answer to a hard problem|AI isn't a *silver bullet* for every business.|Nearly always negative: "There's no silver bullet".|Name a problem that has no easy answer.
+back to the drawing board|idiom|BAK tuh thuh DRAW-ing bord|time to start planning again, because the first plan failed|They hated the design, so it's *back to the drawing board*.|Often said with a sigh or a smile.|Tell your team that the first idea didn't work.
+pull the plug|idiom|PUUL thuh PLUG|to stop a project or an activity completely|They *pulled the plug* on the app after a year.|Pattern: pull the plug on something.|Talk about a project or a show that was stopped.
+jump on the bandwagon|idiom|JUMP on thuh BAND-wag-un|to do something only because it's popular|Every company is *jumping on the AI bandwagon*.|It's a little critical.|Name a trend that everyone seems to follow.
+behind the scenes|idiom|bih-HYND thuh SEENZ|in a place or way that most people don't see|A lot of work happens *behind the scenes*.|It comes from the theatre.|Describe the hidden work in your job.
+reinvent the wheel|idiom|ree-in-VENT thuh WEEL|to waste time making something that already exists|Use the template. Don't *reinvent the wheel*.|Usually negative: "There's no need to reinvent the wheel".|Suggest using something that's already been made.
+cut your losses|idiom|KUT yor LOSS-iz|to stop something that's failing before it gets worse|It's time to *cut our losses* and sell.|Change "your" to fit the person.|Talk about something you should have stopped sooner.
+spearhead|verb|SPEER-hed|to lead a project or a change|She *spearheaded* the move to electric vans.|Strong and positive. Good on a CV.|Describe a change you'd like to lead.
+expedite|verb|EK-spuh-dyte|to make something happen faster|Is there any way to *expedite* the delivery?|Formal. In speech, "speed up" is more natural.|Ask a company to send your order sooner.
+consolidate|verb|kun-SOL-ih-dayt|to join several things into one|We *consolidated* three reports into one.|Often with: debts, data, teams.|Name several things in your life you could join into one.
+incentive|noun|in-SEN-tiv|something that makes you want to do something|A bonus is a good *incentive* to stay.|Pattern: an incentive to do something.|Say what would make people use cars less.
+accountability|noun|uh-kown-tuh-BIL-ih-tee|the duty to explain and accept the results of your actions|There's no *accountability* when nobody owns the task.|You "hold someone accountable for" something.|Say how a team can make sure that jobs get done.
+autonomy|noun|aw-TON-uh-mee|the freedom to make your own decisions|I love the *autonomy* I have in this job.|The adjective is "autonomous".|Say how much freedom you like to have at work.
+turnover|noun|TURN-oh-ver|how often people leave a company and are replaced|High staff *turnover* costs a lot of money.|In British business, it also means total sales.|Explain why people might leave a company quickly.
+overhead|noun|OH-ver-hed|the regular costs of running a business, such as rent|Working from home cut our *overhead*.|British speakers often say "overheads".|Name two regular costs of running a café.
+benchmark|noun|BENCH-mark|a standard that you compare other things with|Their service is the *benchmark* for the whole industry.|It's also a verb: "We benchmark against our rivals".|Name a product that you compare others with.
+proactive|adjective|proh-AK-tiv|acting before a problem happens, not after|Be *proactive* and call the client first.|The opposite is "reactive".|Describe a time you stopped a problem early.
+micromanage|verb|MY-kroh-man-ij|to control every small detail of someone's work|Please don't *micromanage* me. I know what I'm doing.|Always negative.|Describe a boss who checks everything you do.
+onboarding|noun|ON-bor-ding|the process of helping a new person start a job|Our *onboarding* takes about two weeks.|It's also used for new customers or app users.|Describe a good first day at a new job.
+takeaway|noun|TAYK-uh-way|the main point to remember from a talk or a report|My main *takeaway* was to keep things simple.|In Britain, it also means food you buy to eat at home.|Give the main lesson from something you read or watched.
+ramp up|phrasal verb|RAMP UP|to increase something steadily|We're *ramping up* production before the holidays.|Often with: production, hiring, spending.|Say what a shop does more of before a big holiday.
+iron out|phrasal verb|EYE-ern OWT|to solve the last small problems|We're still *ironing out* a few details.|Often with: details, problems, differences.|Say what's left to fix before an event.
+flesh out|phrasal verb|FLESH OWT|to add more detail to an idea or plan|Good idea. Can you *flesh it out* a bit?|Not "flush out", which means to force something to leave.|Take a simple idea and add three details.
+gloss over|phrasal verb|GLOSS OH-ver|to avoid talking about something bad, or mention it too quickly|The report *glosses over* the real problem.|It suggests that someone is hiding something.|Describe an advert that hides the bad side of a product.
+water down|phrasal verb|WAW-ter DOWN|to make something weaker or less strong|They *watered down* the proposal to please everyone.|The adjective is "watered-down".|Talk about an idea that lost its power after many changes.
+fall through|phrasal verb|FAWL THROO|to fail to happen, for a plan or a deal|The deal *fell through* at the last minute.|There's no object: "the deal fell through", not "we fell it through".|Talk about a plan that didn't happen.
+tie up loose ends|idiom|TY up LOOSS ENDZ|to finish the last small jobs|I need a day to *tie up loose ends* before my holiday.|"Loose" ends with an s sound, not a z sound.|List the last jobs you do before a break.
+call the shots|idiom|KAWL thuh SHOTS|to be the person who makes the decisions|She owns the company, so she *calls the shots*.|Informal, but fine at work.|Say who makes the decisions in your family or team.
+with all due respect|phrase|with AWL doo rih-SPEKT|used before you disagree strongly but politely|*With all due respect*, I don't think that's true.|Be careful. It can sound angry.|Disagree firmly with someone important.
+I stand corrected|phrase|eye STAND kuh-REK-tid|I was wrong, and I accept it|It was 2019? Then *I stand corrected*.|A calm and slightly formal way to admit a mistake.|Someone proves that you were wrong. Accept it well.
 `,
 chat:`
 # B1
@@ -138,6 +238,26 @@ get used to|phrase|get YOOST too|to become comfortable with something new|It too
 on my way|phrase|on my WAY|travelling to a place now|I'm *on my way*. See you in ten minutes.|You can also do something "on the way" to a place.|Tell a friend you'll arrive soon.
 by the way|phrase|by thuh WAY|used to add something or change the subject|*By the way*, did you call your sister?|In messages, people write "btw".|Add an extra piece of news to a conversation.
 it depends|phrase|it dih-PENDZ|used when the answer isn't always the same|"Do you like spicy food?" "*It depends* how spicy it is."|It depends on something, not "of" something.|Answer a question that has no simple yes or no.
+look after|phrasal verb|LUUK AF-ter|to take care of someone or something|Can you *look after* my cat this weekend?|"Look for" means to search. "Look after" means to care for.|Ask a friend to care for your plants while you're away.
+look for|phrasal verb|LUUK for|to try to find something|I'm *looking for* my keys again.|You "look for" something until you "find" it.|Say what you lose most often.
+put on|phrasal verb|PUUT ON|to start wearing something|*Put on* a coat. It's cold.|"Put on" is the action. "Wear" is what you do after that.|Tell someone what to wear for a walk in the snow.
+take off|phrasal verb|TAYK OFF|to remove clothes, or to leave the ground in a plane|Please *take off* your shoes at the door.|Both meanings are very common.|Say what you do when you get home.
+try on|phrasal verb|TRY ON|to put on clothes to see if they fit|Can I *try on* these jeans?|With "it" or "them", split it: "try them on".|Ask for help in a clothes shop.
+go on|phrasal verb|goh ON|to happen, or to continue|What's *going on* here?|"Go on!" can also mean "keep talking, I'm listening".|You hear a loud noise outside. Ask about it.
+come over|phrasal verb|kum OH-ver|to visit someone at their home|Do you want to *come over* for dinner?|You "come over to" someone's place.|Invite a friend to your home.
+get back|phrasal verb|get BAK|to return to a place|What time did you *get back* last night?|Say "get back home" or "get back from work".|Say when you usually return home, and what you do first.
+be good at|phrase|bee GUUD at|to be able to do something well|She's really *good at* drawing.|It's "good at", not "good in". Use a noun or an -ing verb.|Name something you do well.
+be tired of|phrase|bee TY-erd uv|to be bored or annoyed by something|I'm *tired of* waiting.|"Tired from" is about needing rest. "Tired of" is about being bored.|Name something you don't want to do any more.
+right away|phrase|RYTE uh-WAY|immediately|I'll call her *right away*.|"Straight away" means the same in British English.|Promise to do something without waiting.
+at least|phrase|at LEEST|not less than, or used to mention something good in a bad situation|We lost, but *at least* we had fun.|The opposite is "at most".|Describe a bad day, then say one good thing about it.
+all of a sudden|phrase|AWL uv uh SUD-un|quickly, when you didn't expect it|*All of a sudden*, the lights went out.|It's great in stories. It means "suddenly".|Tell a short story with a surprise in it.
+on purpose|phrase|on PUR-pus|because you wanted to, not by mistake|Sorry! I didn't do it *on purpose*.|The opposite is "by accident".|You broke something. Say it wasn't what you wanted.
+by accident|phrase|by AK-sih-dunt|without planning to|I deleted the photo *by accident*.|It's "by accident", not "with accident".|Talk about something you did without meaning to.
+have a good time|phrase|hav uh GUUD TYME|to enjoy yourself|Did you *have a good time* at the party?|"Have fun" means the same.|Ask a friend about their weekend.
+throw away|phrasal verb|THROH uh-WAY|to put something in the bin|Don't *throw away* the box. We might need it.|"Throw out" means the same.|Name something you keep but should get rid of.
+calm down|phrasal verb|KAHM DOWN|to become less angry, worried or excited|Take a deep breath and *calm down*.|The l is silent. Saying it to an angry person can make things worse.|Help a friend who's nervous before a flight.
+slow down|phrasal verb|SLOH DOWN|to go or talk less quickly|Could you *slow down*, please? I missed that.|Very useful when someone speaks too fast.|Ask someone to speak more slowly.
+would rather|phrase|wuud RATH-er|would prefer to|I *would rather* stay home tonight.|Use a simple verb: "I'd rather go", not "I'd rather to go".|Choose between a film at home and the cinema.
 # B2
 it slipped my mind|phrase|it SLIPT my MYND|I forgot about it|Sorry I didn't call. *It slipped my mind*.|Softer than "I forgot". Add "completely" to make it stronger.|Apologise for forgetting something small.
 run into|phrasal verb|RUN IN-too|to meet someone by chance|I *ran into* my old teacher at the market.|Also for problems: "We ran into a problem."|Talk about meeting someone you didn't expect to see.
@@ -222,6 +342,86 @@ lose touch|phrase|LOOZ TUCH|to stop having contact with someone|We *lost touch* 
 stand out|phrasal verb|stand OWT|to be easy to notice, or better than the rest|Your photo really *stands out*.|Pattern: stand out from the crowd.|Describe something that got your attention today.
 fit in|phrasal verb|fit IN|to feel that you belong in a group|It was hard to *fit in* at my new school.|Pattern: fit in with a group.|Give advice to someone who's new in your town.
 sort out|phrasal verb|SORT OWT|to fix a problem or organise something|Don't worry, we'll *sort it out*.|Very common in British English.|Tell a worried friend that you'll fix something.
+turn out|phrasal verb|TURN OWT|to have a result that you didn't expect|It *turned out* that we went to the same school.|Pattern: it turned out that, or it turned out to be.|Tell a story with a surprising ending.
+get through|phrasal verb|get THROO|to reach the end of a difficult time|Music helped me *get through* the winter.|It also means to reach someone by phone.|Say what helps you in a hard week.
+go through|phrasal verb|goh THROO|to experience something difficult|She's *going through* a tough time.|Often with: a divorce, a hard time, a lot.|Explain why a friend needs some kindness now.
+go off|phrasal verb|goh OFF|to make a sudden loud noise, for an alarm or a bomb|My alarm didn't *go off* this morning.|An alarm "goes off" when it rings, not when it stops.|Explain why you were late today.
+pass out|phrasal verb|PASS OWT|to become unconscious for a short time|It was so hot that he *passed out*.|"Faint" means the same.|Describe a very hot and crowded place.
+pass away|phrasal verb|PASS uh-WAY|to die, said in a gentle way|Her grandfather *passed away* last year.|Kinder than "die". Use it when you talk to the family.|Say something kind to a person who lost someone.
+get in shape|phrase|get in SHAYP|to become fit and healthy|I want to *get in shape* before the summer.|The opposite is "out of shape".|Make a simple plan to become fitter.
+put on weight|phrase|puut on WAYT|to become heavier|I *put on weight* over the holidays.|"Gain weight" means the same. The opposite is "lose weight".|Say what habits make people heavier.
+warm up|phrasal verb|WORM UP|to prepare your body for exercise, or to get warmer|Always *warm up* before you run.|"Warm" rhymes with "storm".|Explain how to get ready for exercise.
+settle down|phrasal verb|SET-ul DOWN|to start living a quieter life in one place|They want to *settle down* and have kids.|To children, it means "be calm and quiet".|Say where you'd like to live for a long time.
+settle for|phrasal verb|SET-ul for|to accept something that isn't quite what you wanted|The café had no tea, so I *settled for* water.|Often with "less": "Don't settle for less".|Talk about a time you accepted your second choice.
+move in|phrasal verb|MOOV IN|to start living in a new home|We're *moving in* next weekend.|The opposite is "move out". You "move in with" a person.|Say what you'd do first in a new home.
+look back on|phrasal verb|LUUK BAK on|to think about something in the past|I *look back on* those years with a smile.|Often with: my childhood, those days, that time.|Describe a time you like to remember.
+think over|phrasal verb|THINK OH-ver|to consider something carefully before deciding|Can I *think it over* and call you tomorrow?|With "it", split the verb: "think it over".|Ask for time before you accept an offer.
+talk someone into|phrasal verb|TAWK sum-wun IN-too|to persuade someone to do something|She *talked me into* joining the gym.|The opposite is "talk someone out of".|Talk about something a friend persuaded you to do.
+back out|phrasal verb|BAK OWT|to decide not to do something you agreed to|He *backed out* the day before the trip.|Pattern: back out of something.|Talk about a time someone changed a plan too late.
+give in|phrasal verb|giv IN|to finally agree after saying no|I *gave in* and bought him the toy.|"Give up" means to stop trying. "Give in" means to stop saying no.|Talk about a time you said yes in the end.
+give away|phrasal verb|giv uh-WAY|to give something for free, or to tell a secret|I *gave away* most of my old books.|"Don't give away the ending!" means don't tell it.|Name something you'd be happy to give for free.
+pick on|phrasal verb|PIK on|to treat one person unfairly again and again|The older kids used to *pick on* him.|Often about children at school.|Say what you'd do if you saw this at a school.
+take up|phrasal verb|TAYK UP|to start a new hobby or activity|I *took up* running last year.|Use a noun or an -ing verb: "take up painting".|Name a hobby you'd like to start.
+take it out on|idiom|TAYK it OWT on|to be unkind to someone because you're upset about something else|I know you're stressed, but don't *take it out on* me.|The person comes last: "He took it out on his brother".|Apologise for being rude after a bad day.
+stick around|phrasal verb|STIK uh-ROWND|to stay in a place for longer|*Stick around* after class if you have questions.|Informal.|Ask a friend to stay a bit longer at a party.
+stick up for|phrasal verb|STIK UP for|to defend someone who's being criticised|Thanks for *sticking up for* me back there.|"Stand up for" means the same.|Talk about a time you defended a friend.
+get away with|phrasal verb|get uh-WAY with|to do something wrong and not be punished|He lied and *got away with* it.|Pattern: get away with a thing or doing a thing.|Name a small thing you did as a child without being caught.
+get around to|phrasal verb|get uh-ROWND too|to finally find time to do something|I never *got around to* reading that book.|Use an -ing verb after it.|Name something you've been meaning to do for months.
+get by|phrasal verb|get BY|to have just enough money or skill to manage|I can *get by* in French.|Pattern: get by on an amount of money.|Say how well you can manage in another language.
+get out of|phrasal verb|get OWT uv|to avoid doing something you should do|He always tries to *get out of* washing up.|Use a noun or an -ing verb after it.|Name a job you always try to avoid.
+come along|phrasal verb|kum uh-LONG|to go somewhere with someone|We're going to the beach. Want to *come along*?|Friendly and relaxed.|Invite a new neighbour to join you somewhere.
+count on|phrasal verb|KOWNT on|to trust someone to help you or do something|You can *count on* me.|"Rely on" and "depend on" mean the same.|Name a person you can always trust, and say why.
+miss out on|phrasal verb|MISS OWT on|to not get to enjoy something good|Come with us, or you'll *miss out on* all the fun.|"FOMO" means "fear of missing out".|Tell a friend why they should join you.
+catch on|phrasal verb|KACH ON|to become popular, or to understand|The idea never really *caught on*.|For people: "She catches on quickly".|Name a trend that you thought would fail.
+drop off|phrasal verb|DROP OFF|to take someone or something to a place and leave|I'll *drop* the kids *off* at school.|The opposite is "pick up".|Describe your trips on a busy morning.
+set off|phrasal verb|SET OFF|to start a journey|We *set off* before sunrise.|Americans often say "head out" or "leave".|Describe the start of a long trip.
+see someone off|phrasal verb|SEE sum-wun OFF|to go to a station or an airport to say goodbye|The whole family came to *see me off*.|The person goes in the middle.|Describe a goodbye at an airport.
+check out|phrasal verb|CHEK OWT|to look at something interesting, or to leave a hotel|You should *check out* the new bakery.|Informal when it means "have a look at".|Recommend a place in your town.
+dress up|phrasal verb|DRESS UP|to wear special or formal clothes|Do we need to *dress up* for dinner?|The opposite is "dress down".|Ask what to wear to a party.
+wear off|phrasal verb|WAIR OFF|to slowly disappear, for a feeling or an effect|The painkiller is starting to *wear off*.|Often with: effect, excitement, pain.|Talk about something new that soon became normal.
+run low on|phrase|RUN LOH on|to have only a little of something left|We're *running low on* coffee.|"Run out of" means there's nothing left.|Tell someone at home what you need to buy.
+use up|phrasal verb|YOOZ UP|to finish all of something|Let's *use up* the vegetables before they go bad.|"Up" often means "completely": eat up, drink up.|Plan a meal with what's in your fridge.
+fall for|phrasal verb|FAWL for|to start to love someone, or to believe a trick|I can't believe I *fell for* that joke.|The two meanings are very different, so listen for the context.|Talk about a trick that worked on you.
+ask someone out|phrasal verb|ASK sum-wun OWT|to invite someone on a date|He finally *asked her out*.|Pattern: ask someone out to dinner, or on a date.|Give advice to a shy friend who likes someone.
+put someone up|phrasal verb|PUUT sum-wun UP|to let someone sleep at your home|Can you *put me up* for a couple of nights?|Not the same as "put up with", which means to accept something annoying.|Ask a friend in another city for a place to sleep.
+night owl|noun|NYTE owl|a person who likes to stay awake late|I'm a *night owl*, so I work best after ten.|The opposite is "an early bird".|Say when in the day you have the most energy.
+early bird|noun|UR-lee burd|a person who gets up early|My dad's an *early bird*. He's up at five.|From the saying "The early bird catches the worm".|Describe someone who loves mornings.
+couch potato|noun|KOWCH puh-tay-toh|a lazy person who watches a lot of TV|I was a total *couch potato* this weekend.|Usually a friendly joke. Be careful when you say it about others.|Describe a very lazy Sunday.
+people person|noun|PEE-pul PUR-sun|someone who enjoys being with other people|You need to be a *people person* to do this job.|Useful in job interviews.|Say if this describes you, and give a reason.
+down-to-earth|adjective|DOWN tuh URTH|practical and friendly, not proud|She's famous, but really *down-to-earth*.|A nice compliment.|Describe someone important who acts like a normal person.
+easy-going|adjective|EE-zee GOH-ing|relaxed and not easily upset|My flatmate is very *easy-going*.|"Laid-back" is close in meaning.|Describe the perfect person to travel with.
+clumsy|adjective|KLUM-zee|often dropping or breaking things by accident|I'm so *clumsy*. That's my third broken cup.|For people and for movements.|Talk about something you broke by accident.
+bossy|adjective|BOSS-ee|always telling other people what to do|My sister was very *bossy* as a child.|Negative. A "strong leader" is the positive version.|Describe someone who gives too many orders.
+moody|adjective|MOO-dee|often changing from happy to sad or angry|He gets *moody* when he's hungry.|"Moody" isn't the same as "in a good mood".|Say what puts you in a bad mood.
+nosy|adjective|NOH-zee|too interested in other people's private lives|Our neighbour is a bit *nosy*.|From "nose". "Curious" is the positive word.|Describe a neighbour who asks too many questions.
+cosy|adjective|KOH-zee|warm, comfortable and relaxing|It's a *cosy* little café with an open fire.|Americans write "cozy".|Describe your favourite place to be on a cold day.
+handy|adjective|HAN-dee|useful, or close and easy to reach|A torch might come in *handy*.|To "come in handy" means to be useful one day.|Name a small thing that's always useful on a trip.
+stuffed|adjective|STUFT|very full after eating|No dessert for me, thanks. I'm *stuffed*.|Informal. "I'm full" is safer with people you don't know.|Say no to more food after a big meal.
+jet lag|noun|JET lag|tiredness after flying across time zones|It took me three days to get over the *jet lag*.|The adjective is "jet-lagged".|Give a tip for feeling better after a long flight.
+homesick|adjective|HOHM-sik|sad because you're away from home|I felt *homesick* during my first month abroad.|It isn't an illness.|Say what you'd miss most if you moved away.
+bargain|noun|BAR-gun|something you buy for less than its usual price|These shoes were a real *bargain*.|As a verb, it means to argue about a price.|Talk about the best thing you ever bought cheaply.
+hassle|noun|HASS-ul|something annoying because it takes effort|Parking there is such a *hassle*.|Often with: such a, not worth the.|Name something simple that's always annoying to do.
+chore|noun|CHOR|a boring job that you have to do often, usually at home|Ironing is my least favourite *chore*.|You "do" chores. Household chores are cleaning, washing and so on.|Say which jobs you do at home, and which one you hate.
+getaway|noun|GET-uh-way|a short holiday|We need a weekend *getaway*.|Often with: weekend, quick, romantic.|Plan a perfect short trip.
+get-together|noun|GET tuh-geth-er|a small, informal party or meeting|We're having a little *get-together* on Saturday.|The verb has no hyphen: "Let's get together".|Invite people to something small at your home.
+in a hurry|phrase|in uh HUR-ee|needing to do something quickly|Sorry, I can't talk. I'm *in a hurry*.|"In a rush" means the same.|Someone stops you in the street, but you're late. Reply.
+for a change|phrase|for uh CHAYNJ|to do something different from usual|Let's walk *for a change*.|It can be a joke: "You're early for a change!"|Suggest doing something different this weekend.
+on second thoughts|phrase|on SEK-und THAWTS|used when you change your mind|*On second thoughts*, I'll have the soup.|Americans say "on second thought", with no s.|Order food, then change your mind.
+now and then|phrase|NOW und THEN|sometimes, but not often|I still see him *now and then*.|"From time to time" means the same.|Name something you do only sometimes.
+for good|phrase|for GUUD|forever|She's leaving the city *for good*.|It has nothing to do with being good.|Name a habit you'd like to stop forever.
+back and forth|phrase|BAK und FORTH|in one direction and then the other, many times|We went *back and forth* about the colour for weeks.|It works for movement, messages and decisions.|Talk about a decision that took a long time.
+the other day|phrase|thee UTH-er DAY|a few days ago|I saw your brother *the other day*.|Use it with the past tense. You don't need the exact day.|Talk about something funny that happened recently.
+in no time|phrase|in NOH TYME|very quickly|You'll learn it *in no time*.|Good for encouraging someone.|Tell a beginner that they'll improve quickly.
+by heart|phrase|by HART|so well that you can say it from memory|I still know that poem *by heart*.|Pattern: know or learn something by heart.|Name a song or a number you'll never forget.
+have a word with|phrase|hav uh WURD with|to talk to someone for a short time, often about a problem|Can I *have a word with* you after lunch?|"Have words with" someone means to argue.|Ask to speak to a teacher about your child.
+make a fuss|phrase|mayk uh FUSS|to complain or get excited about something small|Please don't *make a fuss*. It's only a scratch.|Pattern: make a fuss about something. To "make a fuss of" someone is to be very kind.|Describe someone who complains about small things.
+make fun of|phrase|mayk FUN uv|to laugh at someone in an unkind way|Don't *make fun of* his accent.|To "have fun with" someone is different. That's nice.|Tell a child why they shouldn't laugh at someone.
+pull someone's leg|idiom|PUUL sum-wunz LEG|to joke by telling someone something untrue|You won the lottery? You're *pulling my leg*!|Always friendly, never cruel.|React to a friend's story that can't be true.
+jump the queue|idiom|JUMP thuh KYOO|to go in front of people who were waiting before you|Excuse me, please don't *jump the queue*.|British. Americans say "cut in line".|Someone goes in front of you at a shop. Say something polite.
+have butterflies in my stomach|idiom|hav BUT-er-flyze in my STUM-uk|to feel nervous before something important|I always *have butterflies in my stomach* before a talk.|"Stomach" ends with a k sound.|Say when you last felt very nervous.
+get cold feet|idiom|get KOHLD FEET|to become too nervous to do something you planned|He *got cold feet* and cancelled the wedding.|Often about big decisions.|Talk about something you nearly didn't do.
+be in the mood for|phrase|bee in thuh MOOD for|to want to have or do something now|Are you *in the mood for* pizza?|Use a noun or an -ing verb after it.|Say what you'd like to eat right now.
+toss and turn|phrase|TOSS und TURN|to move around in bed because you can't sleep|I *tossed and turned* all night.|Often with "all night".|Describe a night when you slept badly.
 # C1
 have a soft spot for|idiom|hav uh SOFT SPOT for|to like someone or something, often for no clear reason|I *have a soft spot for* old cars.|It's a warm, gentle phrase.|Name a film or place you love even though it isn't perfect.
 bottle up|phrasal verb|BOT-ul UP|to hide strong feelings instead of talking about them|It isn't healthy to *bottle up* your anger.|Often with: feelings, anger, emotions.|Give advice to someone who never says how they feel.
@@ -241,6 +441,36 @@ pet peeve|noun|PET PEEV|a small thing that annoys you a lot|My biggest *pet peev
 let the cat out of the bag|idiom|let thuh KAT owt uv thuh BAG|to tell a secret by mistake|Who *let the cat out of the bag* about the party?|For light secrets, not serious ones.|Talk about a surprise that someone spoiled.
 second nature|noun|SEK-und NAY-cher|something so familiar that you do it without thinking|After a year, driving became *second nature*.|No "a": say "It's second nature to me".|Name a skill that feels automatic to you now.
 wear your heart on your sleeve|idiom|WAIR yor HART on yor SLEEV|to show your feelings openly|She *wears her heart on her sleeve*, so you always know how she feels.|Change "your" to fit the person.|Say if you show your feelings or hide them.
+a storm in a teacup|idiom|uh STORM in uh TEE-kup|a lot of worry or anger about something unimportant|They argued for an hour, but it was *a storm in a teacup*.|Americans say "a tempest in a teapot".|Describe a big argument about something small.
+add insult to injury|idiom|ad IN-sult tuh IN-juh-ree|to make a bad situation even worse|We lost, and to *add insult to injury*, it rained all the way home.|Often used as "to add insult to injury".|Describe two bad things that happened one after the other.
+at the drop of a hat|idiom|at thuh DROP uv uh HAT|immediately, without needing a reason|He'd fly to Italy *at the drop of a hat*.|It can be a compliment or a complaint.|Name something you'd always say yes to.
+beat around the bush|idiom|BEET uh-ROWND thuh BUUSH|to avoid saying something directly|Don't *beat around the bush*. What happened?|British speakers also say "beat about the bush".|Ask someone to get to the point.
+burn bridges|idiom|BURN BRIJ-iz|to end a relationship so badly that you can't go back|Leave the job politely. Don't *burn bridges*.|Often advice about leaving a job.|Give advice to someone who's leaving a job they hate.
+burn the candle at both ends|idiom|BURN thuh KAN-dul at BOHTH ENDZ|to get very tired by staying up late and getting up early|You look tired. Have you been *burning the candle at both ends*?|It's about sleep and energy, not money.|Give advice to a friend who never rests.
+clear the air|idiom|KLEER thee AIR|to talk honestly to end bad feelings|We had a long chat to *clear the air*.|It often follows an argument.|Start a talk with a friend after a disagreement.
+cry over spilt milk|idiom|KRY oh-ver SPILT MILK|to be upset about something you can't change|The phone is broken. There's no use *crying over spilt milk*.|Usually with "no use" or "no point". Americans write "spilled".|Comfort someone who made a mistake last week.
+cut someone some slack|idiom|KUT sum-wun sum SLAK|to be less strict with someone|*Cut him some slack*. It's his first day.|Informal. Often about beginners or tired people.|Defend someone who made a small mistake.
+every cloud has a silver lining|idiom|EV-ree KLOWD haz uh SIL-ver LY-ning|there's something good in every bad situation|I missed the train, but met an old friend. *Every cloud has a silver lining*.|You can also just talk about "the silver lining".|Find the good side of a cancelled plan.
+few and far between|idiom|FYOO und FAR bih-TWEEN|rare, or not happening often|Good parking spots here are *few and far between*.|It comes at the end: "Good ones are few and far between".|Name something good that's hard to find in your town.
+get the wrong end of the stick|idiom|get thuh RONG END uv thuh STIK|to misunderstand a situation|I think you've *got the wrong end of the stick*.|Mostly British.|Talk about a time you completely misunderstood someone.
+give someone the cold shoulder|idiom|GIV sum-wun thuh KOHLD SHOHL-der|to be unfriendly to someone on purpose|She's been *giving me the cold shoulder* all week.|Usually after an argument.|Describe someone who's angry but won't say why.
+give someone the benefit of the doubt|idiom|GIV sum-wun thuh BEN-uh-fit uv thuh DOWT|to believe someone's story when you aren't sure|He says he was ill. Let's *give him the benefit of the doubt*.|The b in "doubt" is silent.|Defend a friend who arrived late with a strange excuse.
+have a chip on your shoulder|idiom|hav uh CHIP on yor SHOHL-der|to be angry because you think life has treated you unfairly|He *has a chip on his shoulder* about not going to university.|Critical, so don't say it to someone's face.|Describe a film character who's always angry about the past.
+jump to conclusions|idiom|JUMP tuh kun-KLOO-zhunz|to decide something before you know all the facts|Don't *jump to conclusions*. Let him explain.|Usually plural: "conclusions".|Talk about a time you judged something too quickly.
+keep someone at arm's length|idiom|KEEP sum-wun at ARMZ LENGKTH|to avoid getting too close to someone|She *keeps everyone at arm's length*.|About feelings, not real distance.|Describe a person who's hard to get to know.
+kill two birds with one stone|idiom|KIL TOO BURDZ with wun STOHN|to do two things with one action|I'll cycle to work and *kill two birds with one stone*.|Very common, and not violent in feeling.|Describe one action that solves two problems.
+let sleeping dogs lie|idiom|LET SLEE-ping DOGZ LY|to leave an old problem alone, so it doesn't start again|I wanted to ask about the fight, but I *let sleeping dogs lie*.|"Lie" here means to be on the ground, not to say something false.|Give advice about bringing up an old argument.
+make a mountain out of a molehill|idiom|mayk uh MOWN-tun owt uv uh MOHL-hil|to treat a small problem as if it were a big one|It's one typo. You're *making a mountain out of a molehill*.|A molehill is the small pile of earth that a mole makes.|Calm down a friend who worries too much.
+move the goalposts|idiom|MOOV thuh GOHL-pohsts|to unfairly change the rules after someone has started|Every time I finish, he *moves the goalposts*.|From football. Often a complaint about a boss.|Complain about rules that keep changing.
+not my cup of tea|idiom|NOT my KUP uv TEE|not something I like|Jazz is *not really my cup of tea*.|Polite. It's nearly always negative.|Say politely that you don't like a friend's favourite music.
+off the beaten track|idiom|OFF thuh BEE-tun TRAK|far from the places most people visit|We found a village *off the beaten track*.|Americans say "off the beaten path".|Recommend a place that tourists don't know.
+on thin ice|idiom|on THIN ICE|in a risky situation where one mistake means trouble|He's been late all week, so he's *on thin ice*.|You can also "skate on thin ice".|Warn a friend who keeps breaking the rules.
+out of my depth|idiom|OWT uv my DEPTH|in a situation that's too difficult for me|I felt *out of my depth* in the advanced class.|From swimming in water that's too deep.|Talk about a time something was too hard for you.
+put your foot in your mouth|idiom|PUUT yor FUUT in yor MOWTH|to say something embarrassing by mistake|I really *put my foot in my mouth* when I asked about her ex.|British speakers also say "put your foot in it".|Talk about something you wish you hadn't said.
+see eye to eye|idiom|SEE EYE tuh EYE|to agree with someone|My dad and I don't *see eye to eye* on politics.|Usually negative. Pattern: see eye to eye with someone on something.|Name a topic you and a family member disagree about.
+the tip of the iceberg|idiom|thuh TIP uv thee ICE-burg|a small part of a much bigger problem|These complaints are just *the tip of the iceberg*.|Often with "just" or "only".|Talk about a problem that's bigger than it looks.
+through thick and thin|idiom|throo THIK und THIN|in good times and bad times|They stayed friends *through thick and thin*.|A warm phrase for speeches and cards.|Talk about someone who has always supported you.
+walk on eggshells|idiom|WAWK on EG-shelz|to be very careful not to upset someone|I feel like I'm *walking on eggshells* around him.|About people who get angry easily.|Describe living with someone who's always in a bad mood.
 `,
 native:`
 # B1
@@ -259,6 +489,21 @@ here you go|phrase|HEER yoo goh|said when you give something to someone|*Here yo
 that makes sense|phrase|that mayks SENSS|I understand why|Ah, *that makes sense*. Thanks for explaining.|Better than saying "OK, OK" when someone explains something.|Someone explains why they changed the plan. Reply.
 I guess so|phrase|eye GESS soh|yes, but I'm not very sure or very happy about it|"Is he coming?" "*I guess so*."|A flat voice makes it sound unhappy.|Agree to something without much excitement.
 you're kidding|phrase|yor KID-ing|I can't believe it|*You're kidding*! They cancelled it again?|As a question, it checks if it's a joke: "Are you kidding?"|React to news that seems impossible.
+have a good one|phrase|hav uh GUUD wun|have a nice day, said when you leave|Here's your change. *Have a good one*!|American and friendly. Reply "You too!"|Say goodbye to a shop worker.
+see you around|phrase|SEE yoo uh-ROWND|goodbye, when you have no plan to meet|Nice talking to you. *See you around*!|If you have a plan, say "See you on Friday".|End a short chat with someone from your gym.
+what do you mean?|phrase|wut doo yoo MEEN|please explain, because I don't understand|"It's complicated." "*What do you mean?*"|Say it gently. With a hard voice, it sounds angry.|Someone says something unclear. Ask them to explain.
+how about|phrase|HOW uh-bowt|used to make a suggestion|*How about* Thai food tonight?|Use a noun or an -ing verb: "How about going out?"|Suggest a plan for Friday evening.
+let's see|phrase|lets SEE|used while you think or check something|*Let's see*. I'm free on Tuesday or Thursday.|It gives you time to think, so you don't need "um".|Someone asks when you're free. Think aloud.
+me neither|phrase|mee NEE-ther|used to agree with a negative sentence|"I don't like olives." "*Me neither*."|After a positive sentence, say "me too".|A friend says they can't swim. You can't either.
+well done|phrase|wel DUN|used to praise someone for good work|You passed? *Well done*!|"Good job" is more common in America.|Praise a child who finished a puzzle.
+congrats|phrase|kun-GRATS|a short, informal way to say congratulations|*Congrats* on the new job!|Pattern: congrats on something. In a formal card, use the long word.|A friend has just bought a house. Say something.
+I have no idea|phrase|eye hav NOH eye-DEE-uh|I don't know at all|"Where's the remote?" "*I have no idea*."|Stronger than "I don't know".|Someone asks you for directions in a new city. Reply.
+guess what|phrase|GESS WUT|used before you tell someone exciting news|*Guess what*! I got the tickets.|The other person usually answers "What?"|Tell a friend some good news.
+so what?|phrase|soh WUT|it doesn't matter|"He's older than you." "*So what?*"|It can sound rude, so be careful with your voice.|Someone says your hobby is strange. Reply.
+just kidding|phrase|just KID-ing|I was only joking|I ate your cake. *Just kidding*!|In messages, people write "jk".|Say something shocking, then say it's a joke.
+I'd love to|phrase|ide LUV too|yes, that would make me happy|"Do you want to join us?" "*I'd love to*!"|To say no nicely: "I'd love to, but I can't".|Accept an invitation to dinner.
+after you|phrase|AF-ter YOO|please go first|*After you*. I'm not in a hurry.|Polite at doors and in lifts.|You and a stranger reach a door together. Say something.
+lucky you|phrase|LUK-ee YOO|you're lucky, and I wish I had that too|Two weeks in Greece? *Lucky you*!|Usually friendly, sometimes a little jealous.|A friend has a day off tomorrow. React.
 # B2
 gotcha|phrase|GOT-chuh|I understand|"Turn left at the bank." "*Gotcha*."|From "got you". Informal, so don't use it in formal emails.|A friend gives you directions. Show you understand.
 hang in there|phrase|HANG in THAIR|keep going, even though it's hard|*Hang in there*. The exams are nearly over.|A warm thing to say to someone having a hard time.|Encourage a friend who's having a difficult month.
@@ -320,6 +565,61 @@ knock on wood|idiom|NOK on WUUD|said after good news, so that your luck doesn't 
 just in case|phrase|just in KAYSS|because something might happen|Take a jacket *just in case*.|Use a present tense after it: "in case it rains".|Tell someone what to pack for a trip, and why.
 hit the sack|idiom|HIT thuh SAK|to go to bed|I'm exhausted. I'm going to *hit the sack*.|"Hit the hay" means the same.|Tell your family you're going to bed.
 binge-watch|verb|BINJ-woch|to watch many episodes one after another|We *binge-watched* the whole series in a weekend.|"Binge" rhymes with "hinge".|Talk about a series you watched too fast.
+I'm dying to|phrase|ime DY-ing too|I really want to|*I'm dying to* see that film.|An exaggeration. For things, say "I'm dying for a coffee".|Name a place you really want to visit.
+I can't wait to|phrase|eye KANT WAYT too|I'm very excited about doing something|*I can't wait to* see you!|For things, use "for": "I can't wait for summer".|Say what you're excited about this month.
+I could use|phrase|eye kuud YOOZ|I'd really like, or I need|*I could use* a holiday.|Mostly American. British speakers say "I could do with".|Say what you need after a long week.
+I'm running on empty|idiom|ime RUN-ing on EMP-tee|I have no energy left|I've slept three hours, so *I'm running on empty*.|From a car with no fuel.|Describe the most tired you've been this year.
+I'm stuck|phrase|ime STUK|I can't move, or I can't continue|*I'm stuck* on question four.|Stuck "in" traffic, stuck "on" a problem.|Ask for help with a difficult puzzle.
+I'm over it|phrase|ime OH-ver it|I don't care about it or feel sad about it any more|We broke up last year, but *I'm over it*.|It can also mean "I'm bored of this".|Talk about a trend you're tired of.
+I'm out|phrase|ime OWT|I don't want to take part, or I'm leaving|If it costs fifty pounds, *I'm out*.|The opposite is "I'm in".|Leave a plan that has become too expensive.
+I'm just saying|phrase|ime just SAY-ing|it's only my opinion, so don't be angry|You could have called. *I'm just saying*.|Often said after a small criticism.|Give a friend some advice they didn't ask for.
+I'm just looking|phrase|ime just LUUK-ing|I don't need help, thank you|"Can I help you?" "*I'm just looking*, thanks."|The normal answer to a shop worker.|A shop worker offers help, but you don't need it.
+I figured|phrase|eye FIG-yerd|I thought so, or I guessed it|"He's not coming." "Yeah, *I figured*."|American. You can also say "I figured that you knew".|Someone tells you news that you already guessed.
+I bet|phrase|eye BET|I'm fairly sure, or I believe you|"That was scary." "*I bet*!"|Pattern: I bet he's late again. No money is involved.|A friend says their trip was tiring. Reply.
+I doubt it|phrase|eye DOWT it|I don't think so|"Will he say sorry?" "*I doubt it*."|The b is silent.|Someone asks if it'll snow in July. Reply.
+I swear|phrase|eye SWAIR|I promise that it's true|*I swear* I locked the door.|It's strong, so use it with friends. "Swear" also means to use bad words.|Tell a strange but true story.
+I hear you|phrase|eye HEER yoo|I understand how you feel|*I hear you*. I'd be angry too.|It shows sympathy, even if you don't agree.|A colleague complains about too many meetings. Reply.
+I'll pass|phrase|ile PASS|I don't want to join in this time|"Karaoke tonight?" "*I'll pass*, but have fun."|Relaxed. For formal invitations, say "I'm afraid I can't".|Say no to a plan you don't like.
+I'll let you go|phrase|ile LET yoo GOH|a polite way to end a phone call|You sound busy, so *I'll let you go*.|It means "I want to stop now", but sounds kind.|End a long call with a relative.
+I'll keep you posted|phrase|ile KEEP yoo POHS-tid|I'll tell you when there's news|No answer yet. *I'll keep you posted*.|Good at work and with friends.|A friend asks about your job application. Reply.
+let's call it even|phrase|lets KAWL it EE-vun|nobody owes anything now|You paid for lunch and I got the tickets. *Let's call it even*.|Used when two debts or favours are about equal.|You and a friend both paid for something. Settle it.
+let it go|phrase|LET it GOH|stop worrying or being angry about it|It was years ago. *Let it go*.|To "let go of" something can also be physical.|Give advice to someone who's still angry about a small thing.
+look who's talking|phrase|LUUK hooz TAW-king|you do the same thing yourself|"You're always late." "*Look who's talking*!"|A joke between friends. It can start an argument.|A messy friend says your room is messy. Reply.
+look on the bright side|idiom|LUUK on thuh BRYTE SYDE|try to see the good part of a bad situation|*Look on the bright side*. You won't have to get up early.|Pattern: look on the bright side, not "at".|Cheer up a friend whose trip was cancelled.
+leave it to me|phrase|LEEV it tuh MEE|I'll do it, so don't worry|The cake? *Leave it to me*.|Confident and helpful.|Offer to organise a friend's birthday.
+you've got this|phrase|yoov GOT THIS|you can do it|Take a deep breath. *You've got this*.|Said just before something difficult.|Encourage a friend before an exam.
+you're on|phrase|yor ON|I accept your challenge|"I bet I can beat you." "*You're on*!"|For games, bets and challenges.|A friend says they can run faster than you. Reply.
+you name it|phrase|yoo NAYM it|anything you can think of|They sell shoes, bags, hats, *you name it*.|It comes at the end of a list.|Describe a shop that sells everything.
+you got me|phrase|yoo GOT mee|I don't know, or you've caught me|"Why did he do that?" "*You got me*."|It can also mean your joke worked on me.|Someone asks a question that nobody can answer.
+your call|phrase|yor KAWL|you decide|Beach or mountains? *Your call*.|Short for "It's your call".|Let a friend choose the restaurant.
+that's on me|phrase|thats on MEE|that was my fault|I forgot to tell you. *That's on me*.|"It's on me" can also mean "I'll pay", so listen for the context.|Accept that a mistake was yours.
+that figures|phrase|that FIG-yerz|I'm not surprised|"He forgot again." "*That figures*."|Usually about something bad.|React to news that was easy to guess.
+that's a relief|phrase|thats uh rih-LEEF|I'm glad, because I was worried|You found your passport? *That's a relief*.|You can also say "What a relief!"|The doctor says you're fine. React.
+that'll do|phrase|THAT-ul DOO|that's enough|"More sugar?" "No, *that'll do*, thanks."|To a child, it means "stop it now".|Someone is pouring your drink. Tell them to stop.
+the more the merrier|idiom|thuh MOR thuh MAIR-ee-er|extra people are welcome|Bring your sister. *The more the merrier*!|Used when someone asks to bring a guest.|A friend asks to bring two more people. Reply.
+better safe than sorry|idiom|BET-er SAYF thun SOR-ee|it's wiser to be careful|Take the umbrella. *Better safe than sorry*.|Said when you do something extra to avoid a problem.|Explain why you always arrive early at the airport.
+better luck next time|phrase|BET-er LUK NEKST tyme|I hope you succeed when you try again|You didn't win? *Better luck next time*!|For small things, not for real tragedies.|Comfort a friend who lost a game.
+what's the deal with|phrase|wuts thuh DEEL with|used to ask for an explanation of something strange|*What's the deal with* the new parking rules?|Informal, and sometimes a complaint.|Ask about something strange in your building.
+what are the odds?|phrase|wut ar thee ODZ|what a surprising coincidence|We have the same birthday! *What are the odds?*|"Odds" means the chance of something happening.|You meet a neighbour on holiday abroad. React.
+what's the rush?|phrase|wuts thuh RUSH|why are you hurrying?|Sit down and finish your tea. *What's the rush?*|Friendly, if you say it softly.|A guest wants to leave early. Ask them to stay.
+who knows|phrase|HOO NOHZ|nobody can say|*Who knows*? Maybe we'll move abroad one day.|It isn't a real question.|Talk about your life in twenty years.
+says who?|phrase|SEZ HOO|I don't believe that, so who told you?|"You can't park here." "*Says who?*"|It can sound rude to a stranger.|A friend says coffee is bad for you. Reply.
+since when?|phrase|SINSS WEN|I'm surprised, because this is new to me|"I'm a vegetarian." "*Since when?*"|It shows surprise or doubt.|A friend who hates sport joins a gym. React.
+not necessarily|phrase|not ness-uh-SAIR-uh-lee|maybe not, or not always|"So expensive means better?" "*Not necessarily*."|A polite way to disagree.|Someone says rich people are always happy. Reply.
+pretty much|phrase|PRIT-ee MUCH|almost completely|I'm *pretty much* finished.|It can be a full answer: "Are you ready?" "Pretty much."|Say how much of a task you've done.
+-ish|suffix|ISH|about, or a little|Let's meet at seven*-ish*.|Add it to numbers, colours and ages: "greenish", "fortyish".|Suggest a time to meet that isn't exact.
+a ton of|phrase|uh TUN uv|a very large amount of|I have *a ton of* laundry to do.|"Tons of" means the same. Informal.|Say what you have too much of at home.
+way too|phrase|WAY too|much more than is good|This bag is *way too* heavy.|"Way" makes "too" stronger. It's informal.|Complain about the size of a meal.
+by any chance|phrase|by EN-ee CHANSS|used to make a question more polite|Do you have a charger, *by any chance*?|It goes at the end or in the middle.|Ask a stranger for a pen.
+no offence|phrase|noh uh-FENSS|I don't want to upset you|*No offence*, but that hat doesn't suit you.|A criticism usually follows it. Americans write "offense".|Tell a friend gently that their cooking needs salt.
+bless you|phrase|BLESS yoo|said when someone sneezes|"Achoo!" "*Bless you*!"|Answer "Thank you". It isn't only for religious people.|Someone next to you sneezes. Say something, then start a chat.
+hands down|phrase|HANDZ DOWN|easily, or without any doubt|It's *hands down* the best pizza in town.|It goes with "the best", "the worst" or "win".|Name the best film you've ever seen.
+my hands are tied|idiom|my HANDZ ar TYDE|I can't help, because the rules stop me|I'd like to give you a refund, but *my hands are tied*.|A polite way to refuse.|Refuse a request because of a company rule.
+big time|phrase|BIG TYME|very much, or to a large degree|I messed up *big time*.|It goes at the end of the sentence.|Talk about a big mistake you made.
+from what I hear|phrase|frum wut eye HEER|used for information that other people told you|*From what I hear*, the course is really hard.|It shows that you aren't completely sure.|Share something you've heard about a new restaurant.
+last but not least|phrase|LAST but not LEEST|used before the final person or thing on a list|And *last but not least*, thanks to my parents.|Common in speeches and introductions.|Thank three people for their help.
+wait and see|phrase|WAYT und SEE|be patient until something happens|Will it work? We'll have to *wait and see*.|To a child, it means "it's a surprise".|Someone asks who'll win the election. Reply.
+come on|phrase|kum ON|used to hurry, encourage or disagree with someone|*Come on*, we're going to be late!|Your voice changes the meaning completely.|Get a slow friend out of the house.
 # C1
 knock yourself out|idiom|NOK yor-self OWT|go ahead and do it if you want to|"Can I try to fix it?" "*Knock yourself out*."|A joking tone. It often means "I don't think it will work".|A friend wants to try your very spicy sauce. Reply.
 for what it's worth|phrase|for wut its WURTH|said before an opinion that may or may not help|*For what it's worth*, I think you did the right thing.|Online, people write "fwiw".|Give kind support to someone who doubts a decision.
@@ -346,6 +646,36 @@ read the room|idiom|REED thuh ROOM|to notice how people feel before you speak or
 go off on a tangent|idiom|goh OFF on uh TAN-junt|to suddenly start talking about something different|Sorry, I *went off on a tangent*. Where was I?|A useful phrase to get back to your topic.|Start a story, leave the topic, then come back to it.
 slippery slope|idiom|SLIP-uh-ree SLOHP|a small step that could lead to something much worse|One day off becomes two. It's a *slippery slope*.|Often used in arguments and debates.|Name a small habit that can become a big problem.
 call someone out|phrasal verb|KAWL sum-wun OWT|to tell someone publicly that their behaviour is wrong|She *called him out* for interrupting.|Pattern: call someone out for or on something.|Talk about a time someone spoke up about bad behaviour.
+I'll cross that bridge when I come to it|idiom|ile KROSS that BRIJ wen eye KUM too it|I'll worry about that problem if it happens|What if they say no? *I'll cross that bridge when I come to it*.|Change "I" to "we" for a group.|Someone asks about a problem far in the future. Reply.
+in a nutshell|idiom|in uh NUT-shel|in a few words|*In a nutshell*, we need more money.|It goes before or after a short summary.|Explain your favourite film in one sentence.
+it's not rocket science|idiom|its NOT ROK-it SY-unss|it isn't difficult to understand|Just follow the recipe. *It's not rocket science*.|It can sound rude to someone who's struggling.|Tell a nervous friend that cooking rice is easy.
+it goes without saying|phrase|it GOHZ with-OWT SAY-ing|it's so clear that nobody needs to say it|*It goes without saying* that you're always welcome.|Pattern: it goes without saying that.|Tell a friend something they surely already know.
+let's face it|phrase|lets FAYSS it|we have to accept the truth|*Let's face it*, we're not going to win.|Used before an unpleasant truth.|Admit something that nobody wants to say.
+long shot|idiom|LONG SHOT|something that probably won't succeed|It's a *long shot*, but I'll apply anyway.|"Not by a long shot" means "not at all".|Talk about something you tried with little hope.
+make no mistake|phrase|MAYK NOH mih-STAYK|used to show that you're very serious|*Make no mistake*, this will be hard.|Strong, and common in speeches.|Warn someone about a difficult job.
+mind you|phrase|MYND yoo|used to add something that changes what you just said|The food was great. *Mind you*, it wasn't cheap.|Mostly British. "Then again" is close in meaning.|Praise a holiday, then add one bad point.
+no hard feelings|phrase|noh HARD FEE-lingz|I'm not angry with you|You won fairly. *No hard feelings*.|Said after a competition, a refusal or an argument.|You turned down a friend's idea. Stay friends.
+par for the course|idiom|PAR for thuh KORSS|normal and expected, usually about something bad|He was late again, but that's *par for the course*.|From golf.|Describe an annoying thing that always happens.
+pull yourself together|idiom|PUUL yor-self tuh-GETH-er|to control your feelings and start to act calmly|I cried for a minute, then *pulled myself together*.|As an order, it can sound harsh.|Talk about a time you had to be strong.
+let me put it this way|phrase|let mee PUUT it THIS WAY|used before you explain something more clearly or carefully|Is he a good cook? *Let me put it this way*: we order pizza a lot.|Often used to avoid saying something rude.|A friend asks about a terrible film. Answer carefully.
+rain on someone's parade|idiom|RAYN on sum-wunz puh-RAYD|to spoil someone's happy moment|I hate to *rain on your parade*, but the shop is closed.|Often with "I hate to" or "I don't want to".|Give bad news to someone who's very excited.
+scratch that|phrase|SKRACH THAT|forget what I just said|Let's meet at five. *Scratch that*, make it six.|Useful when you correct yourself.|Give an instruction, then change it.
+sleep like a log|idiom|SLEEP lyke uh LOG|to sleep very well and deeply|I *slept like a log* last night.|"Sleep like a baby" means the same.|Describe your best night's sleep.
+speak of the devil|idiom|SPEEK uv thuh DEV-ul|said when the person you're talking about suddenly arrives|*Speak of the devil*! We were just talking about you.|Friendly, not an insult. British speakers also say "talk of the devil".|Your friend walks in while you're talking about them.
+steal someone's thunder|idiom|STEEL sum-wunz THUN-der|to take the attention away from someone else|I didn't want to *steal her thunder*, so I kept my news quiet.|Often about weddings, parties and good news.|Explain why you didn't share your news at a party.
+stay in your lane|idiom|STAY in yor LAYN|mind your own business|He gave the chef advice, and she told him to *stay in his lane*.|It's rude as an order. It comes from driving.|Describe someone who gives advice about things they don't know.
+the jury's still out|idiom|thuh JOOR-eez stil OWT|nobody has decided yet|*The jury's still out* on whether it works.|Pattern: the jury's still out on something.|Talk about a new technology that might not be good.
+the last thing I need|phrase|thuh LAST thing eye NEED|something I really don't want now|*The last thing I need* is another meeting.|It means "don't want", not "need at the end".|Complain about one more problem on a bad day.
+it takes two to tango|idiom|it tayks TOO tuh TANG-goh|both people are responsible|Don't just blame him. *It takes two to tango*.|About arguments, deals and relationships.|Two friends argue and blame each other. Comment.
+think twice|phrase|THINK TWYSS|to consider something carefully before you do it|I'd *think twice* before lending him money.|A gentle warning. Pattern: think twice about or before doing something.|Warn a friend about buying a very old car.
+time will tell|idiom|TYME wil TEL|we'll know the answer in the future|Was it the right choice? Only *time will tell*.|Often with "only".|Talk about a decision whose result you don't know yet.
+touch a nerve|idiom|TUCH uh NURV|to upset someone by mentioning a sensitive subject|I think I *touched a nerve* when I asked about his job.|"Hit a nerve" means the same.|Describe a question that made someone go quiet.
+two can play at that game|idiom|TOO kun PLAY at that GAYM|I can do the same bad thing to you|He ignored my call? *Two can play at that game*.|A threat, often said as a joke.|A friend plays a trick on you. Reply.
+under the radar|idiom|UN-der thuh RAY-dar|without being noticed|The band stayed *under the radar* for years.|Often with: fly, stay, slip.|Recommend a good film that few people know.
+up for grabs|idiom|UP for GRABZ|available for anyone who wants it|There's one last ticket *up for grabs*.|For jobs, prizes, seats and food.|Offer the last slice of cake to a group.
+when push comes to shove|idiom|wen PUUSH kumz tuh SHUV|when the situation becomes serious and you have to act|*When push comes to shove*, she always helps.|"Shove" rhymes with "love".|Say who you'd trust in an emergency.
+you can't have it both ways|idiom|yoo KANT hav it BOHTH WAYZ|you must choose, because you can't have two opposite things|You want a big house and low rent? *You can't have it both ways*.|Close to "You can't have your cake and eat it".|A friend wants more money and less work. Reply.
+you're preaching to the choir|idiom|yor PREE-ching tuh thuh KWY-er|you're telling me something I already agree with|Exercise is important? *You're preaching to the choir*.|British speakers often say "preaching to the converted".|Someone tells you that learning English is useful. Reply.
 `,
 rich:`
 # B2
@@ -404,6 +734,61 @@ thorough|adjective|THUR-oh|careful, and covering every detail|The doctor gave me
 vague|adjective|VAYG|not clear or not detailed|His answer was a bit *vague*.|It rhymes with "plague". Often with: idea, memory, answer.|Talk about instructions that didn't help you.
 worthwhile|adjective|wurth-WYLE|good enough to be worth the time or money|The long drive was *worthwhile* in the end.|Pattern: it's worthwhile doing something.|Talk about something hard that was worth the effort.
 outcome|noun|OWT-kum|the final result of something|Nobody could predict the *outcome* of the vote.|Often with: positive, likely, final.|Describe how a meeting or a match ended.
+accomplish|verb|uh-KOM-plish|to succeed in doing something|We *accomplished* a lot today.|Use it instead of "do" when you're proud of the result.|Name three things you finished this week.
+acquire|verb|uh-KWY-er|to get or learn something|She *acquired* a good knowledge of Spanish.|Often with: skills, knowledge, a company.|Say how you got your most useful skill.
+admire|verb|ud-MY-er|to respect and like someone for what they do|I *admire* people who can stay calm.|Pattern: admire someone for something.|Name someone you respect, and say why.
+affordable|adjective|uh-FOR-duh-bul|cheap enough for most people to buy|It's hard to find *affordable* housing here.|More positive than "cheap", which can mean low quality.|Recommend a good place to eat that isn't expensive.
+ambitious|adjective|am-BISH-us|wanting very much to succeed, or difficult to achieve|That's an *ambitious* plan for one week.|For people and for plans.|Describe your biggest goal.
+approach|noun|uh-PROHCH|a way of doing something or thinking about it|Let's try a different *approach*.|Pattern: an approach to something.|Suggest a new way to learn vocabulary.
+appropriate|adjective|uh-PROH-pree-it|right for a particular situation|Jeans aren't *appropriate* for a funeral.|Pattern: appropriate for a person or an event.|Say what clothes suit a job interview.
+approximate|adjective|uh-PROK-suh-mit|close to the exact number, but not exact|What's the *approximate* cost?|The adverb is very common: "approximately ten people".|Give a rough number for the people in your town.
+attentive|adjective|uh-TEN-tiv|listening or watching carefully, or taking good care of people|The waiters were friendly and *attentive*.|Pattern: attentive to someone's needs.|Describe a teacher or a doctor who really listened.
+aware|adjective|uh-WAIR|knowing that something exists or is happening|Are you *aware* of the new rules?|Pattern: aware of something, or aware that.|Tell someone about a danger they may not know.
+beneficial|adjective|ben-uh-FISH-ul|having a good effect|A short walk is *beneficial* after lunch.|Pattern: beneficial to or for someone.|Name a habit that's good for your health.
+bold|adjective|BOHLD|brave and confident, or strong and easy to see|Quitting her job was a *bold* move.|Often with: move, decision, colour.|Describe a brave decision that you or someone else made.
+brief|adjective|BREEF|short in time or in length|Can I ask you a *brief* question?|"In brief" means "in a few words".|Give a very short introduction of yourself.
+capable|adjective|KAY-puh-bul|having the skill or strength to do something|She's *capable* of running the whole team.|Pattern: capable of doing something, not "capable to do".|Name something you can do that surprises people.
+cautious|adjective|KAW-shus|careful to avoid danger or mistakes|He's a *cautious* driver.|The noun is "caution". It's about risk, not detail.|Say when it's wise to be careful with money.
+commitment|noun|kuh-MIT-munt|a promise, or the energy and time you give to something|Having a dog is a big *commitment*.|Pattern: a commitment to something.|Talk about something that takes a lot of your time.
+complex|adjective|KOM-pleks|made of many parts, and hard to understand|It's a *complex* problem with no easy answer.|More formal than "complicated".|Name a subject that's hard to explain simply.
+conventional|adjective|kun-VEN-shuh-nul|normal and traditional|They chose not to have a *conventional* wedding.|The opposite is "unconventional".|Describe something you do differently from most people.
+cope|verb|KOHP|to manage in a difficult situation|How do you *cope* with stress?|Pattern: cope with something, not "cope up with".|Say what helps you on a stressful day.
+decisive|adjective|dih-SY-siv|able to make decisions quickly and firmly|A good captain has to be *decisive*.|The opposite is "indecisive".|Say if you choose quickly or slowly in a restaurant.
+dedicated|adjective|DED-ih-kay-tid|working hard at something because you care about it|She's a *dedicated* nurse.|Pattern: dedicated to something.|Describe someone who loves their work.
+determined|adjective|dih-TUR-mind|refusing to let anything stop you|I'm *determined* to finish this course.|Pattern: determined to do something.|Name a goal you won't give up.
+diverse|adjective|dy-VURSS|including many different types of people or things|London is a very *diverse* city.|The noun is "diversity".|Describe the mix of people or food where you live.
+eager|adjective|EE-ger|wanting very much to do something|The kids were *eager* to open their presents.|Pattern: eager to do something.|Say what you always look forward to learning about.
+efficient|adjective|ih-FISH-unt|working well without wasting time, money or energy|The trains here are fast and *efficient*.|"Effective" means it works. "Efficient" means it wastes nothing.|Describe how you save time in the morning.
+enormous|adjective|ih-NOR-mus|extremely large|They live in an *enormous* house.|No "very": say "absolutely enormous".|Describe the biggest thing you've ever seen.
+essential|adjective|ih-SEN-shul|completely necessary|A good map is *essential* in the mountains.|Pattern: essential for or to something.|Name three things you must take on a trip.
+expand|verb|ik-SPAND|to become bigger, or make something bigger|The company is *expanding* into Asia.|"Expand on" an idea means to say more about it.|Say how a small shop could grow.
+fascinating|adjective|FASS-uh-nay-ting|extremely interesting|I found the documentary *fascinating*.|The c is silent. The thing is fascinating. You are fascinated.|Tell someone about a topic you find very interesting.
+frustrating|adjective|FRUSS-tray-ting|making you annoyed because you can't do what you want|It's *frustrating* when the internet is slow.|The thing is frustrating. You are frustrated.|Describe something that annoys you when you're trying to work.
+generous|adjective|JEN-er-us|happy to give money, time or help|It was *generous* of you to pay for everyone.|Pattern: generous with something, or generous of someone.|Talk about the kindest gift you've received.
+gradual|adjective|GRAJ-oo-ul|happening slowly, over a long time|There's been a *gradual* improvement in his health.|The adverb is "gradually".|Describe a slow change in your town.
+gratitude|noun|GRAT-ih-tood|the feeling of being thankful|I'd like to express my *gratitude* for your help.|More formal than "thanks". You "express" or "show" it.|Thank a teacher in a formal way.
+harsh|adjective|HARSH|unkind, or very hard to live in|That was a bit *harsh*. She did her best.|Often with: words, criticism, winter, light.|Talk about criticism that was too strong.
+humble|adjective|HUM-bul|not thinking that you're better than others|He won three prizes, but he's still *humble*.|The opposite is "arrogant".|Describe a successful person who doesn't talk about it.
+influence|noun|IN-floo-unss|the power to change how people think or act|My grandmother had a big *influence* on me.|Pattern: an influence on someone.|Name a person who shaped who you are.
+innovative|adjective|IN-uh-vay-tiv|using new and clever ideas|It's an *innovative* way to save water.|Often with: design, product, solution.|Describe a clever invention you've seen.
+intense|adjective|in-TENSS|very strong or extreme|The heat was *intense*.|For feelings, weather, training and people.|Describe the hardest week you've ever had.
+investigate|verb|in-VESS-tih-gayt|to try to find out the truth about something|The police are *investigating* the theft.|No "about": say "investigate the problem".|Say how you'd find out who ate your lunch.
+modest|adjective|MOD-ist|not talking much about your own success, or quite small|She's too *modest* to mention her prize.|Also for size: "a modest house".|Accept a compliment without sounding proud.
+neglect|verb|nih-GLEKT|to not give something enough care or attention|I've *neglected* my garden this year.|Often with: your health, a duty, a child.|Name something you should take better care of.
+obstacle|noun|OB-stuh-kul|something that makes it hard to reach a goal|Money was the biggest *obstacle*.|Pattern: an obstacle to something. You "overcome" it.|Name one thing that makes learning English hard.
+optimistic|adjective|op-tuh-MISS-tik|expecting good things to happen|I'm *optimistic* about the new year.|Pattern: optimistic about something. The opposite is "pessimistic".|Say what you feel hopeful about.
+peculiar|adjective|pih-KYOOL-yer|strange, often in a slightly unpleasant way|There's a *peculiar* smell in here.|"Peculiar to" means "found only in".|Describe a strange food or habit.
+prevent|verb|prih-VENT|to stop something from happening|A helmet can *prevent* serious injuries.|Pattern: prevent someone from doing something.|Say how to avoid getting a cold.
+productive|adjective|pruh-DUK-tiv|getting a lot of good work done|I'm most *productive* in the morning.|For people, days and meetings.|Describe your most useful day this week.
+promising|adjective|PROM-ih-sing|likely to be good or successful in the future|The first results look *promising*.|Often with: start, career, young player.|Talk about a new idea or person that could do well.
+remarkable|adjective|rih-MAR-kuh-bul|unusual in a way that gets attention and praise|She made a *remarkable* recovery.|Stronger than "very good".|Talk about something amazing that a person did.
+resist|verb|rih-ZIST|to stop yourself from doing something you want to do|I couldn't *resist* a second slice.|Use an -ing verb: "I couldn't resist buying it".|Name a food you can never say no to.
+sincere|adjective|sin-SEER|honest, and meaning what you say|Please accept my *sincere* apologies.|Letters often end with "Yours sincerely" in Britain.|Give a real apology for something.
+spontaneous|adjective|spon-TAY-nee-us|done suddenly, without planning|We took a *spontaneous* trip to the coast.|Also for people who like to act without a plan.|Talk about something fun that you didn't plan.
+struggle|verb|STRUG-ul|to find something very difficult|I *struggle* with maths.|Pattern: struggle with something, or struggle to do something.|Name something that's hard for you but easy for others.
+supportive|adjective|suh-POR-tiv|giving help and encouragement|My family was very *supportive* when I moved.|Pattern: supportive of someone.|Describe how a good friend acts in a hard time.
+temporary|adjective|TEM-puh-rair-ee|lasting for only a limited time|It's a *temporary* job for the summer.|The opposite is "permanent".|Talk about something in your life that won't last.
+tempting|adjective|TEMP-ting|attractive, so that it's hard to say no|It's a *tempting* offer, but I like my job.|Often with: offer, idea, "It's tempting to".|Describe an offer you found hard to refuse.
 # C1
 articulate|verb|ar-TIK-yuh-layt|to express an idea clearly in words|She *articulated* the problem in one sentence.|The adjective ends in "-lit": an articulate speaker.|Describe someone who explains ideas well.
 meticulous|adjective|muh-TIK-yuh-lus|extremely careful about every detail|He's *meticulous* about checking his work.|Use it instead of "very careful".|Describe someone who never misses a detail.
@@ -450,6 +835,51 @@ rigorous|adjective|RIG-er-us|careful, strict and complete|Every toy goes through
 tentative|adjective|TEN-tuh-tiv|not certain or final yet|We've set a *tentative* date in May.|Often with: date, plan, agreement, step.|Suggest a date that might change.
 ubiquitous|adjective|yoo-BIK-wih-tus|seeming to be everywhere|Coffee shops are *ubiquitous* in this city.|It starts with a "yoo" sound, so say "a ubiquitous brand".|Name something you see everywhere you go.
 viable|adjective|VY-uh-bul|able to work or succeed|Is the plan financially *viable*?|Often with: option, alternative, business.|Suggest another way to travel to work that could really succeed.
+abrupt|adjective|uh-BRUPT|sudden, or short and rude|The meeting came to an *abrupt* end.|For events and for the way people speak.|Describe something that ended too suddenly.
+adamant|adjective|AD-uh-munt|refusing to change your opinion|He was *adamant* that he'd seen her.|Pattern: adamant that, or adamant about something.|Talk about a time someone wouldn't change their mind.
+aesthetic|adjective|ess-THET-ik|connected with beauty or how something looks|The changes were purely *aesthetic*.|It's also a noun: "I love the aesthetic of this café".|Describe the look of a place you love.
+affluent|adjective|AF-loo-unt|rich, with a high standard of living|They live in an *affluent* part of the city.|More formal than "rich". Often with: area, family, society.|Describe a wealthy area that you know.
+aloof|adjective|uh-LOOF|not friendly or interested in other people|She seems *aloof*, but she's just shy.|It rhymes with "roof".|Describe someone who seemed cold when you first met.
+amicable|adjective|AM-ih-kuh-bul|friendly, especially when there could be an argument|Their divorce was surprisingly *amicable*.|Often with: divorce, agreement, split.|Say how two people can end a business in a friendly way.
+apprehensive|adjective|ap-rih-HEN-siv|worried about something in the future|I felt *apprehensive* before my first flight.|Pattern: apprehensive about something.|Talk about something that worried you before it happened.
+assertive|adjective|uh-SUR-tiv|saying clearly and confidently what you want|You need to be more *assertive* in meetings.|Positive. "Aggressive" is the negative version.|Say no firmly but politely to extra work.
+brevity|noun|BREV-ih-tee|the quality of being short in speech or writing|I appreciate the *brevity* of your emails.|From the same family as "brief".|Say why short messages are often better.
+coerce|verb|koh-URSS|to force someone to do something by using threats|He said he was *coerced* into signing.|Pattern: coerce someone into doing something.|Explain the difference between asking someone and forcing them.
+complacent|adjective|kum-PLAY-sunt|too satisfied with yourself, so you stop trying|We're winning, but we can't get *complacent*.|Always negative.|Warn a team that's winning not to relax.
+condescending|adjective|kon-dih-SEN-ding|talking to people as if you're cleverer than them|His *condescending* tone annoyed everyone.|"Patronising" means the same.|Describe a person who explains things you already know.
+conducive|adjective|kun-DOO-siv|making something likely to happen|An open office isn't *conducive* to deep work.|Always with "to". Often negative.|Describe the best place for you to study.
+contentious|adjective|kun-TEN-shus|causing a lot of disagreement|Pay is always a *contentious* issue.|Often with: issue, topic, decision.|Name a topic that always starts an argument.
+conundrum|noun|kuh-NUN-drum|a difficult problem or question|How to get experience without a job is a real *conundrum*.|Stronger and more interesting than "problem".|Describe a problem where every choice has a bad side.
+debunk|verb|dee-BUNK|to show that a popular idea is false|The article *debunks* five myths about sleep.|Often with: myth, theory, claim.|Name a common belief that isn't true.
+deem|verb|DEEM|to consider something in a particular way|The bridge was *deemed* unsafe.|Formal, and usually passive: "was deemed necessary".|Name something your school or office thought was important.
+dire|adjective|DY-er|extremely serious or bad|The charity is in *dire* need of money.|Often with: need, consequences, warning.|Talk about something people need urgently.
+disdain|noun|dis-DAYN|the feeling that someone or something isn't worth your respect|She looked at the food with *disdain*.|Pattern: disdain for something, or with disdain.|Describe a character who thinks they're better than others.
+dwindle|verb|DWIN-dul|to slowly become smaller or fewer|Our savings are *dwindling*.|Often with: numbers, hopes, supplies.|Name something there's less of every year.
+embark|verb|em-BARK|to start something new, big or important|She's about to *embark* on a new career.|Pattern: embark on something.|Describe a big change you'd like to begin.
+enigma|noun|ih-NIG-muh|a person or thing that's hard to understand|After ten years, he's still an *enigma* to me.|The adjective is "enigmatic".|Describe a mysterious person from a book or real life.
+entail|verb|en-TAYL|to involve something as a necessary part|What does the job *entail*?|A great question for job interviews.|Ask about the duties of a new job.
+erratic|adjective|ih-RAT-ik|changing often and hard to predict|His sleep has been *erratic* since the baby came.|Often with: behaviour, driving, hours.|Describe weather or transport that you can't trust.
+exemplary|adjective|ig-ZEM-pluh-ree|so good that others should copy it|Her behaviour was *exemplary*.|Formal. Often with: behaviour, work, service.|Praise a worker in a formal letter.
+extravagant|adjective|ik-STRAV-uh-gunt|costing or using much more than you need|They had an *extravagant* wedding with 500 guests.|Often with: gift, lifestyle, party.|Say what you'd buy if money didn't matter.
+fickle|adjective|FIK-ul|changing your mind or feelings too easily|Fans can be very *fickle*.|Also for weather, luck and fashion.|Talk about something people love today and forget tomorrow.
+formidable|adjective|FOR-mih-duh-bul|so strong or difficult that it makes you a little afraid|She's a *formidable* opponent.|It shows respect as well as fear.|Describe a person or a task that seemed impossible to beat.
+frugal|adjective|FROO-gul|careful to spend very little|My grandparents were very *frugal*.|More positive than "stingy" or "cheap".|Give three tips for spending less money.
+gullible|adjective|GUL-uh-bul|believing things too easily|I was *gullible* enough to believe him.|Not a kind word to use about someone.|Talk about something silly you once believed.
+imminent|adjective|IM-uh-nunt|going to happen very soon|The clouds suggest that rain is *imminent*.|Often with: danger, arrival, threat. Not "eminent", which means famous.|Describe the minutes before a big storm.
+impeccable|adjective|im-PEK-uh-bul|perfect, with no mistakes|His timing was *impeccable*.|Often with: manners, timing, taste.|Describe someone who does something perfectly.
+incessant|adjective|in-SESS-unt|continuing without stopping, in an annoying way|The *incessant* noise kept me awake.|Usually with something unpleasant: noise, rain, questions.|Complain about something that never stops.
+indispensable|adjective|in-dih-SPEN-suh-bul|so important that you can't manage without it|My phone has become *indispensable*.|Pattern: indispensable to someone or for something.|Name one tool you couldn't live without.
+inept|adjective|ih-NEPT|having no skill at something|I'm completely *inept* at drawing.|Pattern: inept at something. Stronger than "bad at".|Name something you're really bad at.
+jeopardize|verb|JEP-er-dyze|to put something at risk|One mistake could *jeopardize* the whole deal.|The o is silent. British speakers often write "jeopardise".|Say what could put a friendship at risk.
+lenient|adjective|LEE-nee-unt|less strict than expected when punishing someone|The judge was surprisingly *lenient*.|Pattern: lenient with or towards someone.|Compare a strict parent with a softer one.
+nostalgia|noun|noss-TAL-juh|a sweet, slightly sad feeling about the past|That song fills me with *nostalgia*.|Pattern: nostalgia for something. The adjective is "nostalgic".|Name a smell or a song that takes you back in time.
+novice|noun|NOV-iss|a person who's new to an activity|I'm still a *novice* at chess.|Pattern: a novice at something. The opposite is "expert".|Name something you've only just started to learn.
+poignant|adjective|POYN-yunt|making you feel sad in a deep, touching way|The film ends with a *poignant* goodbye.|The g is silent.|Describe a scene in a film that made you emotional.
+relentless|adjective|rih-LENT-liss|never stopping or becoming weaker|The heat was *relentless* all summer.|It can be positive: "relentless energy".|Describe someone who never stops trying.
+reiterate|verb|ree-IT-uh-rayt|to say something again to make it clear|Let me *reiterate*: nobody is losing their job.|Formal. It already means "again", so don't say "reiterate again".|Repeat the most important rule of your workplace.
+sceptical|adjective|SKEP-tih-kul|doubting that something is true or useful|I'm *sceptical* about miracle diets.|Pattern: sceptical about or of something. Americans write "skeptical".|Talk about an advert that you don't believe.
+volatile|adjective|VOL-uh-tul|likely to change suddenly, often for the worse|Oil prices are very *volatile*.|For prices, situations and people. British speakers say "VOL-uh-tyle".|Describe a situation that could change at any moment.
+whimsical|adjective|WIM-zih-kul|unusual in a playful and funny way|The café has a *whimsical* design with upside-down lamps.|The h is silent for most speakers.|Describe a children's book with funny, strange ideas.
 `,
 // Pronunciation cards: the last column says how to say the word, in place of a speaking task
 say:`
@@ -528,7 +958,7 @@ buffet|noun|buh-FAY|a meal where you serve yourself from a table of different di
 fatigue|noun|fuh-TEEG|a feeling of being extremely tired|*Fatigue* is a common sign of flu.|The "ue" is silent. Same ending: league, intrigue.|Two beats, with the stress on the end.
 `};
 // Words a voice may read the wrong way on their own
-const HEAR={'say-record':'a record. to record.','say-leave-live':'to leave. to live.','rich-articulate':'to articulate','rich-advocate':'to advocate','work-address':'to address','chat-be-into':'to be into something'};
+const HEAR={'native-ish':'ish','say-record':'a record. to record.','say-leave-live':'to leave. to live.','rich-articulate':'to articulate','rich-advocate':'to advocate','work-address':'to address','chat-be-into':'to be into something'};
 const TOPICS=[
 'Describe a problem you solved at work recently. What did you do first?',
 "Tell the story of a trip that didn't go to plan.",

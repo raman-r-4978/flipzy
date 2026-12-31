@@ -15,9 +15,9 @@ const backup=d=>({app:'flipzy',version:1,...d});
 const all=F.cards(RAW);
 const count=f=>all.reduce((n,c)=>({...n,[f(c)]:(n[f(c)]||0)+1}),{});
 
-test('there are 500 built-in cards, each with a deck and a level',()=>{
-  assert.equal(all.length,500);
-  assert.deepEqual(count(c=>c.k),{work:100,chat:130,native:100,rich:100,say:70});
+test('there are 930 built-in cards, each with a deck and a level',()=>{
+  assert.equal(all.length,930);
+  assert.deepEqual(count(c=>c.k),{work:200,chat:260,native:200,rich:200,say:70});
   for(const c of all)assert.ok(F.DECKS.includes(c.k)&&F.LEVELS.includes(c.lv),c.id);
 });
 
@@ -37,7 +37,7 @@ test('every built-in card is complete and well formed',()=>{
 test('no word appears twice, in any deck',()=>{
   const w=count(c=>c.w.toLowerCase());
   assert.deepEqual(Object.keys(w).filter(k=>w[k]>1),[]);
-  assert.equal(new Set(all.map(c=>c.id)).size,500);
+  assert.equal(new Set(all.map(c=>c.id)).size,930);
 });
 
 test('new cards come from every deck and level, and skipped ones stay out',()=>{
@@ -46,7 +46,7 @@ test('new cards come from every deck and level, and skipped ones stay out',()=>{
   assert.equal(new Set(pick().map(c=>c.lv)).size,3);
   S.set.skip=['B1','C1'];S.set.off=['say'];
   assert.ok(pick().length===30&&pick().every(c=>c.lv==='B2'&&c.k!=='say'));
-  assert.equal(F.plan(all,F.blank(),'2026-12-31',999).length,500);
+  assert.equal(F.plan(all,F.blank(),'2026-12-31',999).length,930);
 });
 
 test('boxes move up when you know a card and back when you forget it',()=>{
