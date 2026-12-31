@@ -81,6 +81,39 @@ combine(a,b){
   return{S:{...a.S,cards,days},lists:{cards:{...b.lists.cards,...a.lists.cards},talks:{...b.lists.talks,...a.lists.talks}}};
 },
 
+// The same data always gives the same text, whatever order its keys are in
+sig:o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v),
+
+// Joins this device's progress with the saved copy. `base` is the last saved copy this device had seen, or null.
+// Comparing both with it shows who changed what, so an undo or a deleted card isn't brought back by the other side.
+sync(base,here,there){
+  const same=(a,b)=>F.sig(a)===F.sig(b),old=base||{S:F.blank(),lists:{cards:{},talks:{}}};
+  const join=(b,h,t,both)=>{
+    const out={};
+    for(const k of new Set([...Object.keys(t),...Object.keys(h)])){
+      const v=same(h[k],t[k])||same(t[k],b[k])?h[k]:same(h[k],b[k])?t[k]:both(h[k],t[k],b[k]);
+      if(v!==undefined)out[k]=v;
+    }
+    return out;
+  };
+  // Counts are added up: what was there, plus what each side did since. Equal totals don't mean equal work.
+  // A new device can't know which counts are shared, so it takes the larger one.
+  const add=(h=0,t=0,b=0)=>base?Math.max(0,h+t-b):Math.max(h,t);
+  const days={};
+  for(const k of new Set([...Object.keys(there.S.days),...Object.keys(here.S.days)])){
+    const[h,t,b]=[here,there,old].map(x=>x.S.days[k]),n=add(h?.n,t?.n,b?.n),s=add(h?.s,t?.s,b?.s);
+    if(n||s)days[k]={...(n?{n}:{}),...(s?{s}:{})};
+  }
+  const mine=(h,t)=>h??t;
+  return{
+    S:{...here.S,
+      cards:join(old.S.cards,here.S.cards,there.S.cards,(h,t)=>!h?t:!t?h:h.l>t.l||h.l===t.l&&h.n>=t.n?h:t),
+      days,
+      set:join(old.S.set,here.S.set,there.S.set,mine)},
+    lists:{cards:join(old.lists.cards,here.lists.cards,there.lists.cards,mine),talks:join(old.lists.talks,here.lists.talks,there.lists.talks,mine)}
+  };
+},
+
 // Applies one action to S and returns only what changed.
 // A card record: b box, d due day, l last seen, n times seen, x times forgotten
 apply(S,o){

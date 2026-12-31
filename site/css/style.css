@@ -169,6 +169,11 @@ legend{padding:0;font-weight:700;margin-bottom:8px}
 .seg input:checked+span{background:var(--btn);color:var(--btnink)}
 .seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 
+#sync{display:grid;gap:14px;margin-top:40px}
+#sync ol{margin:0;padding-left:22px;display:grid;gap:8px}
+#sync .f{display:grid;gap:5px;font-weight:600}
+#sync .f input{font-weight:400}
+
 /* Dialog and message */
 dialog{border:0;border-radius:24px;background:var(--paper);color:var(--ink);padding:clamp(18px,4vw,28px);width:min(580px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 dialog::backdrop{background:#2a0a12a8}

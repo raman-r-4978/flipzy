@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Flipzy</title>
 <meta name="description" content="Flashcards for English vocabulary and speaking, with spaced repetition.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -49,7 +50,7 @@
 
 <section id="v-progress" hidden>
 <div class="ground"><div class="wrap" id="stats"></div></div>
-<div class="band"><div class="wrap two"><div id="trouble"></div><div id="settings"></div></div></div>
+<div class="band"><div class="wrap two"><div><div id="trouble"></div><div id="sync"></div></div><div id="settings"></div></div></div>
 </section>
 </main>
 
@@ -58,6 +59,7 @@
 <input type="file" id="file" accept=".json,application/json" aria-label="Flipzy backup file" hidden>
 <script src="js/decks.js"></script>
 <script src="js/logic.js"></script>
+<script src="js/github.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

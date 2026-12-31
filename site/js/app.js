@@ -31,31 +31,34 @@ const byId=id=>mine.get(id)||INDEX.get(id);
 const done=()=>S.days[F.day()]?.n||0;
 const view=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'practice';
 
-/* Saving. Everything stays in this browser and is written after every change. */
+/* Saving. Everything is written to this browser after every change. Sync, further down, is optional. */
 const KEY='flipzy';
 let lists={cards:{},talks:{}};
-function banner(t){$('#alert').hidden=!t;$('#alert .wrap').textContent=t||''}
+const notes={save:'',sync:''};
+function banner(k,t){notes[k]=t;const m=notes.save||notes.sync;$('#alert').hidden=!m;$('#alert .wrap').textContent=m}
 function load(){
   let old=null;
   try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+  // Without the progress itself, the note of what was last synced would look like you had deleted everything
+  if(!old&&link?.base)keepLink({...link,base:null,pending:null});
   S=F.merge(F.blank(),old?.S||{});
   lists=F.merge({cards:{},talks:{}},old?.lists||{});
   spread();
 }
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify({S,lists}));banner('')}
-  catch{banner('This browser isn’t letting Flipzy save, so new answers will be lost when you close the page. Export your progress from the Progress tab to keep it.')}
+  try{localStorage.setItem(KEY,JSON.stringify({S,lists}));banner('save','')}
+  catch{banner('save','This browser isn’t letting Flipzy save, so new answers will be lost when you close the page. Export your progress from the Progress tab to keep it.')}
 }
 // The page works from sorted copies of the two lists
 function spread(){
   mine=new Map(Object.entries(lists.cards).map(([id,c])=>[id,{...c,id,k:'mine'}]));
   talks=Object.entries(lists.talks).map(([id,t])=>({...t,id})).sort((a,b)=>b.at-a.at);
 }
-function act(o){F.apply(S,o);save()}
+function act(o){F.apply(S,o);save();later()}
 // Adds, replaces or (with null) deletes one of my cards or one saved sentence
 async function put(name,id,v){
   if(v)lists[name][id]=v;else delete lists[name][id];
-  save();spread();
+  save();later();spread();
   if(name==='cards')deal();
   refresh();
 }
@@ -63,7 +66,7 @@ async function put(name,id,v){
 /* Backups */
 function useData(d){
   S=d.S;lists=d.lists;
-  save();spread();
+  save();later();spread();
   queue=[];extra=0;last=null;ui.flip=false;
   deal();refresh();
 }
@@ -79,13 +82,111 @@ async function readFile(file){
   try{incoming=F.readBackup(JSON.parse(await file.text()))}catch{incoming=null}
   if(!incoming)return tell('That isn’t a Flipzy backup, so nothing was changed.');
   const n=Object.keys(incoming.S.cards).length,m=Object.keys(incoming.lists.cards).length,t=Object.keys(incoming.lists.talks).length;
-  dlg({what:'import'},`<div class="stackd"><h2>Import this backup?</h2><p>It has progress on ${many(n,'card')}, ${many(m,'card')} of your own and ${many(t,'saved sentence')}.</p><p class="small">Adding keeps what’s already here. If both have the same card, the most recent answer wins. Replacing removes what’s here first.</p><div class="row"><button class="main" data-do="importadd">Add to what’s here</button><button data-do="importall">Replace everything</button><button data-do="close">Cancel</button></div></div>`);
+  dlg({what:'import'},`<div class="stackd"><h2>Import this backup?</h2><p>It has progress on ${many(n,'card')}, ${many(m,'card')} of your own and ${many(t,'saved sentence')}.</p><p class="small">Adding keeps what’s already here. If both have the same card, the most recent answer wins. Replacing removes what’s here first${link?', on your other devices too':''}.</p><div class="row"><button class="main" data-do="importadd">Add to what’s here</button><button data-do="importall">Replace everything</button><button data-do="close">Cancel</button></div></div>`);
 }
 function takeIn(d){
   const old=clone({S,lists});
   useData(d);
   dlgEl.close();
   tell('Backup imported.',()=>useData(old));
+}
+
+/* Sync. An optional copy in your own private GitHub repo, shared by your devices */
+// link: token, repo, base (the saved copy last seen), pending (a copy being sent), at (time of the last sync)
+const LINK='flipzy.sync';
+let link=null,syncing=false,again=false,soon=0,problem='';
+const PROBLEM={
+  offline:'Flipzy can’t reach GitHub just now. Your answers are safe here, and it will try again.',
+  busy:'GitHub is busy. Your answers are safe here, and Flipzy will try again soon.',
+  conflict:'Another device was saving at the same moment. Flipzy will try again soon.',
+  token:'GitHub didn’t accept the token. It may be wrong, deleted or out of date. Make a new one and paste it in.',
+  denied:'The token isn’t allowed to save. In its settings on GitHub, give it “Contents: Read and write”.',
+  missing:`Flipzy can’t find a repo called ${G.REPO}. Check that it exists, and that the token includes it.`,
+  public:`Your ${G.REPO} repo is public, so anyone could read your progress. Make it private, then try again.`,
+  broken:`The file ${G.FILE} in ${G.REPO} is damaged, so Flipzy left it alone. Bring back an earlier version on GitHub, or delete the file to start again from this device.`,
+  newer:'Your other device has a newer version of Flipzy. Reload this page to update it.'
+};
+const RETRY=['offline','busy','conflict'];
+function readLink(){try{link=JSON.parse(localStorage.getItem(LINK))}catch{link=null}return link}
+function keepLink(l){
+  link=l;
+  try{if(l)localStorage.setItem(LINK,JSON.stringify(l));else localStorage.removeItem(LINK)}catch{}
+}
+const pack=()=>({app:'flipzy',version:1,S,lists});
+function later(ms=queue.length?3e4:3e3){if(!link)return;clearTimeout(soon);soon=setTimeout(sync,ms)}
+async function sync(){
+  if(!link||notes.save)return;
+  if(syncing){again=true;return}
+  clearTimeout(soon);soon=0;
+  syncing=true;syncbox();
+  // One tab at a time, so two tabs don't send the same answers twice
+  try{await(navigator.locks?navigator.locks.request(LINK,exchange):exchange());problem=''}
+  catch(e){problem=PROBLEM[e?.code]?e.code:'busy'}
+  syncing=false;
+  if(link&&RETRY.includes(problem))later(12e4);
+  else if(link&&again)later();
+  again=false;
+  banner('sync',link&&problem&&!RETRY.includes(problem)?`Flipzy isn’t syncing. ${PROBLEM[problem]}`:'');
+  syncbox();
+}
+async function exchange(){
+  for(let i=0;;i++){
+    if(!readLink())return;
+    const got=await G.read(link);
+    if(got?.data?.version>1)throw G.fail('newer');
+    const there=got&&F.readBackup(got.data);
+    if(got&&!there)throw G.fail('broken');
+    // From here to the next await nothing else can run, so the progress and `base` stay in step
+    if(!readLink())return;
+    load();
+    const here=F.readBackup(pack());
+    // The last save arrived, but its answer didn't
+    const base=there&&link.pending&&F.sig(link.pending)===F.sig(there)?there:link.base;
+    const next=there?F.sync(base,here,there):here,news=F.sig(next)!==F.sig(here),send=!there||F.sig(next)!==F.sig(there);
+    if(news){S=next.S;lists=next.lists;save()}
+    keepLink({...link,base:there,pending:send?next:null,...(send?{}:{at:Date.now()})});
+    if(news){spread();deal();refresh()}
+    if(!send)return;
+    try{await G.write(link,{app:'flipzy',version:1,...next},got?.sha)}
+    catch(e){if(e.code!=='conflict'||i>2)throw e;await new Promise(ok=>setTimeout(ok,400*(i+1)));continue}
+    if(readLink())keepLink({...link,base:next,pending:null,at:Date.now()});
+    return;
+  }
+}
+async function connect(b){
+  const el=$('#token'),token=el.value.trim();
+  if(!/^github_pat_\w+$/.test(token)){tell(/^gh[a-z]_/.test(token)?'That token could reach all your repos. Make a fine-grained one with the link in step 2.':'Paste the token from GitHub. It starts with github_pat_.');el.focus();return}
+  b.disabled=true;b.textContent='Connecting…';
+  try{
+    const{repo}=await G.find(token);
+    // A new token for the same repo carries on from where the old one stopped
+    keepLink({...(link?.repo===repo?link:{base:null,pending:null,at:0}),token,repo});
+    ui.token=false;b.blur();
+    await sync();
+    if(!problem)tell('Sync is on. Your progress is saved in your private repo.');
+  }catch(e){
+    tell(PROBLEM[e?.code]||PROBLEM.busy);
+    if(b.isConnected){b.disabled=false;b.textContent='Turn on sync'}
+  }
+}
+function leave(){
+  const old=link;
+  keepLink(null);clearTimeout(soon);problem='';banner('sync','');syncbox();settings();
+  tell('Sync is off here. Your progress stays on this device.',()=>{keepLink(old);syncbox();settings();sync()});
+}
+const when=t=>{const m=Math.round((Date.now()-t)/6e4);return!t?'not yet':m<1?'just now':m<60?`${many(m,'minute')} ago`:new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+function syncbox(){
+  const el=$('#sync');
+  if(view()!=='progress'||document.activeElement?.id==='token')return;
+  const out=(href,t)=>`<a href="${esc(href)}" target="_blank" rel="noopener">${t}</a>`;
+  const form=`<label class="f">Your token<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><div class="row"><button class="main" data-do="connect">Turn on sync</button>${link?'<button data-do="keeptoken">Cancel</button>':''}</div>`;
+  const make=out(`https://github.com/settings/personal-access-tokens/new?name=Flipzy+sync&description=Saves+Flipzy+progress&expires_in=366&contents=write`,'Make a token');
+  const pick=`Under “Repository access”, choose “Only select repositories”, then ${G.REPO}. Leave the rest as it is.`;
+  if(link&&!ui.token){
+    el.innerHTML=`<h2>Sync</h2><p>${syncing?'Syncing…':problem?nice(PROBLEM[problem]):`Saved in ${out('https://github.com/'+link.repo,esc(link.repo))}, ${when(link.at)}.`}</p><div class="row"><button class="main" data-do="syncnow" ${syncing?'disabled':''}>Sync now</button><button data-do="newtoken">Change token</button><button data-do="leave">Turn off</button></div><p class="small">Every save is kept. To go back, open ${out(`https://github.com/${link.repo}/commits/HEAD/${G.FILE}`,'the earlier versions')}, download the one you want, then import it with “Replace everything”.</p>`;
+    return;
+  }
+  el.innerHTML=link?`<h2>Change token</h2><p>${make} on GitHub. ${pick}</p>${form}`:`<h2>Sync</h2><p>Keep a backup, and the same progress on every device, in a private GitHub repo that only you can see. It’s free.</p><ol><li>${out(`https://github.com/new?name=${G.REPO}&visibility=private`,`Make a repo called ${G.REPO}`)}. Check that it’s set to private. You only do this once.</li><li>${make}. ${pick}</li><li>Paste the token here. Do this on each device.</li></ol>${form}<p class="small">The token stays in this browser and is only ever sent to GitHub. Don’t add it on a shared computer.</p>`;
 }
 
 /* Today's cards */
@@ -499,7 +600,7 @@ function settings(){
   const el=$('#settings');
   if(el.contains(document.activeElement))return;
   const seg=(k,title,opts)=>`<fieldset><legend>${title}</legend><div class="seg">${opts.map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v||'any'}" value="${v}" ${String(S.set[k])===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
-  el.innerHTML=`<h2 style="margin-bottom:16px">Settings</h2>${seg('goal','Cards a day',[[10,'10, about 5 min'],[20,'20, about 10 min'],[40,'40, about 20 min']])}${seg('first','Show first',[['auto','Mix'],['word','The word'],['meaning','The meaning']])}<p class="small" style="margin:-10px 0 20px">Mix shows the word while it’s new, then the meaning once you know it better.</p>${canHear()?seg('rate','Reading speed',[[.8,'Slower'],[1,'Normal'],[1.15,'Faster']]):''}${ear.t&&!ear.off?seg('voice','Voice',[['','My default'],['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']]):''}<p class="small">Your progress is saved in this browser only. Export a copy now and then, so you can bring it back or move it to another device.</p><div class="row" style="margin-top:12px"><button data-do="export">Export my progress</button><button data-do="import">Import a backup</button></div>`;
+  el.innerHTML=`<h2 style="margin-bottom:16px">Settings</h2>${seg('goal','Cards a day',[[10,'10, about 5 min'],[20,'20, about 10 min'],[40,'40, about 20 min']])}${seg('first','Show first',[['auto','Mix'],['word','The word'],['meaning','The meaning']])}<p class="small" style="margin:-10px 0 20px">Mix shows the word while it’s new, then the meaning once you know it better.</p>${canHear()?seg('rate','Reading speed',[[.8,'Slower'],[1,'Normal'],[1.15,'Faster']]):''}${ear.t&&!ear.off?seg('voice','Voice',[['','My default'],['buttery','Buttery'],['airy','Airy'],['glassy','Glassy'],['rounded','Rounded']]):''}<p class="small">${link?'You can also keep a copy of your progress as a file.':'Your progress is saved in this browser only. Turn on sync, or export a copy now and then, so you can’t lose it.'}</p><div class="row" style="margin-top:12px"><button data-do="export">Export my progress</button><button data-do="import">Import a backup</button></div>`;
 }
 
 /* Page */
@@ -518,7 +619,7 @@ function refresh(){
   if(v==='practice'){if(!typing)practice()}
   else if(v==='cards'){tiles();levels();list();$('#more').hidden=!ask}
   else if(v==='speaking'){lead();if(!typing)talkbox();log()}
-  else{stats();trouble();settings()}
+  else{stats();trouble();syncbox();settings()}
 }
 function show(){
   const v=view();
@@ -547,6 +648,7 @@ const DO={
     act({t:'known',id,day:F.day()});queue=queue.filter(q=>q.id!==id);deal();dlgEl.close();refresh();
     tell(`“${byId(id).w}” will come back in 11 weeks.`,()=>{act({t:'put',id,prev});deal();refresh()});
   },
+  connect,leave,syncnow:sync,newtoken(){ui.token=true;syncbox();$('#token').focus()},keeptoken(){ui.token=false;syncbox()},
   export:exportData,import(){$('#file').click()},
   importadd(){takeIn(F.combine({S,lists},incoming))},importall(){takeIn(incoming)},
   add:()=>addCard(),edit:b=>addCard(byId(b.dataset.id)),fill,save:()=>saveCard($('#form')),make:()=>make(),
@@ -584,6 +686,7 @@ document.addEventListener('change',e=>{
 });
 // Enter in a one-line box does what the main button does
 dlgEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();if(!more?.wait||ui.dlg?.what==='add')$('[data-do=save],[data-do=make]',dlgEl)?.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='token')$('[data-do=connect]')?.click()});
 document.addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||view()!=='practice'||dlgEl.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
@@ -595,14 +698,26 @@ document.addEventListener('keydown',e=>{
 });
 dlgEl.addEventListener('click',e=>{if(e.target!==dlgEl)return;const r=dlgEl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlgEl.close()});
 dlgEl.addEventListener('close',()=>{if(dlgEl.open)return;if(ui.dlg?.what!=='card')stopAsk();ui.dlg=null;hush();document.body.append(tellEl)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(F.day()!==today){deal();refresh()}});
+document.addEventListener('visibilitychange',()=>{
+  // Leaving: send what's waiting. Coming back: fetch what other devices did.
+  if(document.hidden){if(soon)sync();return}
+  if(F.day()!==today){deal();refresh()}
+  if(link&&(soon||Date.now()-link.at>6e4))sync();
+});
+addEventListener('online',()=>{if(problem==='offline')sync()});
 // Another tab saved something: pick it up, so the two don't overwrite each other
-addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;load();last=null;deal();refresh()});
+addEventListener('storage',e=>{
+  if(e.key===LINK||e.key===null){readLink();syncbox()}
+  if(e.key!==KEY&&e.key!==null)return;
+  load();last=null;deal();refresh();
+});
 addEventListener('hashchange',show);
 
+readLink();
 load();
 deal();
 show();
+sync();
 // Ask the browser not to clear saved progress when it runs low on space
 navigator.storage?.persist?.().catch(()=>{});
 }

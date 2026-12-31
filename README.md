@@ -2,7 +2,7 @@
 
 Flashcards for English vocabulary and speaking. Flip a card, say how well you knew it, and it comes back just before you'd forget it.
 
-It's a static web page: no server, no build step and no account.
+It's a static web page: no server and no build step. You only need an account, on GitHub, if you want sync.
 
 ## What it does
 
@@ -32,7 +32,25 @@ To turn it on, once: go to **Settings > Pages** in this repo and set **Source** 
 
 ## Your progress
 
-Progress is saved in your browser, on that device only. Nothing is sent anywhere. Clearing your browser data deletes it, so export a copy now and then from **Progress > Settings**.
+Progress is saved in your browser. Unless you turn on sync, it stays on that device and nothing is sent anywhere. Clearing your browser data deletes it, so turn on sync or export a copy now and then.
+
+### Sync and backup
+
+Sync keeps your progress in `progress.json`, in a private GitHub repo of your own called `flipzy-data`. It's free, and every save is a commit, so you can go back to any earlier version.
+
+Open **Progress > Sync** in Flipzy and follow the steps:
+
+1. Make a private repo called `flipzy-data`.
+2. Make a fine-grained token that can reach only that repo, with **Contents: Read and write**.
+3. Paste the token into Flipzy, on each device.
+
+Flipzy syncs when you open it, when you pause or finish, and when you leave. If two devices have both changed, it joins their work.
+
+The token is kept in that browser and is only sent to GitHub. Other pages on the same `github.io` address could read it, so only publish pages there that you trust. If you lose a device, delete the token on GitHub.
+
+### Files
+
+You can also keep copies yourself, from **Progress > Settings**:
 
 - **Export my progress** downloads one JSON file with everything in it.
 - **Import a backup** adds that file to what you have, or replaces it.
@@ -44,7 +62,8 @@ site/                the web page, exactly as published
   index.html
   css/style.css
   js/decks.js        the built-in cards, one per line, grouped by level
-  js/logic.js        scheduling and backup rules, with no page or storage
+  js/logic.js        scheduling, backup and sync rules, with no page or storage
+  js/github.js       reads and saves progress in your private repo
   js/app.js          the page itself
   fonts/             Gabarito, under the SIL Open Font License
 tests/               run with: node --test
