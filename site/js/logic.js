@@ -1,6 +1,8 @@
 // The rules of Flipzy, with no page and no storage, so they can be tested alone.
 // A card sits in a box from 1 to 7. The box decides how many days until it comes back.
 const F={
+// Of the saved data. Raise it when an older Flipzy would lose something by saving over it.
+VERSION:2,
 DECKS:['mine','work','chat','native','rich','say'],
 LEVELS:['B1','B2','C1'],
 GAP:[0,1,3,7,16,35,75,150],
@@ -52,7 +54,7 @@ readBackup(o){
   const each=(src,key,f)=>{const out={};for(const[k,v]of Object.entries(src||{}))if(key.test(k)&&v&&typeof v==='object'){const r=f(v);if(r)out[k]=r}return out};
   const S=F.blank(),set=o.S.set||{};
   S.cards=each(o.S.cards,ID,p=>DAY.test(p.d)?{b:int(p.b,7),d:p.d,l:DAY.test(p.l)?p.l:'',n:int(p.n,1e6),x:int(p.x,1e6)}:null);
-  S.days=each(o.S.days,DAY,d=>({...(d.n>0?{n:int(d.n,1e5)}:{}),...(d.s>0?{s:int(d.s,1e5)}:{})}));
+  S.days=each(o.S.days,DAY,d=>({...(d.n>0?{n:int(d.n,1e5)}:{}),...(d.s>0?{s:int(d.s,1e5)}:{}),...(d.w>0?{w:int(d.w,1e5)}:{})}));
   if(set.goal>0)S.set.goal=Math.max(1,int(set.goal,200));
   if(['auto','word','meaning'].includes(set.first))S.set.first=set.first;
   if(set.rate>0)S.set.rate=num(set.rate,.5,2);
@@ -64,7 +66,11 @@ readBackup(o){
     if(r.kind==='talk')return{...r,good:str(t.good,400),fixes:(Array.isArray(t.fixes)?t.fixes:[]).slice(0,3).map(x=>({said:str(x?.said,400),say:str(x?.say,400),why:str(x?.why,400)}))};
     return{...r,card:str(t.card,120),better:str(t.better,1600),why:str(t.why,400),score:Math.max(1,int(t.score,3))};
   });
-  return{S,lists:{cards,talks}};
+  const writing=each(o.lists?.writing,ID,t=>{
+    const r={title:str(t.title,300),text:str(t.text,6000),at:num(t.at,0,8e15),secs:int(t.secs,86400),use:(Array.isArray(t.use)?t.use:[]).slice(0,2).map(w=>str(w,90)).filter(Boolean),...(Number.isFinite(t.mist)?{mist:int(t.mist,999)}:{})};
+    return r.text?r:null;
+  });
+  return{S,lists:{cards,talks,writing}};
 },
 
 // Joins two sets of progress. For each card the most recent answer wins. Settings, and my cards that are in both, come from `a`.
@@ -75,10 +81,10 @@ combine(a,b){
     if(!q||p&&(p.l>q.l||p.l===q.l&&p.n>=q.n))cards[id]=p;
   }
   for(const[d,v]of Object.entries(a.S.days)){
-    const w=days[d]||{},n=Math.max(v.n||0,w.n||0),s=Math.max(v.s||0,w.s||0);
-    days[d]={...(n?{n}:{}),...(s?{s}:{})};
+    const o=days[d]||{},n=Math.max(v.n||0,o.n||0),s=Math.max(v.s||0,o.s||0),w=Math.max(v.w||0,o.w||0);
+    days[d]={...(n?{n}:{}),...(s?{s}:{}),...(w?{w}:{})};
   }
-  return{S:{...a.S,cards,days},lists:{cards:{...b.lists.cards,...a.lists.cards},talks:{...b.lists.talks,...a.lists.talks}}};
+  return{S:{...a.S,cards,days},lists:{cards:{...b.lists.cards,...a.lists.cards},talks:{...b.lists.talks,...a.lists.talks},writing:{...b.lists.writing,...a.lists.writing}}};
 },
 
 // The same data always gives the same text, whatever order its keys are in
@@ -87,8 +93,8 @@ sig:o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.
 // Joins this device's progress with the saved copy. `base` is the last saved copy this device had seen, or null.
 // Comparing both with it shows who changed what, so an undo or a deleted card isn't brought back by the other side.
 sync(base,here,there){
-  const same=(a,b)=>F.sig(a)===F.sig(b),old=base||{S:F.blank(),lists:{cards:{},talks:{}}};
-  const join=(b,h,t,both)=>{
+  const same=(a,b)=>F.sig(a)===F.sig(b),old=base||{S:F.blank(),lists:{cards:{},talks:{},writing:{}}};
+  const join=(b={},h={},t={},both)=>{
     const out={};
     for(const k of new Set([...Object.keys(t),...Object.keys(h)])){
       const v=same(h[k],t[k])||same(t[k],b[k])?h[k]:same(h[k],b[k])?t[k]:both(h[k],t[k],b[k]);
@@ -101,8 +107,8 @@ sync(base,here,there){
   const add=(h=0,t=0,b=0)=>base?Math.max(0,h+t-b):Math.max(h,t);
   const days={};
   for(const k of new Set([...Object.keys(there.S.days),...Object.keys(here.S.days)])){
-    const[h,t,b]=[here,there,old].map(x=>x.S.days[k]),n=add(h?.n,t?.n,b?.n),s=add(h?.s,t?.s,b?.s);
-    if(n||s)days[k]={...(n?{n}:{}),...(s?{s}:{})};
+    const[h,t,b]=[here,there,old].map(x=>x.S.days[k]),n=add(h?.n,t?.n,b?.n),s=add(h?.s,t?.s,b?.s),w=add(h?.w,t?.w,b?.w);
+    if(n||s||w)days[k]={...(n?{n}:{}),...(s?{s}:{}),...(w?{w}:{})};
   }
   const mine=(h,t)=>h??t;
   return{
@@ -110,7 +116,7 @@ sync(base,here,there){
       cards:join(old.S.cards,here.S.cards,there.S.cards,(h,t)=>!h?t:!t?h:h.l>t.l||h.l===t.l&&h.n>=t.n?h:t),
       days,
       set:join(old.S.set,here.S.set,there.S.set,mine)},
-    lists:{cards:join(old.lists.cards,here.lists.cards,there.lists.cards,mine),talks:join(old.lists.talks,here.lists.talks,there.lists.talks,mine)}
+    lists:{cards:join(old.lists.cards,here.lists.cards,there.lists.cards,mine),talks:join(old.lists.talks,here.lists.talks,there.lists.talks,mine),writing:join(old.lists.writing,here.lists.writing,there.lists.writing,mine)}
   };
 },
 
@@ -129,6 +135,7 @@ apply(S,o){
   if(o.t==='known')return{cards:put({b:6,d:F.add(o.day,75),l:p?.l||'',n:p?.n||0,x:p?.x||0})};
   if(o.t==='put')return{cards:put(o.prev||null)};
   if(o.t==='spoke')return{days:bump('s',1)};
+  if(o.t==='wrote')return{days:bump('w',1)};
   if(o.t==='set'){S.set={...S.set,[o.k]:o.v};return{set:{[o.k]:o.v}}}
   return{};
 },
@@ -147,7 +154,7 @@ plan(cards,S,today,want){
   return due.concat(mix).slice(0,Math.max(0,want));
 },
 
-active:d=>!!d&&(d.n||0)+(d.s||0)>0,
+active:d=>!!d&&(d.n||0)+(d.s||0)+(d.w||0)>0,
 streak(days,today){
   let d=F.active(days[today])?today:F.add(today,-1),n=0;
   while(F.active(days[d])){n++;d=F.add(d,-1)}
@@ -194,5 +201,35 @@ talk(text,secs){
   const w=F.words(text),s=' '+w.join(' ')+' ';
   const fill=F.FILL.map(f=>[f,s.split(' '+f+' ').length-1]).filter(f=>f[1]>1).sort((a,b)=>b[1]-a[1]);
   return{words:w.length,pace:secs>=15?Math.round(w.length/secs*60):0,fill};
-}
+},
+
+// Numbers about a piece of writing. None of them says whether it is correct.
+COMMON:'that this these those with from have has had will would could should about they them their there here were was been being your mine into than then when what which while also just very some more most such only even because'.split(' '),
+write(text,secs){
+  const w=String(text).toLowerCase().replace(/’/g,"'").match(/[\p{L}\p{N}]+(?:'\p{L}+)*/gu)||[];
+  const sentences=String(text).split(/[.!?]+(?=\s|$)|\n+/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length;
+  const n={};
+  for(const x of w)if(x.length>3&&!F.COMMON.includes(x))n[x]=(n[x]||0)+1;
+  return{words:w.length,pace:secs>=60?Math.round(w.length/secs*60):0,per:sentences?Math.round(w.length/sentences):0,
+    again:Object.entries(n).filter(x=>x[1]>2).sort((a,b)=>b[1]-a[1]).slice(0,3)};
+},
+
+// Whether a word or phrase from a card appears in a text. Regular endings count; "went" for "go" does not.
+uses(text,phrase){
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const forms=w=>{
+    const out=[w,w+'s',w+'es',w+'d',w+'ed',w+'ing'];
+    if(w.endsWith('e'))out.push(w.slice(0,-1)+'ing');
+    if(w.endsWith('y'))out.push(w.slice(0,-1)+'ies',w.slice(0,-1)+'ied');
+    if(/[aeiou][bdgmnprt]$/.test(w))out.push(w+w.slice(-1)+'ed',w+w.slice(-1)+'ing');
+    return`(?:${out.map(esc).join('|')})`;
+  };
+  const clean=s=>String(s).toLowerCase().replace(/’/g,"'");
+  const parts=clean(phrase).split(/\s+/).map(w=>w==='someone'||w==='something'?"[\\p{L}\\p{N}']+(?: [\\p{L}\\p{N}']+){0,3}":forms(w));
+  const words=(clean(text).match(/[\p{L}\p{N}']+|[.!?]/gu)||[]).join(' ');
+  return new RegExp(`(?<![^ ])${parts.join(' ')}(?![^ ])`,'u').test(words);
+},
+
+// Mistakes for every 100 words, to one decimal
+rate:(mist,words)=>words?Math.round(mist/words*1000)/10:0
 };
